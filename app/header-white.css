@@ -98,6 +98,28 @@
   box-shadow: 0 0 0 3px #176b3f12;
 }
 
+/* Compact, consistent header actions with comfortable touch targets. */
+.glass-site .wbf-masthead.emerald-glass-header .masthead-actions :is(a.header-action, button.header-action) {
+  min-height: 44px;
+  padding: 8px 10px;
+  gap: 6px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.glass-site .wbf-masthead.emerald-glass-header .masthead-actions .header-action > svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+@media (min-width: 1101px) {
+  .glass-site .wbf-masthead.emerald-glass-header .masthead-actions :is(a.header-action, button.header-action) {
+    min-height: 38px;
+    padding-block: 8px;
+  }
+}
+
 /* Desktop mega menu: open white space and green links across the header. */
 @media (min-width: 1101px) {
   .glass-site .wbf-masthead .masthead-bar {
