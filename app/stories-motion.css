@@ -20,13 +20,10 @@
 @media (min-width: 901px) and (max-width: 1150px) { .stories-deck { grid-auto-columns: calc((100% - 40px) / 3); } }
 @media (min-width: 601px) and (max-width: 900px) { .stories-deck { grid-auto-columns: calc((100% - 20px) / 2); } }
 .stories-reel > img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-.stories-reel-shade { position: absolute; inset: 0; background: linear-gradient(180deg, #051d2159, transparent 25%, transparent 50%, #061f13ed); pointer-events: none; }
+.stories-reel-shade { position: absolute; inset: 0; background: linear-gradient(180deg, #051d2133, transparent 30%); pointer-events: none; }
 .stories-reel-badge { position: absolute; top: 14px; left: 14px; display: flex; align-items: center; gap: 7px; background: #0b251b80; border: 1px solid #ffffff66; border-radius: 999px; padding: 8px 11px; font-size: 10px; letter-spacing: .1em; backdrop-filter: blur(10px); }
 .stories-reel-play { position: absolute; top: 45%; left: 50%; transform: translate(-50%,-50%); width: 62px; height: 62px; display: grid; place-items: center; border: 1px solid #ffffffb3; border-radius: 50%; background: #ffffff30; backdrop-filter: blur(10px); box-shadow: 0 4px 24px #0002; }
 .stories-reel-play > svg { margin-left: 3px; }
-.stories-reel-caption { position: absolute; bottom: 24px; left: 20px; right: 20px; }
-.stories-reel-caption small { display: block; font-size: 11px; color: #def1dd; margin-bottom: 8px; letter-spacing: .05em; }
-.stories-reel-caption strong { display: block; font-size: clamp(20px, 1.8vw, 26px); font-weight: 600; line-height: 1.15; color: #fff; }
 .stories-instagram-link:hover { background: #e2efd9; }
 .stories-motion :is(button,a):focus-visible { outline: 3px solid #238149; outline-offset: 4px; }
 .stories-player { position: fixed; inset: 0; margin: auto; width: min(460px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 32px); padding: 0; border: 1px solid #e3eee3; border-radius: 20px; background: #ffffff; color: #173e2c; box-shadow: 0 32px 90px #00150c66; }
@@ -40,8 +37,6 @@
 @media (max-width: 700px) {
   .stories-motion-heading { display: block; }
   .stories-instagram-link { margin-top: 22px; font-size: 14px; padding: 12px 16px; }
-  .stories-reel-caption { bottom: 18px; left: 14px; right: 14px; }
-  .stories-reel-caption strong { font-size: 21px; }
   .stories-reel-play { width: 52px; height: 52px; }
 }
 @media (max-width: 600px) { .stories-deck { grid-auto-columns: 86%; gap: 14px; } }

@@ -88,7 +88,6 @@ export function StoriesMotion() {
                 <span className="stories-reel-shade" aria-hidden="true" />
                 <span className="stories-reel-badge"><SocialLogo name="instagram" size={16} aria-hidden="true" /> WBF REELS</span>
                 <span className="stories-reel-play" aria-hidden="true"><Play size={26} fill="currentColor" /></span>
-                <span className="stories-reel-caption"><small>{story.label}</small><strong>{story.title}</strong></span>
               </button>
           ))}
         </div>
