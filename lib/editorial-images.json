@@ -146,12 +146,9 @@
     "source": "User-provided photograph"
   },
   "clean-community": {
-    "src": "/images/editorial/clean-community.webp",
-    "alt": "Volunteers collecting litter in a park — illustrative photograph",
-    "source": "https://www.pexels.com/photo/39038090/",
-    "photographer": "Galib Rahman Nadim",
-    "license": "https://www.pexels.com/license/",
-    "pexelsId": 39038090
+    "src": "/images/foundation/tree-plantation-team.jpeg",
+    "alt": "Community members gathered outdoors with saplings for a tree plantation activity",
+    "source": "User-provided photograph"
   },
   "education-career": {
     "src": "/images/editorial/education-career.webp",
