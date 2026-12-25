@@ -156,38 +156,45 @@ export function Home() {
         className="section container portal-opportunities"
         aria-label="Ways to participate and upcoming events"
       >
-        <article className="portal-feature-card">
-          <div>
+        <article className="portal-feature-card portal-opportunity-card">
+          <header className="portal-opportunity-heading">
             <p className="eyebrow">YOUR SKILLS CAN MAKE A DIFFERENCE</p>
             <h2>
               A place for you.
               <br />A purpose we share.
             </h2>
-            <p>
-              Bring your time, experience and ideas. Find a way to contribute to
-              your community.
-            </p>
+          </header>
+          <p className="portal-opportunity-description">
+            Bring your time, experience and ideas. Find a way to contribute to
+            your community.
+          </p>
+          <figure className="portal-opportunity-media">
+            <img
+              className="portal-opportunity-photo"
+              src="/images/foundation/community-participation.jpeg"
+              width={1200}
+              height={1600}
+              alt="Three participants standing together at a community event"
+              loading="lazy"
+            />
+          </figure>
+          <footer className="portal-opportunity-footer">
             <ButtonLink href="/get-involved/">Find your opportunity</ButtonLink>
-          </div>
-          <img
-            className="portal-opportunity-photo"
-            src="/images/foundation/community-participation.jpeg"
-            width={1200}
-            height={1600}
-            alt="Three participants standing together at a community event"
-            loading="lazy"
-          />
+          </footer>
         </article>
-        <aside className="portal-events">
-          <div className="portal-events-title">
+        <aside className="portal-events portal-opportunity-card">
+          <header className="portal-opportunity-heading">
+            <p className="eyebrow">EVENTS &amp; COMMUNITY</p>
             <h2>Coming together</h2>
-            <a href="/events/" aria-label="Browse all events">
-              <ArrowUpRight size={20} />
-            </a>
-          </div>
-          <div className={"portal-event-grid" + (events.length ? "" : " is-empty")}>
-            {events.length ? (
-              events.map((e) => (
+          </header>
+          <p className="portal-opportunity-description">
+            {events.length
+              ? "Discover upcoming activities and opportunities to connect with our community."
+              : "New activities will appear here when dates are confirmed. Explore past events to see how communities come together."}
+          </p>
+          {events.length ? (
+            <div className="portal-event-grid">
+              {events.map((e) => (
                 <a
                   key={e.id}
                   href={`/events/${e.slug}/`}
@@ -209,27 +216,23 @@ export function Home() {
                     View event <ArrowRight size={16} />
                   </span>
                 </a>
-              ))
-            ) : (
-              <>
-                <p>
-                  New activities will appear here when dates are confirmed.
-                  Explore past events to see how communities come together.
-                </p>
-                <img
-                  className="portal-events-photo"
-                  src="/images/foundation/community-gathering.jpeg"
-                  alt="Participants seated together at a community gathering"
-                  width={1600}
-                  height={1068}
-                  loading="lazy"
-                />
-              </>
-            )}
-          </div>
-          <a href="/events/" className="portal-all-link">
-            Explore all events <ArrowRight size={16} />
-          </a>
+              ))}
+            </div>
+          ) : (
+            <figure className="portal-opportunity-media">
+              <img
+                className="portal-events-photo"
+                src="/images/foundation/community-gathering.jpeg"
+                alt="Participants seated together at a community gathering"
+                width={1600}
+                height={1068}
+                loading="lazy"
+              />
+            </figure>
+          )}
+          <footer className="portal-opportunity-footer">
+            <ButtonLink href="/events/">Explore all events</ButtonLink>
+          </footer>
         </aside>
       </section>
 
