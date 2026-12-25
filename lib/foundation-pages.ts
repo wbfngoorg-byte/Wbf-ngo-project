@@ -57,5 +57,5 @@ export const foundationPages = {
 export type FoundationTopic = keyof typeof foundationPages;
 export const foundationLinks: [string, string][] = Object.values(
   foundationPages,
-).filter(({ href }) => href !== "/mission-vision/")
+).filter(({ href }) => href !== "/mission-vision/" && href !== "/policies/")
   .map(({ label, href }) => [label, href]);
