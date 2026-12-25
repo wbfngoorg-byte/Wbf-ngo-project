@@ -170,8 +170,11 @@ export function Home() {
             <ButtonLink href="/get-involved/">Find your opportunity</ButtonLink>
           </div>
           <img
-            src="/images/volunteering.jpg"
-            alt="People bringing their hands together — illustrative photograph"
+            className="portal-opportunity-photo"
+            src="/images/foundation/community-participation.jpeg"
+            width={1200}
+            height={1600}
+            alt="Three participants standing together at a community event"
             loading="lazy"
           />
         </article>
