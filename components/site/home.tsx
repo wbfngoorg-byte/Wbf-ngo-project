@@ -159,14 +159,11 @@ export function Home() {
         <article className="portal-feature-card portal-opportunity-card">
           <header className="portal-opportunity-heading">
             <p className="eyebrow">YOUR SKILLS CAN MAKE A DIFFERENCE</p>
-            <h2>
-              A place for you.
-              <br />A purpose we share.
-            </h2>
+            <h2>A place for you.</h2>
           </header>
           <p className="portal-opportunity-description">
-            Bring your time, experience and ideas. Find a way to contribute to
-            your community.
+            A purpose we share. Bring your time, experience and ideas.
+            Find a way to contribute to your community.
           </p>
           <figure className="portal-opportunity-media">
             <img
