@@ -528,23 +528,21 @@
   line-height: 1.6;
 }
 .glass-site #main-content .portal-opportunity-media {
-  display: grid;
-  place-items: center;
+  display: block;
+  align-self: start;
   width: 100%;
-  height: clamp(300px, 28vw, 380px);
+  height: auto;
   margin: 0;
-  overflow: hidden;
-  border-radius: 16px;
-  background: var(--surface-ivory, #f5f7f1);
+  background: transparent;
 }
 .glass-site #main-content .portal-opportunity-media > img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
   min-height: 0;
   max-height: none;
   object-fit: contain;
-  border-radius: 0;
+  border-radius: 16px;
 }
 .glass-site #main-content .portal-opportunity-footer {
   display: flex;
@@ -570,9 +568,6 @@
     grid-row: auto;
     gap: 20px;
     padding: 22px;
-  }
-  .glass-site #main-content .portal-opportunity-media {
-    height: clamp(300px, 70vw, 380px);
   }
 }
 .portal-event-card {
