@@ -39,7 +39,6 @@ export function HappyInterns() {
       <div className="container">
         <div className="happy-interns-heading">
           <div>
-            <p className="eyebrow">LEARNING. CONTRIBUTING. GROWING.</p>
             <h2 id="happy-interns-title">Our Happy Interns</h2>
             <p>Celebrating the dedication, learning and achievements of our interns.</p>
           </div>
