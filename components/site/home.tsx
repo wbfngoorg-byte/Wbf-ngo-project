@@ -171,10 +171,10 @@ export function Home() {
           <figure className="portal-opportunity-media">
             <img
               className="portal-opportunity-photo"
-              src="/images/foundation/community-participation.jpeg"
-              width={1200}
-              height={1600}
-              alt="Three participants standing together at a community event"
+              src="/images/foundation/community-celebration.jpeg"
+              width={1600}
+              height={1200}
+              alt="Children and adults gathered beneath colourful balloons at a Christmas celebration"
               loading="lazy"
             />
           </figure>
