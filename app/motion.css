@@ -43,7 +43,11 @@
   box-shadow: 0 20px 40px -28px #164e3666;
 }
 .glass-site.is-home .portal-principle-grid article > span {
-  color: #f0ffdb;
+  color: #ffffff;
+  font: 700 20px / 1 var(--sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0;
+  text-align: center;
   background: linear-gradient(135deg, #429967, #075435);
   border: 1px solid #6b9d7750;
   border-radius: 18px;
@@ -53,7 +57,7 @@
   margin-bottom: 26px;
   padding: 0;
   display: grid;
-  transform: rotate(-7deg);
+  transform: none;
   box-shadow:
     inset 0 2px 2px #fff5,
     0 8px 16px -6px #145a3d55;
