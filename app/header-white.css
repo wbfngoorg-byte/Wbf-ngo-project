@@ -98,6 +98,32 @@
   box-shadow: 0 0 0 3px #176b3f12;
 }
 
+/* Smaller location picker for the utility strip. */
+.glass-site .wbf-masthead.emerald-glass-header .masthead-topline .masthead-location {
+  min-height: 32px;
+  padding: 5px 9px;
+  gap: 6px;
+  border-radius: 8px;
+}
+.glass-site .wbf-masthead.emerald-glass-header .masthead-location > span {
+  gap: 4px;
+}
+.glass-site .wbf-masthead.emerald-glass-header .masthead-location :is(small, strong) {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0;
+}
+.glass-site .wbf-masthead.emerald-glass-header .masthead-location > svg {
+  width: 14px;
+  height: 14px;
+}
+@media (max-width: 1100px) {
+  .glass-site .wbf-masthead.emerald-glass-header .masthead-topline .masthead-location {
+    min-height: 38px;
+  }
+}
+
 /* Compact, consistent header actions with comfortable touch targets. */
 .glass-site .wbf-masthead.emerald-glass-header .masthead-actions :is(a.header-action, button.header-action) {
   min-height: 44px;
