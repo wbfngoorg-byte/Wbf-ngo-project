@@ -141,12 +141,9 @@
     "source": "User-provided photograph"
   },
   "graduation-story": {
-    "src": "/images/editorial/graduation-story.webp",
-    "alt": "A graduate holding books outdoors — illustrative photograph",
-    "source": "https://www.pexels.com/photo/5003314/",
-    "photographer": "ERISVAN SOUZA",
-    "license": "https://www.pexels.com/license/",
-    "pexelsId": 5003314
+    "src": "/images/foundation/womens-graduation.jpeg",
+    "alt": "Women gathered outdoors holding certificates of participation",
+    "source": "User-provided photograph"
   },
   "clean-community": {
     "src": "/images/editorial/clean-community.webp",

@@ -127,3 +127,10 @@ body,
   background: var(--surface-card);
   border-color: var(--line);
 }
+
+/* Keep both rows of participants visible in the graduation story banner. */
+@media (min-width: 901px) {
+  .glass-site #main-content .page-hero-photo[src="/images/foundation/womens-graduation.jpeg"] {
+    object-position: center 15%;
+  }
+}
