@@ -1,5 +1,4 @@
 "use client";
-import { editorialImages, editorialImageProps } from "@/lib/editorial-images";
 import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight, CalendarDays, MapPin } from "@/components/icons";
 import { niceDate } from "@/lib/content";
@@ -302,9 +301,10 @@ export function Home() {
               <p className="eyebrow">I WANT TO CONTRIBUTE</p>
               <h3>My time &amp; skills</h3>
               <img
-                src={editorialImages["share-skills"].src}
-                {...editorialImageProps(editorialImages["share-skills"].src)}
-                alt={editorialImages["share-skills"].alt}
+                src="/images/foundation/volunteer-team.jpeg"
+                width={1600}
+                height={1200}
+                alt="Five people standing together outdoors beneath trees"
                 loading="lazy"
               />
               <p>
