@@ -282,11 +282,6 @@ export function StoryCards({
       <div className="news-photo-grid">
         {items.map((p) => {
           const category = (p.category || "Community").toLowerCase();
-          const Icon = category.includes("environment")
-            ? Leaf
-            : category.includes("education")
-              ? BookOpen
-              : Users;
           const theme = category.includes("empower")
             ? "empowerment"
             : category.includes("education")
@@ -309,15 +304,6 @@ export function StoryCards({
                   alt={editorialAlt(p.image) || ""}
                   loading="lazy"
                 />
-                <span className="news-category">
-                  <Icon size={15} strokeWidth={1.8} />
-                  {p.category || "Community"}
-                </span>
-                {p.published_at && (
-                  <time dateTime={p.published_at}>
-                    {niceDate(p.published_at)}
-                  </time>
-                )}
               </a>
               <div className="news-card-copy">
                 <h3>
