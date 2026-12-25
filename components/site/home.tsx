@@ -283,7 +283,7 @@ export function Home() {
           <div className="portal-discovery-grid">
             <article className="portal-discovery-card">
               <p className="eyebrow">I WANT TO EXPLORE</p>
-              <h3>Our work</h3>
+              <h3>Upskilling</h3>
               <img
                 src="/images/solar-training.jpeg"
                 alt="Participants learning solar panel installation during a Well Being Foundation skills training session"
