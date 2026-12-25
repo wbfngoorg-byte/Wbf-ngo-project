@@ -86,7 +86,6 @@ export function StoriesMotion() {
                 aria-label={`Play ${story.title}`} onClick={() => setPlaying(index)}>
                 <img src={story.image} {...editorialImageProps(story.image, "(max-width: 600px) 80vw, (max-width: 900px) 45vw, 25vw")} alt={editorialAlt(story.image) || story.title} width={360} height={640} loading="lazy" draggable={false} />
                 <span className="stories-reel-shade" aria-hidden="true" />
-                <span className="stories-reel-badge"><SocialLogo name="instagram" size={16} aria-hidden="true" /> WBF REELS</span>
                 <span className="stories-reel-play" aria-hidden="true"><Play size={26} fill="currentColor" /></span>
               </button>
           ))}
