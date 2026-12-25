@@ -5,8 +5,8 @@ export const programPhotos: Record<
   { src: string; alt: string; crop?: string; width?: number; height?: number }
 > = {
   "education-skill": {
-    src: "/images/profile-2025/school-programme.webp",
-    alt: "Participants at a WBF school programme",
+    src: "/images/foundation/education-art-activity.jpeg",
+    alt: "Children and volunteers showing their drawings at a community learning activity",
   },
   "skills-upskilling": {
     src: "/images/focus/youth-education.jpeg",
