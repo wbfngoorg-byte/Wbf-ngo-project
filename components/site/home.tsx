@@ -185,7 +185,7 @@ export function Home() {
               <ArrowUpRight size={20} />
             </a>
           </div>
-          <div className="portal-event-grid">
+          <div className={"portal-event-grid" + (events.length ? "" : " is-empty")}>
             {events.length ? (
               events.map((e) => (
                 <a
@@ -211,10 +211,20 @@ export function Home() {
                 </a>
               ))
             ) : (
-              <p>
-                New activities will appear here when dates are confirmed.
-                Explore past events to see how communities come together.
-              </p>
+              <>
+                <p>
+                  New activities will appear here when dates are confirmed.
+                  Explore past events to see how communities come together.
+                </p>
+                <img
+                  className="portal-events-photo"
+                  src="/images/foundation/community-gathering.jpeg"
+                  alt="Participants seated together at a community gathering"
+                  width={1600}
+                  height={1068}
+                  loading="lazy"
+                />
+              </>
             )}
           </div>
           <a href="/events/" className="portal-all-link">
