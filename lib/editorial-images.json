@@ -136,12 +136,9 @@
     "pexelsId": 37554193
   },
   "literacy-story": {
-    "src": "/images/editorial/literacy-story.webp",
-    "alt": "Books stacked in a library — illustrative photograph",
-    "source": "https://www.pexels.com/photo/3747513/",
-    "photographer": "Polina Zimmerman",
-    "license": "https://www.pexels.com/license/",
-    "pexelsId": 3747513
+    "src": "/images/foundation/community-learning-session.jpeg",
+    "alt": "Participants learning together around a table with tools and training equipment",
+    "source": "User-provided photograph"
   },
   "graduation-story": {
     "src": "/images/editorial/graduation-story.webp",

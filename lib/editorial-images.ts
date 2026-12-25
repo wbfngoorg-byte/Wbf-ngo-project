@@ -18,7 +18,7 @@ export function editorialAlt(src: string) {
 
 // Responsive variants share one composition; they are not separate gallery photos.
 export function editorialImageProps(src: string, sizes = "(max-width: 700px) 100vw, 50vw") {
-  if (!bySource.has(src)) return {};
+  if (!bySource.has(src) || !src.endsWith(".webp")) return {};
   return {
     srcSet: `${src.replace(/\.webp$/, "-640.webp")} 640w, ${src} 1440w`,
     sizes,
