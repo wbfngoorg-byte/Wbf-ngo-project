@@ -75,9 +75,6 @@ export function CoreTeam() {
         />
         <div className="core-team-hero-shade" aria-hidden="true" />
         <div className="core-team-poster-title">
-          <p className="core-team-poster-label">
-            WELL BEING FOUNDATION · OUR PEOPLE
-          </p>
           <h1 id="core-team-title">
             <span className="core-team-built">Built on</span>{" "}
             <span className="core-team-word">Teamwork</span>

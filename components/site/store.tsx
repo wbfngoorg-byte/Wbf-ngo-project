@@ -306,7 +306,6 @@ export function Store({ slug }: { slug?: string }) {
                   <span className="shop-banner-label">Handprinted products</span>
                 </div>
                 <div className="shop-banner-copy">
-                  <p className="shop-banner-eyebrow">WBF E-STORE <span>Handcrafted with care</span></p>
                   <h1 id="shop-banner-heading">Every piece.<br /><em>A personal<br /> touch.</em></h1>
                   <p className="shop-banner-description">Explore handprinted clothing, home décor and accessories, thoughtfully crafted by skilled artisans.</p>
                   <div className="shop-banner-actions">

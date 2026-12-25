@@ -183,7 +183,6 @@ export function PageHero({
             <span aria-hidden="true">/</span>
             <span aria-current="page">{eyebrow || title}</span>
           </nav>
-          <p className="eyebrow">{eyebrow || "Well Being Foundation"}</p>
           <h1 id={headingId}>{title}</h1>
           {description && <p className="hero-description">{description}</p>}
           {children && <div className="page-hero-extras">{children}</div>}

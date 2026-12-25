@@ -60,7 +60,6 @@ export function Home() {
     .slice(0, 2);
   const selectedPath = pathways.find((x) => x.value === pathway)!;
   const hero = {
-    eyebrow: "PEOPLE. PURPOSE. POSSIBILITY.",
     title: o.heroTitle || "Empowering communities.\nFor a brighter tomorrow.",
     text:
       o.heroText ||
@@ -91,7 +90,6 @@ export function Home() {
           />)}
           <div className="container portal-hero-inner">
             <div className="portal-hero-copy">
-              <p className="eyebrow">{hero.eyebrow}</p>
               <h1>{hero.title}</h1>
               <p className="portal-hero-description">{hero.text}</p>
               <div className="portal-hero-actions">
@@ -117,9 +115,11 @@ export function Home() {
         <div className="container">
           <article className="portal-intro-card">
             <img
-              src={editorialImages["community-support"].src}
-              {...editorialImageProps(editorialImages["community-support"].src)}
-              alt={editorialImages["community-support"].alt}
+              className="portal-intro-group-photo"
+              src="/images/foundation/fellowship-group.jpeg"
+              width={1600}
+              height={1200}
+              alt="Fellowship participants holding certificates together on stage"
               loading="lazy"
             />
             <div>
@@ -133,9 +133,11 @@ export function Home() {
           </article>
           <article className="portal-intro-card portal-intro-reverse">
             <img
-              src={editorialImages["shared-purpose"].src}
-              {...editorialImageProps(editorialImages["shared-purpose"].src)}
-              alt={editorialImages["shared-purpose"].alt}
+              className="portal-intro-group-photo"
+              src="/images/foundation/team-meeting.jpeg"
+              width={1600}
+              height={1200}
+              alt="A group meeting around a table at the Well Being Foundation office"
               loading="lazy"
             />
             <div>

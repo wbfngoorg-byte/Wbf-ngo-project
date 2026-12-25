@@ -48,9 +48,6 @@ export function FoundationPoster({ topic }: { topic: FoundationTopic }) {
           />
           <div className="about-cinematic-hero-shade" aria-hidden="true" />
           <div className="about-cinematic-poster-title">
-            <p className="about-cinematic-poster-label">
-              WELL BEING FOUNDATION · ABOUT US
-            </p>
             <h1 id="foundation-about-title">
               <span className="about-cinematic-built">People at the</span>{" "}
               <span className="about-cinematic-word">Heart of Change</span>
@@ -109,7 +106,6 @@ export function FoundationPoster({ topic }: { topic: FoundationTopic }) {
               <span aria-hidden="true">/</span>
               <span aria-current="page">{page.label}</span>
             </nav>
-            <p className="eyebrow">WELL BEING FOUNDATION · {page.label}</p>
             <h1 id={`foundation-${topic}-title`}>{page.title}</h1>
             <p>{page.description}</p>
           </div>

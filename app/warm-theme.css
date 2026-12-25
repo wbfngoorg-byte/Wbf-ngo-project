@@ -68,9 +68,6 @@ body,
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(90deg, #103c2420 15%, #103c2440 42%, #103c24cf 100%);
-}
-.glass-site .portal-hero[data-banner-slide="1"] .portal-hero-stage::after {
   background: linear-gradient(90deg, #103c24cf, #103c2440 58%, #103c2420 85%);
 }
 .glass-site .portal-hero-actions .button.light {

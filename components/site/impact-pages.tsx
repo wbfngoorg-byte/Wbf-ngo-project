@@ -33,7 +33,6 @@ export function ImpactPoster({ topic }: { topic: ImpactTopic }) {
               )}
               <span aria-current="page">{page.title}</span>
             </nav>
-            <p className="eyebrow">WELL BEING FOUNDATION · {page.title}</p>
             <h1 id={`${topic}-title`}>{page.headline}</h1>
             <p>{page.summary}</p>
           </div>

@@ -52,7 +52,6 @@ export function ThematicDetail({ topic }: { topic: string }) {
               <span aria-hidden="true">/</span>
               <span aria-current="page">{page.title}</span>
             </nav>
-            <p className="eyebrow">WELL BEING FOUNDATION · {page.title}</p>
             <h1 id={`thematic-${topic}-title`}>{page.headline}</h1>
             <p>{page.summary}</p>
           </div>

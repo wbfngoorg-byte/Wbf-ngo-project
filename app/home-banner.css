@@ -22,8 +22,9 @@
   pointer-events: none;
 }
 .glass-site.is-home .portal-carousel-photo.is-active { visibility: visible; }
-.glass-site.is-home .portal-hero[data-banner-slide="1"] .portal-hero-inner {
+.glass-site.is-home .portal-hero .portal-hero-inner {
   justify-content: flex-start;
+  text-align: left;
 }
 .glass-site.is-home .portal-carousel-photo:nth-of-type(2) {
   object-position: 70% 45%;
@@ -33,7 +34,7 @@
   padding-top: 42px;
   padding-bottom: 80px;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: flex-start;
 }
 .glass-site.is-home .portal-hero-copy {
   width: min(560px, 49%);
