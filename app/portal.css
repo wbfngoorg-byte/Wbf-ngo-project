@@ -532,17 +532,23 @@
   align-self: start;
   width: 100%;
   height: auto;
+  aspect-ratio: 3 / 2;
   margin: 0;
+  overflow: hidden;
+  border-radius: 16px;
   background: transparent;
 }
 .glass-site #main-content .portal-opportunity-media > img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
   min-height: 0;
   max-height: none;
-  object-fit: contain;
+  object-fit: cover;
   border-radius: 16px;
+}
+.glass-site #main-content .portal-opportunity-media > .portal-opportunity-photo {
+  object-position: center bottom;
 }
 .glass-site #main-content .portal-opportunity-footer {
   display: flex;
