@@ -565,7 +565,7 @@ export function Contact({ partnership = false }: { partnership?: boolean }) {
           subject={partnership ? "Partnership inquiry" : ""}
         />
       </section>
-      <ProfileContent page="contact" />
+      <ProfileContent page="contact" showSourcePages={false} />
     </>
   );
 }
