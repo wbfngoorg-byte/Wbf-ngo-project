@@ -571,7 +571,6 @@ export function Footer() {
         <div className="footer-main">
           <div className="footer-brand">
             <Brand light />
-            <span className="footer-accent" aria-hidden="true" />
             <p>{o.footerText}</p>
             <div
               className="footer-socials"
@@ -598,7 +597,6 @@ export function Footer() {
               aria-label={"Footer: " + title}
             >
               <h3>{title}</h3>
-              <span className="footer-accent" aria-hidden="true" />
               {links.map(([label, href]) => (
                 <a
                   href={href}

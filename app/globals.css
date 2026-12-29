@@ -9604,15 +9604,6 @@ td .inline-button {
   margin-top: 9px;
   color: #cdd7c5;
 }
-.footer-accent {
-  display: block;
-  width: 28px;
-  height: 2px;
-  background: #c98349;
-}
-.forest-footer .footer-brand > .footer-accent {
-  margin-top: 22px;
-}
 .forest-footer .footer-brand > p {
   font-size: 13px;
   line-height: 1.85;
@@ -9697,9 +9688,6 @@ td .inline-button {
   color: #edf0e2;
   letter-spacing: -0.03em;
   margin: 0 0 19px;
-}
-.forest-footer .footer-column > .footer-accent {
-  margin-bottom: 24px;
 }
 .forest-footer .footer-column > a {
   display: block;
@@ -9925,9 +9913,6 @@ td .inline-button {
   }
   .forest-footer .footer-column h3 {
     font-size: 17px;
-  }
-  .forest-footer .footer-column > .footer-accent {
-    margin-bottom: 18px;
   }
   .forest-footer .footer-column > a {
     font-size: 11px;

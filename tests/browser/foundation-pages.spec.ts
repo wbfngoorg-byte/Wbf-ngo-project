@@ -16,8 +16,8 @@ for (const width of [1440, 390, 768, 320]) {
       await expect(page.locator("h1")).toHaveCount(1);
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(topic.title);
       if (key === "people") {
-        await expect(page.locator(".core-team-hero")).toBeVisible();
-        await expect(page.locator(".core-team-hero-photo")).toHaveAttribute("src", "/images/profile-2025/foundation-history.webp");
+        await expect(page.locator(".people-hero")).toBeVisible();
+        await expect(page.locator(".people-hero-photo img")).toHaveAttribute("src", "/images/team-reference/team-banner.jpeg");
       } else {
         const poster = page.locator(".foundation-poster > img");
         await expect.poll(() => poster.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);

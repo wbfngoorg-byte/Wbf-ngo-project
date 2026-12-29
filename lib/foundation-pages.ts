@@ -21,10 +21,10 @@ export const foundationPages = {
     label: "People",
     href: "/our-team/",
     image: "people",
-    title: "Built on Teamwork",
+    title: "Meet the team behind the work.",
     description:
       "Meet the people behind Well Being Foundation.",
-    alt: "Illustration of diverse community volunteers collaborating, representing teamwork rather than actual staff portraits",
+    alt: "Well Being Foundation team holding the organization banner",
   },
   partners: {
     label: "Partner",
