@@ -334,6 +334,7 @@
   flex: 0 0 244px;
   width: 244px;
   height: 200px;
+  padding: 20px;
   overflow: hidden;
   border: 1px solid #e0e8e2;
   border-radius: 16px;
@@ -343,13 +344,20 @@
 .team-partners-group img {
   display: block;
   flex-shrink: 0;
-  width: 280px;
-  height: 280px;
-  max-width: none;
-  max-height: none;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
   filter: none;
   opacity: 1;
+}
+.team-partners-window:focus-visible {
+  outline: 2px solid #176b3f;
+  outline-offset: 4px;
+}
+.team-partners-window:focus-within .team-partners-track {
+  animation-play-state: paused;
 }
 @media (hover: hover) {
   .team-partners-window:hover .team-partners-track {
@@ -374,10 +382,7 @@
     width: 200px;
     height: 164px;
     border-radius: 12px;
-  }
-  .team-partners-group img {
-    width: 230px;
-    height: 230px;
+    padding: 16px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

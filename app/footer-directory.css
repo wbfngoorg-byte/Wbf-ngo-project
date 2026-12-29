@@ -1,61 +1,56 @@
-/* A shared, white navigation directory using the same groups as the header. */
+/* The site's green palette, with a compact directory and centered brand seal. */
 .glass-site .site-footer.wbf-directory-footer {
   position: relative;
-  padding: 48px 0 28px;
-  border-top: 1px solid #dce6df;
+  margin-top: 54px;
+  padding: 94px 0 24px;
+  border-top: 2px solid #ed0000;
   border-radius: 0;
-  background: #fff;
-  color: #334b3c;
+  background: #176b3f;
+  color: #edf5ef;
 }
 .wbf-directory-footer > .container { width: min(1320px, calc(100% - 64px)); max-width: none; }
-.wbf-footer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; padding-bottom: 36px; border-bottom: 1px solid #e2e9e4; }
-.wbf-footer-identity { min-width: 0; max-width: 450px; }
-.wbf-directory-footer .official-brand { gap: 16px; width: fit-content; }
-.wbf-directory-footer .official-brand > img { width: 76px; height: 76px; flex-shrink: 0; }
-.wbf-directory-footer .official-brand strong { font-size: 32px; line-height: 1.1; color: #176b3f; }
-.wbf-directory-footer .official-brand small { font-size: 15px; color: #176b3f; }
-.wbf-directory-footer .brand-tagline { font-size: 11px; color: #617168; }
-.wbf-footer-identity > p { margin: 18px 0 0; max-width: 420px; color: #617168; font-size: 14px; line-height: 1.7; }
-.wbf-footer-connect { flex-shrink: 0; }
-.wbf-footer-connect h2 { margin: 4px 0 16px; color: #176b3f; font-size: 17px; line-height: 1.4; font-weight: 750; letter-spacing: 0; }
-.wbf-footer-socials { display: flex; gap: 10px; flex-wrap: wrap; }
-.wbf-footer-social { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #dfe6e1; border-radius: 50%; background: #fff; }
-.wbf-footer-social:hover { border-color: #176b3f; }
-.wbf-footer-email { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; min-height: 32px; font-size: 13px; color: #4a6554; text-decoration: none; overflow-wrap: anywhere; }
-.wbf-footer-navigation { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 40px; row-gap: 36px; padding: 38px 0; }
-.wbf-footer-group { min-width: 0; }
-.wbf-footer-group h3 { margin: 0 0 14px; font-size: 17px; font-weight: 750; line-height: 1.4; letter-spacing: 0; }
-.wbf-footer-group h3 > a { color: #176b3f; text-decoration: none; }
-.wbf-footer-group ul { display: flex; flex-direction: column; gap: 3px; margin: 0; padding: 0; list-style: none; }
+.wbf-footer-seal { position: absolute; top: -47px; left: 50%; transform: translateX(-50%); display: grid; place-items: center; width: 98px; height: 98px; border: 2px solid #ed0000; border-radius: 50%; background: #176b3f; box-shadow: 0 6px 20px #0b382329; }
+.wbf-footer-seal img { width: 86px; height: 86px; border-radius: 50%; }
+.wbf-footer-main { display: grid; grid-template-columns: 1.45fr .9fr 1fr 1.15fr 1.15fr; align-items: start; gap: 32px; padding-bottom: 38px; }
+.wbf-footer-main > * { min-width: 0; }
+.wbf-footer-brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
+.wbf-footer-brand > img { flex: 0 0 52px; width: 52px; height: 52px; border-radius: 50%; }
+.wbf-footer-brand strong { display: block; color: #fff; font-size: 20px; line-height: 1.25; font-weight: 750; }
+.wbf-footer-brand small { display: block; margin-top: 7px; color: #d9eadd; font-size: 11px; line-height: 1.5; }
+.wbf-footer-identity > p, .wbf-footer-connect > p { margin: 22px 0 0; color: #e1eee5; font-size: 14px; line-height: 1.8; }
+.wbf-footer-main h2 { margin: 0 0 26px; color: #fff; font-size: 15px; font-weight: 750; line-height: 1.5; letter-spacing: .08em; text-transform: uppercase; }
+.wbf-footer-group ul { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .wbf-footer-group li { margin: 0; min-width: 0; }
-.wbf-footer-group li > a { display: inline-block; padding: 6px 0; color: #415047; font-size: 14px; line-height: 1.5; text-decoration: none; overflow-wrap: break-word; }
-.wbf-directory-footer a:hover { color: #176b3f; text-decoration: underline; text-underline-offset: 4px; }
-.wbf-directory-footer :is(.official-brand, .wbf-footer-social):hover { text-decoration: none; }
-.wbf-directory-footer a:focus-visible { outline: 2px solid #176b3f; outline-offset: 4px; border-radius: 3px; }
-.wbf-footer-quick { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 24px; padding: 20px 0; border-top: 1px solid #e2e9e4; }
-.wbf-footer-quick > a { display: inline-flex; align-items: center; min-height: 36px; font-size: 13px; font-weight: 650; color: #176b3f; text-decoration: none; }
-.glass-site .wbf-directory-footer .footer-bottom { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px 28px; padding-top: 20px; border-top: 1px solid #e2e9e4; color: #66756b; font-size: 12px; line-height: 1.6; }
+.wbf-footer-group li > a, .wbf-footer-contact address > a { display: inline-block; padding: 6px 0; color: #edf5ef; font-size: 14px; line-height: 1.6; text-decoration: none; overflow-wrap: break-word; }
+.wbf-footer-contact address { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; font-style: normal; }
+.wbf-footer-contact address > a { overflow-wrap: anywhere; max-width: 100%; }
+.wbf-footer-contact address p { margin: 10px 0 0; color: #e1eee5; font-size: 13px; line-height: 1.8; }
+.wbf-footer-connect > p { margin-top: 0; }
+.wbf-footer-updates { display: inline-flex; align-items: center; justify-content: center; gap: 12px; margin-top: 20px; min-height: 44px; padding: 10px 16px; background: #e3c467; border: 1px solid #e3c467; border-radius: 9px; color: #173e2e; font-size: 13px; font-weight: 750; text-decoration: none; }
+.wbf-footer-socials { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 20px; }
+.wbf-footer-social { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #ffffff4d; border-radius: 50%; background: #fff; }
+.wbf-directory-footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.wbf-directory-footer .wbf-footer-updates:hover { background: #edce79; color: #173e2e; text-decoration: none; }
+.wbf-directory-footer :is(.wbf-footer-brand, .wbf-footer-social, .wbf-footer-seal):hover { text-decoration: none; }
+.wbf-directory-footer a:focus-visible { outline: 2px solid #f3d77f; outline-offset: 4px; border-radius: 3px; }
+.glass-site .wbf-directory-footer .footer-bottom { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px 28px; padding-top: 22px; border-top: 1px solid #ffffff33; color: #e1eee5; font-size: 12px; line-height: 1.6; }
 .wbf-directory-footer .footer-bottom nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
-.wbf-directory-footer .footer-bottom nav a { color: #52665a; text-decoration: none; }
-.glass-site .wbf-directory-footer .photo-disclosure { margin: 14px 0 0; color: #758279; font-size: 11px; line-height: 1.65; }
-@media (max-width: 1050px) { .wbf-footer-navigation { gap: 32px 24px; } }
-@media (max-width: 800px) {
+.wbf-directory-footer .footer-bottom nav a { color: #edf5ef; text-decoration: none; }
+.glass-site .wbf-directory-footer .photo-disclosure { margin: 14px 0 0; color: #d3e7da; font-size: 11px; line-height: 1.65; }
+@media (max-width: 1100px) {
+  .wbf-footer-main { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 28px; }
+  .wbf-footer-identity { grid-column: 1 / -1; max-width: 480px; }
+}
+@media (max-width: 700px) {
   .wbf-directory-footer > .container { width: calc(100% - 40px); }
-  .wbf-footer-navigation { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wbf-footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
   .glass-site .wbf-directory-footer .footer-bottom { flex-direction: column; }
-  .wbf-footer-group li > a, .wbf-footer-quick > a, .wbf-directory-footer .footer-bottom nav a { min-height: 44px; display: inline-flex; align-items: center; }
+  .wbf-footer-group li > a, .wbf-footer-contact address > a, .wbf-directory-footer .footer-bottom nav a { min-height: 44px; display: inline-flex; align-items: center; }
+  .wbf-footer-social { width: 44px; height: 44px; }
 }
-@media (max-width: 520px) {
-  .glass-site .site-footer.wbf-directory-footer { padding-top: 32px; }
+@media (max-width: 420px) {
   .wbf-directory-footer > .container { width: calc(100% - 32px); }
-  .wbf-footer-top { flex-direction: column; gap: 24px; padding-bottom: 28px; }
-  .wbf-footer-identity { max-width: 100%; }
-  .wbf-directory-footer .official-brand > img { width: 62px; height: 62px; }
-  .wbf-directory-footer .official-brand strong { font-size: 27px; }
-  .wbf-directory-footer .official-brand small { font-size: 13px; }
-  .wbf-footer-navigation { column-gap: 22px; padding-block: 28px; }
-  .wbf-footer-group h3 { font-size: 16px; margin-bottom: 10px; }
+  .wbf-footer-main { column-gap: 20px; }
+  .wbf-footer-contact, .wbf-footer-connect { grid-column: 1 / -1; }
   .wbf-footer-group li > a { font-size: 13px; }
-  .wbf-footer-quick { gap: 4px 20px; }
 }
-@media (max-width: 360px) { .wbf-footer-navigation { grid-template-columns: minmax(0, 1fr); row-gap: 24px; } }

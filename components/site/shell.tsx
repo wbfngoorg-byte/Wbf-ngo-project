@@ -1,7 +1,7 @@
 "use client";
 import { SiteLink } from "./site-link";
 
-import { SocialLogo } from "./brand-logos";
+import { SocialLogo, WbfLogo } from "./brand-logos";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import {
   Menu,
@@ -526,22 +526,25 @@ export function Header({ path }: { path: string }) {
   );
 }
 export function Footer() {
-  const { organization: o, user } = useSite();
+  const { organization: o } = useSite();
   const links: { label: string; href: string; visible: boolean }[] =
     o.navigation || navigation.map(([label, href]) => ({ label, href, visible: true }));
-  const groups = links.filter((link) => link.visible && link.href !== "/").map((link) => ({
-    ...link,
-    items: subnavigation[link.href] || [[link.href === "/store/" ? "Browse E-Store" : `Explore ${link.label}`, link.href]],
-  }));
-  const quickLinks = [
-    ["Home", "/"],
-    ["Download", "/downloads/"],
-    ["Contribute", "/donate/"],
-    ["Contact Us", "/contact/"],
-    ["Partner Form", "/csr-partnerships/#partner-form"],
-    ["Partner Login", "/partner-login/"],
-    ...(user ? [["My Account", "/user/"]] : [["Log in", "/login/"], ["Register", "/register/"]]),
-  ];
+  const omittedGroups = new Set(["/", "/focus-areas/", "/events/", "/store/"]);
+  const omittedItems = new Set([
+    "/partners/", "/credentials/", "/governance/", "/capacity-building/",
+    "/research-knowledge-management/", "/our-impact/",
+    "/license/", "/policies/", "/testimonials/", "/media/",
+    "/apprenticeship/", "/programmes/",
+  ]);
+  const groups = links
+    .filter((link) => link.visible && !omittedGroups.has(link.href))
+    .map((link) => ({
+      ...link,
+      items: (subnavigation[link.href] || [[`Explore ${link.label}`, link.href]])
+        .filter(([, href]) => !omittedItems.has(href)),
+    }));
+  const exploreLinks = groups.filter((group) => group.href !== "/get-involved/").flatMap((group) => group.items);
+  const actionLinks = groups.find((group) => group.href === "/get-involved/")?.items || [];
   const socials = [
     { kind: "instagram" as const, label: "Instagram", href: o.socialInstagram },
     { kind: "facebook" as const, label: "Facebook", href: o.socialFacebook },
@@ -554,46 +557,48 @@ export function Footer() {
   ].filter((s) => s.href);
   return (
     <footer className="site-footer wbf-directory-footer" id="site-footer">
+      <SiteLink href="/" className="wbf-footer-seal" aria-label="Well Being Foundation home">
+        <WbfLogo size={86} />
+      </SiteLink>
       <div className="container">
-        <div className="wbf-footer-top">
+        <div className="wbf-footer-main">
           <div className="wbf-footer-identity">
-            <Brand full />
+            <SiteLink href="/" className="wbf-footer-brand">
+              <WbfLogo size={52} />
+              <span><strong>Well Being Foundation</strong><small>People • Community • Change</small></span>
+            </SiteLink>
             <p>{o.footerText}</p>
           </div>
+          <nav className="wbf-footer-group" aria-label="Footer: Explore">
+            <h2>Explore</h2>
+            <ul>{exploreLinks.map(([label, href]) => <li key={href}><SiteLink href={href}>{label}</SiteLink></li>)}</ul>
+          </nav>
+          <nav className="wbf-footer-group" aria-label="Footer: Take action">
+            <h2>Take action</h2>
+            <ul>{actionLinks.map(([label, href]) => <li key={href}><SiteLink href={href}>{label}</SiteLink></li>)}</ul>
+          </nav>
+          <div className="wbf-footer-contact">
+            <h2>Contact</h2>
+            <address>
+              <SiteLink href={`mailto:${o.email}`}>{o.email}</SiteLink>
+              <SiteLink href={`tel:${String(o.phone || "").replace(/\s/g, "")}`}>{o.phone}</SiteLink>
+              {o.phone2 && <SiteLink href={`tel:${String(o.phone2).replace(/\s/g, "")}`}>{o.phone2}</SiteLink>}
+              <p>{o.address}</p>
+            </address>
+          </div>
           <div className="wbf-footer-connect">
-            <h2>Follow us</h2>
+            <h2>Stay updated</h2>
+            <p>Discover our latest stories, community activities and ways to get involved.</p>
+            <SiteLink className="wbf-footer-updates" href="/blog/">Latest updates <ArrowUpRight size={17} aria-hidden="true" /></SiteLink>
             <div className="wbf-footer-socials" aria-label="Follow Well Being Foundation">
               {socials.map((s) => (
-                <SiteLink
-                  href={s.href}
-                  key={s.kind}
-                  className="wbf-footer-social"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.label + " (opens in a new tab)"}
-                >
-                  <SocialLogo name={s.kind} size={22} />
+                <SiteLink href={s.href} key={s.kind} className="wbf-footer-social" target="_blank" rel="noopener noreferrer" aria-label={s.label + " (opens in a new tab)"}>
+                  <SocialLogo name={s.kind} size={20} />
                 </SiteLink>
               ))}
             </div>
-            <SiteLink className="wbf-footer-email" href={`mailto:${o.email}`}>{o.email} <ArrowUpRight size={15} aria-hidden="true" /></SiteLink>
           </div>
         </div>
-        <div className="wbf-footer-navigation">
-          {groups.map(({ label: title, href, items }) => (
-            <nav className="wbf-footer-group" key={href} aria-label={"Footer: " + title}>
-              <h3><SiteLink href={href}>{title}</SiteLink></h3>
-              <ul>
-                {items.map(([label, childHref]) => (
-                  <li key={childHref}><SiteLink href={childHref}>{label}</SiteLink></li>
-                ))}
-              </ul>
-            </nav>
-          ))}
-        </div>
-        <nav className="wbf-footer-quick" aria-label="Footer quick links">
-          {quickLinks.map(([label, href]) => <SiteLink href={href} key={href}>{label}</SiteLink>)}
-        </nav>
         <div className="footer-bottom">
           <span>
             © {new Date().getFullYear()} Well Being Foundation. All rights

@@ -554,15 +554,24 @@ export function Contact({ partnership = false }: { partnership?: boolean }) {
             </span>
             <ArrowUpRight size={20} />
           </SiteLink>
+          <div className="contact-office-map">
+            <iframe
+              title="Map to the Well Being Foundation office in New Delhi"
+              src="https://www.google.com/maps?q=E-26+White+House+Business+Tower+Khizrabad+New+Friends+Colony+New+Delhi+110025&output=embed"
+              width="600"
+              height="280"
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+            <p>E-26, White House Business Tower, Khizrabad, New Friends Colony, New Delhi 110025</p>
+          </div>
         </div>
         <ContactForm
           partnership={partnership}
           subject={partnership ? "Partnership inquiry" : ""}
         />
       </section>
-      <div className="contact-page-directory">
-        <ProfileContent page="contact" showSourcePages={false} />
-      </div>
     </>
   );
 }

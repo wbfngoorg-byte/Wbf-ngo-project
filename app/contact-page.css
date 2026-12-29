@@ -88,6 +88,9 @@
 .contact-page-layout .map-link > span { font-size: 14px; line-height: 1.45; }
 .glass-site #main-content .contact-page-layout .map-link small { color: #e3f0e8; font-size: 12px; margin-top: 4px; }
 .glass-site #main-content .contact-page-layout .map-link:hover { background: #125733; }
+.contact-office-map { margin-top: 16px; overflow: hidden; border: 1px solid #dfe8e2; border-radius: 14px; background: #fff; }
+.contact-office-map iframe { display: block; width: 100%; height: 280px; border: 0; }
+.glass-site #main-content .contact-office-map p { margin: 0; padding: 14px 16px; color: #617168; font-size: 12px; line-height: 1.6; }
 .glass-site #main-content .contact-page-layout .form-card {
   min-width: 0;
   padding: 32px;

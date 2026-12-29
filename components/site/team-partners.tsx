@@ -1,13 +1,6 @@
 "use client";
 
-const partners = [
-  ["indrive", "inDrive"],
-  ["medanta", "Medanta"],
-  ["ministry-of-skill", "Ministry of Skill Development and Entrepreneurship"],
-  ["nsdc", "National Skill Development Corporation"],
-  ["sector-council", "Skill Council for Green Jobs"],
-  ["skill-india", "Skill India"],
-] as const;
+import partners from "@/lib/partner-logos.json";
 
 export function TeamPartners() {
   return (
@@ -16,8 +9,8 @@ export function TeamPartners() {
         <h2 id="team-partners-title">Our CSR &amp; Government Partners</h2>
         <p>Trusted by leading organizations across India</p>
       </div>
-      <div className="team-partners-window">
-        <div className="team-partners-track">
+      <div className="team-partners-window" tabIndex={0} aria-label="Partner logos. Focus or hover to pause scrolling.">
+        <div className="team-partners-track" style={{ animationDuration: `${partners.length * 5}s` }}>
           {[false, true].map((duplicate) => (
             <ul
               className="team-partners-group"
@@ -25,14 +18,15 @@ export function TeamPartners() {
               aria-label={duplicate ? undefined : "CSR and government partners"}
               aria-hidden={duplicate ? true : undefined}
             >
-              {partners.map(([slug, name]) => (
-                <li key={slug}>
+              {partners.map((partner) => (
+                <li key={partner.src}>
                   <img
-                    src={`/partners/team-carousel/${slug}.png`}
-                    alt={duplicate ? "" : name}
-                    width={240}
-                    height={200}
+                    src={partner.src}
+                    alt={duplicate ? "" : partner.name}
+                    width={partner.width}
+                    height={partner.height}
                     loading="lazy"
+                    decoding="async"
                     draggable={false}
                   />
                 </li>
