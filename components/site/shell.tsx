@@ -580,6 +580,7 @@ export function Footer() {
           <div className="wbf-footer-contact">
             <h2>Contact</h2>
             <address>
+              <SiteLink href="/contact/">Contact Us</SiteLink>
               <SiteLink href={`mailto:${o.email}`}>{o.email}</SiteLink>
               <SiteLink href={`tel:${String(o.phone || "").replace(/\s/g, "")}`}>{o.phone}</SiteLink>
               {o.phone2 && <SiteLink href={`tel:${String(o.phone2).replace(/\s/g, "")}`}>{o.phone2}</SiteLink>}
