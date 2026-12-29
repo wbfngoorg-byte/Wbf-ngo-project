@@ -109,7 +109,7 @@ export function ContactForm({
             required
             maxLength={150}
           />
-          <Field label="Your message">
+          <Field label="Your message" required>
             <textarea
               name="message"
               rows={5}

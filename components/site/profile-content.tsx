@@ -72,7 +72,9 @@ export function ProfileContent({
     >
       <header className="profile-section-heading">
         <h2>
-          {page === "our-team"
+          {page === "contact"
+            ? "Office & contact details."
+            : page === "our-team"
             ? "People behind the journey."
             : page === "our-impact"
               ? "Progress, plans and the record behind them."
@@ -88,7 +90,7 @@ export function ProfileContent({
           >
             <div className={section.image ? "profile-story-layout" : undefined}>
               <div>
-                <h3>{section.title}</h3>
+                {page !== "contact" && <h3>{section.title}</h3>}
                 {section.paragraphs.map((text) => (
                   <p key={text}>{text}</p>
                 ))}
@@ -116,12 +118,18 @@ export function ProfileContent({
             )}
             {section.facts && (
               <dl className="profile-facts">
-                {section.facts.map(([label, value]) => (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
+                {section.facts.map(([label, value]) => {
+                  const href = page !== "contact" ? undefined
+                    : label === "Email" ? `mailto:${value}`
+                    : /telephone/i.test(label) ? `tel:${value.replace(/\s/g, "")}`
+                    : label === "Website" ? `https://${value}` : undefined;
+                  return (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>{href ? <SiteLink href={href}>{value}</SiteLink> : value}</dd>
+                    </div>
+                  );
+                })}
               </dl>
             )}
             {section.note && (

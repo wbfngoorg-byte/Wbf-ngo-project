@@ -533,19 +533,14 @@ export function Contact({ partnership = false }: { partnership?: boolean }) {
       />
       <section
         id="office-location"
-        className="section container contact-layout"
+        className="section container contact-layout contact-page-layout"
       >
-        <div>
-          <h2>
-            {partnership ? "Build something meaningful." : "Come say hello."}
-          </h2>
-          {partnership && (
-            <p>
-              Tell us about your organization, your areas of interest, and how
-              you’d like to contribute. The team can discuss a suitable approach
-              with you.
-            </p>
-          )}
+        <div className="contact-page-info">
+          <header className="contact-page-heading">
+            <p className="eyebrow">GET IN TOUCH</p>
+            <h2>Come say hello.</h2>
+            <p>Have a question or want to get involved? Find the best way to reach our team.</p>
+          </header>
           <ContactDetails />
           <SiteLink
             href="https://www.google.com/maps/search/?api=1&query=White+House+Business+Tower+Khizrabad+New+Delhi"
@@ -565,7 +560,9 @@ export function Contact({ partnership = false }: { partnership?: boolean }) {
           subject={partnership ? "Partnership inquiry" : ""}
         />
       </section>
-      <ProfileContent page="contact" showSourcePages={false} />
+      <div className="contact-page-directory">
+        <ProfileContent page="contact" showSourcePages={false} />
+      </div>
     </>
   );
 }

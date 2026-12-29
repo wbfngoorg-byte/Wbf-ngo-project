@@ -42,6 +42,7 @@ import "./store-wellness.css";
 import "./warm-theme.css";
 import "./home-notice.css";
 import "./home-events.css";
+import "./contact-page.css";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:5173")),
   title: {
