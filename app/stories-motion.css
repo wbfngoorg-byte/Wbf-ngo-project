@@ -7,7 +7,7 @@
 .glass-site .stories-motion-heading h2 { margin: 10px 0 16px; font-size: clamp(34px, 4.3vw, 60px); color: #173e2c; letter-spacing: -.045em; }
 .glass-site .stories-motion-heading p:not(.eyebrow) { font-size: 17px; line-height: 1.6; color: #536c5d; margin: 0; }
 .stories-instagram-link { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; color: #176b3f; border: 1px solid #cfdfd1; background: #ffffffb3; border-radius: 999px; padding: 14px 20px; font-weight: 600; }
-.stories-slider-controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; margin-bottom: 16px; }
+.stories-slider-controls { display: flex; align-items: center; justify-content: flex-end; gap: 16px; margin-top: 24px; margin-bottom: 16px; }
 .stories-status { color: #536c5d; font-size: 13px; font-variant-numeric: tabular-nums; }
 .stories-slider-arrows { display: flex; gap: 10px; }
 .stories-slider-arrows button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid #c8dccc; border-radius: 50%; background: white; color: #176b3f; cursor: pointer; }

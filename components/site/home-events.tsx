@@ -25,7 +25,6 @@ export function HomeEvents({ content }: { content: Entry[] }) {
         <header className="home-event-digest__heading">
           <span className="home-event-digest__badge"><span aria-hidden="true" />Events</span>
           <h2 id="home-event-digest-title">Recent <span>Events</span></h2>
-          <div className="home-event-digest__divider" aria-hidden="true"><i /><span /><i /></div>
           <p>Explore upcoming programs and recent events from the Well Being Foundation community.</p>
         </header>
         {events.length ? (

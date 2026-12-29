@@ -103,7 +103,7 @@ export function SectionTitle({
   link,
   href,
 }: {
-  label: string;
+  label?: string;
   title: string;
   description?: string;
   link?: string;
@@ -112,7 +112,7 @@ export function SectionTitle({
   return (
     <div className="section-title">
       <div>
-        <p className="eyebrow">{label}</p>
+        {label && <p className="eyebrow">{label}</p>}
         <h2>{title}</h2>
         {description && (
           <p className="muted section-description">{description}</p>

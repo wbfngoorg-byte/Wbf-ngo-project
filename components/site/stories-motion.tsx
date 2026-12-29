@@ -6,12 +6,11 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Play, X } from "@/components/icons";
 import { lockPageScroll } from "@/lib/scroll-lock";
 import { editorialAlt, editorialImageProps } from "@/lib/editorial-images";
-import { SocialLogo } from "./brand-logos";
 import stories from "@/lib/instagram-reels.json";
 
 
 export function StoriesMotion() {
-  const [position, setPosition] = useState({ first: 1, last: 4, atStart: true, atEnd: false });
+  const [position, setPosition] = useState({ atStart: true, atEnd: false });
   const [playing, setPlaying] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const track = useRef<HTMLDivElement>(null);
@@ -28,14 +27,10 @@ export function StoriesMotion() {
     const rail = track.current;
     if (!rail) return;
     const update = () => {
-      const cards = Array.from(rail.querySelectorAll<HTMLButtonElement>(".stories-reel"));
-      const bounds = rail.getBoundingClientRect();
-      const visible = cards.flatMap((card, index) => {
-        const rect = card.getBoundingClientRect();
-        return rect.right > bounds.left + 8 && rect.left < bounds.right - 8 ? [index + 1] : [];
-      });
-      setPosition({ first: visible[0] ?? 1, last: visible.at(-1) ?? 1,
-        atStart: rail.scrollLeft < 2, atEnd: rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2 });
+      const atStart = rail.scrollLeft < 2;
+      const atEnd = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
+      setPosition((previous) => previous.atStart === atStart && previous.atEnd === atEnd
+        ? previous : { atStart, atEnd });
     };
     update();
     rail.addEventListener("scroll", update, { passive: true });
@@ -61,12 +56,8 @@ export function StoriesMotion() {
             <h2 id="stories-motion-title">Stories in motion.</h2>
             <p>People, purpose and everyday moments from Well Being Foundation.</p>
           </div>
-          <SiteLink className="stories-instagram-link" href="https://www.instagram.com/wbfngo/reels/" target="_blank" rel="noreferrer">
-            <SocialLogo name="instagram" size={20} aria-hidden="true" /> @wbfngo <ArrowUpRight size={18} aria-hidden="true" />
-          </SiteLink>
         </header>
         <div className="stories-slider-controls">
-          <span className="stories-status" aria-live="polite" aria-atomic="true">{position.first}–{position.last} / {stories.length} reels</span>
           <div className="stories-slider-arrows">
             <button type="button" aria-label="Previous reels" aria-controls="stories-reel-track" disabled={position.atStart} onClick={() => move(-1)}><ArrowLeft size={20} aria-hidden="true" /></button>
             <button type="button" aria-label="Next reels" aria-controls="stories-reel-track" disabled={position.atEnd} onClick={() => move(1)}><ArrowRight size={20} aria-hidden="true" /></button>

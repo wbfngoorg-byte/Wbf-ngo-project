@@ -317,7 +317,6 @@ export function Home() {
       <StoriesMotion />
       <section className="section container portal-stories">
         <SectionTitle
-          label="NEWS & STORIES"
           title="From our community."
           description="Read about the work, activities and people connected with the foundation."
           link="All stories"
