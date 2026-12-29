@@ -1,28 +1,44 @@
-.glass-site #main-content .home-events-shortcut {
+/* Separate names keep the compact event rows clear of legacy event-grid styles. */
+.glass-site #main-content .home-event-digest {
   display: block;
-  padding-block: 20px;
+  padding: 64px 24px 36px;
+  background: repeating-linear-gradient(45deg, transparent 0 14px, #edf2f345 14px 15px), #fff;
 }
-.glass-site #main-content .home-events-shortcut-link {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: min(100%, 320px);
-  min-height: 60px;
-  padding: 16px 20px;
-  border: 1px solid #cbded1;
-  border-radius: 12px;
-  background: #fff;
-  color: #176b3f;
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.4;
-  text-decoration: none;
+.home-event-digest__inner { width: min(100%, 900px); margin-inline: auto; }
+.home-event-digest__heading { text-align: center; }
+.home-event-digest__badge { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border: 1px solid #eadca977; border-radius: 999px; background: #d7b53709; color: #b18b10; font-size: 12px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+.home-event-digest__badge > span { width: 7px; height: 7px; border-radius: 50%; background: #d1ac29; }
+.glass-site #main-content .home-event-digest__heading h2 { margin: 32px 0 12px; color: #176d62; font-size: clamp(30px, 3.8vw, 46px); font-weight: 800; line-height: 1.18; letter-spacing: -.035em; }
+.glass-site #main-content .home-event-digest__heading h2 > span { color: #bf9d27; background: linear-gradient(110deg, #cba831, #f0e3a0 52%, #cba831); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.home-event-digest__divider { display: flex; align-items: center; justify-content: center; gap: 5px; height: 14px; }
+.home-event-digest__divider > span { width: 80px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, #d7b433, #f4e8b0, #b8910d); }
+.home-event-digest__divider > i { width: 6px; height: 6px; border-radius: 50%; background: #d6b75899; transform: translateY(5px); }
+.glass-site #main-content .home-event-digest__heading p { max-width: 640px; margin: 30px auto 58px; color: #515c70; font-size: 18px; line-height: 1.7; }
+.home-event-digest__list { display: flex; flex-direction: column; gap: 16px; list-style: none; margin: 0; padding: 0; }
+.home-event-digest__list > li { min-width: 0; margin: 0; padding: 0; }
+.glass-site #main-content .home-event-digest__row { display: flex; align-items: center; gap: 18px; width: 100%; min-height: 110px; padding: 18px 20px; border: 1px solid #dfe6ea; border-radius: 17px; background: #fff; box-shadow: 0 4px 9px #182e3c0b; text-decoration: none; color: #2e3748; transition: border-color .2s ease, box-shadow .2s ease; }
+.glass-site #main-content .home-event-digest__date { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 0 0 72px; width: 72px; height: 72px; border-radius: 12px; background: linear-gradient(135deg, #176d62, #0d5149); color: #fff; }
+.home-event-digest__date > span { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; line-height: 1.4; }
+.home-event-digest__date > strong { font-size: 28px; line-height: 1.1; letter-spacing: -.03em; }
+.home-event-digest__details { flex: 1; min-width: 0; }
+.glass-site #main-content .home-event-digest__details h3 { margin: 0 0 7px; color: #2e3748; font-size: 17px; font-weight: 750; line-height: 1.35; letter-spacing: -.025em; overflow-wrap: break-word; }
+.home-event-digest__meta { display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: 14px; row-gap: 5px; color: #515c70; font-size: 13px; line-height: 1.55; }
+.home-event-digest__meta > span { display: inline-flex; align-items: flex-start; gap: 5px; min-width: 0; overflow-wrap: break-word; }
+.home-event-digest__meta svg { flex-shrink: 0; margin-top: 2px; color: #176d62; }
+.glass-site #main-content .home-event-digest__all { display: flex; align-items: center; justify-content: center; gap: 10px; width: fit-content; min-height: 44px; margin: 24px auto 0; padding: 8px 12px; border: 0; background: transparent; color: #176d62; font-size: 16px; font-weight: 700; text-decoration: none; }
+.glass-site #main-content .home-event-digest__empty { padding: 24px; border: 1px solid #dfe6ea; border-radius: 16px; background: #fff; text-align: center; color: #515c70; }
+.glass-site #main-content :is(.home-event-digest__row, .home-event-digest__all):focus-visible { outline: 2px solid #176d62; outline-offset: 4px; }
+@media (hover: hover) {
+  .glass-site #main-content .home-event-digest__row:hover { border-color: #88afa2; box-shadow: 0 6px 16px #182e3c12; }
+  .glass-site #main-content .home-event-digest__all:hover { text-decoration: underline; text-underline-offset: 4px; }
 }
-.home-events-shortcut-link svg { flex-shrink: 0; }
-.home-events-shortcut-link svg:last-child { margin-left: auto; }
-.home-events-shortcut-link span { white-space: nowrap; }
-.glass-site #main-content .home-events-shortcut-link:hover { border-color: #176b3f; }
-.glass-site #main-content .home-events-shortcut-link:focus-visible { outline: 2px solid #176b3f; outline-offset: 4px; }
-@media (max-width: 480px) {
-  .glass-site #main-content .home-events-shortcut-link { font-size: 16px; padding: 14px 16px; }
+@media (max-width: 600px) {
+  .glass-site #main-content .home-event-digest { padding: 40px 16px 24px; }
+  .glass-site #main-content .home-event-digest__heading p { font-size: 15px; margin: 22px auto 30px; }
+  .glass-site #main-content .home-event-digest__row { gap: 12px; padding: 14px; min-height: 94px; border-radius: 13px; }
+  .glass-site #main-content .home-event-digest__date { flex-basis: 58px; width: 58px; height: 64px; border-radius: 10px; }
+  .home-event-digest__date > strong { font-size: 25px; }
+  .glass-site #main-content .home-event-digest__details h3 { font-size: 15px; }
+  .home-event-digest__meta { font-size: 12px; }
 }
+@media (prefers-reduced-motion: reduce) { .glass-site #main-content .home-event-digest__row { transition: none; } }
