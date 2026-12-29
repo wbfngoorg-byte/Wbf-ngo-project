@@ -148,8 +148,6 @@ export function Home() {
         </div>
       </section>
 
-      <HomeEvents content={content} />
-
       <section className="section portal-principles">
         <div className="container">
           <div className="portal-section-heading">
@@ -325,6 +323,7 @@ export function Home() {
         />
         <StoryCards items={posts} editorial />
       </section>
+      <HomeEvents content={content} />
       <TeamPartners />
       <CTABand />
     </>
