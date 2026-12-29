@@ -30,7 +30,7 @@ import {
 import { NamedIcon, type IconName } from "@/components/icons/named-icon";
 import { useSite } from "./context";
 import { ThematicNavigation } from "./thematic-pages";
-import { ImpactPoster, ImpactContext, ImpactResources } from "./impact-pages";
+import { ImpactPoster, ImpactContext, ImpactResources, ImpactPhotoGallery } from "./impact-pages";
 import { EventPoster, EventGuide } from "./event-pages";
 import { eventPages, eventMatchesView, type EventTopic } from "@/lib/event-pages";
 import { MediaPoster, MediaGuide } from "./media-pages";
@@ -383,6 +383,7 @@ export function ImpactReports() {
   const reports = content.filter((item) => item.kind === "report");
   return <>
     <ImpactPoster topic="impact-reports" />
+    <ImpactPhotoGallery />
     <section className="section container impact-publications" aria-labelledby="impact-publications-title">
       <p className="eyebrow">FROM THE FOUNDATION</p>
       <h2 id="impact-publications-title">Published reports.</h2>
@@ -1006,10 +1007,18 @@ export function Resources({ page, sourcePage }: { page: string; sourcePage?: str
   if (page === "profile") docs = docs.filter((x) => x.category === "Profile");
   if (page === "license")
     docs = docs.filter((x) => x.category === "Registration");
-  if (page === "certificates")
-    docs = docs.filter((x) =>
-      /\bcertificates?\b/i.test(`${x.title} ${x.category}`),
-    );
+  if (page === "certificates") {
+    const certificates = [
+      { title: "12A", pattern: /\b12A\b/i },
+      { title: "80G", pattern: /\b80G\b/i },
+      { title: "CSR /1", pattern: /\bCSR\b/i },
+      { title: "ISO certificate", pattern: /\bISO\b/i },
+    ];
+    docs = certificates.flatMap(({ title, pattern }) => {
+      const document = docs.find((item) => pattern.test(item.title));
+      return document ? [{ ...document, title }] : [];
+    });
+  }
   if (page === "annual-report")
     docs = docs.filter((x) => /\bannual\b/i.test(`${x.title} ${x.category}`));
   if (page === "reports" || page === "financials")

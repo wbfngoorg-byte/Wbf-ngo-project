@@ -331,10 +331,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 244px;
-  width: 244px;
-  height: 200px;
-  padding: 20px;
+  flex: 0 0 200px;
+  width: 200px;
+  height: 152px;
+  padding: 22px;
   overflow: hidden;
   border: 1px solid #e0e8e2;
   border-radius: 16px;
@@ -378,9 +378,9 @@
     padding: 10px 8px;
   }
   .team-partners-group li {
-    flex-basis: 200px;
-    width: 200px;
-    height: 164px;
+    flex-basis: 160px;
+    width: 160px;
+    height: 124px;
     border-radius: 12px;
     padding: 16px;
   }

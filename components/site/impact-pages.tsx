@@ -1,9 +1,48 @@
 "use client";
+import Image from "next/image";
 import { SiteLink } from "./site-link";
 
 import { ArrowUpRight, BookOpen } from "@/components/icons";
 import { impactPages, type ImpactTopic } from "@/lib/impact-pages";
 import { SectionTitle } from "./shared";
+
+import { communityDreams } from "@/lib/impact-photos";
+
+export function ImpactPhotoGallery() {
+  return (
+    <section className="section container impact-photo-gallery" aria-labelledby="impact-gallery-title">
+      <div className="impact-gallery-intro">
+        <p className="eyebrow">COMMUNITY VOICES · 17 PHOTOGRAPHS</p>
+        <h2 id="impact-gallery-title">My Dream for India.</h2>
+        <p>Children share their hopes for India through messages about education, health, equality and opportunity.</p>
+        <p className="impact-gallery-hint">Select a photograph to view the full-size image in a new tab.</p>
+      </div>
+      <div className="impact-photo-grid">
+        {communityDreams.map((dream, index) => {
+          const src = `/images/impact/my-dream-for-india/${String(index + 1).padStart(2, "0")}.png`;
+          return (
+            <figure className="impact-photo-card" key={dream}>
+              <a href={src} target="_blank" rel="noopener noreferrer" aria-label={`View photograph: ${dream} (opens in a new tab)`}>
+                <Image
+                  src={src}
+                  alt={`My Dream for India: ${dream} — a message held by a young participant.`}
+                  width={1080}
+                  height={1920}
+                  sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 33vw"
+                  loading="lazy"
+                />
+              </a>
+              <figcaption>
+                <span className="impact-photo-number">{String(index + 1).padStart(2, "0")}</span>
+                <h3>{dream}</h3>
+              </figcaption>
+            </figure>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
 
 export function ImpactPoster({ topic }: { topic: ImpactTopic }) {
   const page = impactPages.find((item) => item.id === topic)!;

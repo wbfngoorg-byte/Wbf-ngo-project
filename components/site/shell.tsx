@@ -18,6 +18,11 @@ import {
   Settings,
   ClipboardList,
   Download,
+  ShieldCheck,
+  Monitor,
+  GraduationCap,
+  Award,
+  FileText,
 } from "@/components/icons";
 import { api } from "@/lib/client";
 import { lockPageScroll } from "@/lib/scroll-lock";
@@ -527,6 +532,14 @@ export function Header({ path }: { path: string }) {
 }
 export function Footer() {
   const { organization: o } = useSite();
+  const recognitions = [
+    { title: "12A", description: "Income Tax Exemption", Icon: ShieldCheck, href: "/certificates/" },
+    { title: "80G", description: "Tax Deduction Certified", Icon: ShieldCheck, href: "/certificates/" },
+    { title: "NGO Darpan", description: "NITI Aayog Registered", Icon: Monitor, href: "/license/" },
+    { title: "MSDE", description: "Skill Ministry Partner", Icon: GraduationCap, href: "/partners/#partner-logos" },
+    { title: "ISO 9001", description: "Quality Certified", Icon: Award, href: "/certificates/" },
+    { title: "GST", description: "Registered Entity", Icon: FileText, href: "/license/" },
+  ];
   const links: { label: string; href: string; visible: boolean }[] =
     o.navigation || navigation.map(([label, href]) => ({ label, href, visible: true }));
   const omittedGroups = new Set(["/", "/focus-areas/", "/events/", "/store/"]);
@@ -600,6 +613,19 @@ export function Footer() {
             </div>
           </div>
         </div>
+        <section className="wbf-footer-recognitions" aria-labelledby="footer-recognitions-title">
+          <h2 id="footer-recognitions-title">Recognized &amp; Registered Under</h2>
+          <ul>
+            {recognitions.map(({ title, description, Icon, href }) => (
+              <li key={title}>
+                <SiteLink className="wbf-footer-recognition-link" href={href}>
+                  <span className="wbf-footer-recognition-icon"><Icon size={25} aria-hidden="true" /></span>
+                  <div><h3>{title}</h3><p>{description}</p></div>
+                </SiteLink>
+              </li>
+            ))}
+          </ul>
+        </section>
         <div className="footer-bottom">
           <span>
             © {new Date().getFullYear()} Well Being Foundation. All rights

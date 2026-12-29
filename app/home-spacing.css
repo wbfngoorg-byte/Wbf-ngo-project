@@ -1,0 +1,53 @@
+/* Keep one compact rhythm between homepage sections instead of stacking
+   the larger padding used on standalone information pages. */
+.glass-site.is-home #main-content > :is(
+  .section,
+  .happy-interns,
+  .stories-motion,
+  .home-event-digest,
+  .team-partners,
+  .portal-account-band
+) {
+  padding-block: 28px;
+  margin-block: 0;
+}
+.glass-site.is-home #main-content .portal-intro-reverse {
+  margin-top: 28px;
+}
+.glass-site.is-home #main-content :is(
+  .section-title,
+  .portal-section-heading,
+  .happy-interns-heading,
+  .stories-motion-heading
+) {
+  margin-bottom: 24px;
+}
+.glass-site.is-home #main-content .home-event-digest__heading h2 {
+  margin-top: 20px;
+}
+.glass-site.is-home #main-content .home-event-digest__heading p {
+  margin-block: 20px 28px;
+}
+.glass-site.is-home #main-content .cta-band {
+  padding-block: 0;
+  margin-block: 0;
+}
+.glass-site.is-home #main-content .cta-inner {
+  min-height: 0;
+  padding-block: 32px;
+}
+@media (max-width: 600px) {
+  .glass-site.is-home #main-content > :is(
+    .section,
+    .happy-interns,
+    .stories-motion,
+    .home-event-digest,
+    .team-partners,
+    .portal-account-band
+  ) {
+    padding-block: 20px;
+  }
+  .glass-site.is-home #main-content .portal-intro-reverse {
+    margin-top: 20px;
+  }
+}

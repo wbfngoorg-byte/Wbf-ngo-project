@@ -21,12 +21,17 @@
 .happy-interns-controls button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #c8d8c8; border-radius: 50%; background: #ffffff; color: #176b3f; cursor: pointer; }
 .happy-interns-controls button:hover, .happy-interns-link:hover { background: #ffffff; }
 .happy-interns :is(button, a, [tabindex]):focus-visible { outline: 3px solid #238149; outline-offset: 4px; }
+.home-impact-gallery .home-impact-slide { flex-basis: calc((100% - 72px) / 4); margin: 0; background: #fff; border: 1px solid #d7e6da; user-select: none; }
+.home-impact-gallery .home-impact-slide img { aspect-ratio: 9 / 16; }
+.home-impact-slide figcaption { padding: 16px; color: #176b3f; font-size: 16px; font-weight: 600; line-height: 1.5; }
 @media (max-width: 900px) {
+  .home-impact-gallery .home-impact-slide { flex-basis: calc((100% - 20px) / 2); }
   .happy-interns-slide { flex-basis: calc((100% - 20px) / 2); }
   .happy-interns-track { gap: 20px; }
   .happy-interns-heading { align-items: flex-start; }
 }
 @media (max-width: 600px) {
+  .home-impact-gallery .home-impact-slide { flex-basis: 82%; }
   .glass-site .happy-interns { scroll-margin-top: 150px; }
   .happy-interns-heading { display: block; margin-bottom: 24px; }
   .happy-interns-link { margin-top: 20px; font-size: 14px; }

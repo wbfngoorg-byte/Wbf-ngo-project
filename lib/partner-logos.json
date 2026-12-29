@@ -1,5 +1,17 @@
 [
   {
+    "name": "Radware",
+    "src": "/partners/supplied/radware.png",
+    "width": 677,
+    "height": 138
+  },
+  {
+    "name": "SAIFI Healing Touch Research Bureau for Social Welfare of India",
+    "src": "/partners/supplied/saifi-healing-touch.png",
+    "width": 768,
+    "height": 768
+  },
+  {
     "name": "91springboard",
     "src": "/partners/optimized/91springboard.webp",
     "width": 320,

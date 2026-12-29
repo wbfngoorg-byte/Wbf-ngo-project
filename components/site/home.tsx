@@ -7,6 +7,7 @@ import { useSite } from "./context";
 import { FocusCarousel } from "./focus-carousel";
 import { StoriesMotion } from "./stories-motion";
 import { HappyInterns } from "./happy-interns";
+import { HomeImpactGallery } from "./home-impact-gallery";
 import { HomeNotice } from "./home-notice";
 import { HomeEvents } from "./home-events";
 import { TeamPartners } from "./team-partners";
@@ -311,6 +312,7 @@ export function Home() {
         </div>
       </section>
 
+      <HomeImpactGallery />
       <HappyInterns />
       <StoriesMotion />
       <section className="section container portal-stories">
