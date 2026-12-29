@@ -33,11 +33,18 @@
 @media (hover: hover) { .home-notice-window:hover .home-notice-track { animation-play-state: paused; } }
 @keyframes home-notice-scroll { to { transform: translateX(-50%); } }
 @media (max-width: 600px) {
-  .home-notice-label { padding: 8px 10px; gap: 5px; font-size: 11px; }
-  .home-notice-label svg { width: 14px; height: 14px; }
-  .glass-site #main-content .home-notice-text { font-size: 15px; }
-  .home-notice-unit { gap: 28px; padding-inline: 18px; }
-  .home-notice-toggle { width: 44px; }
+  .glass-site #main-content .home-notice {
+    min-height: 36px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  .home-notice-label { padding: 6px 8px; gap: 4px; font-size: 10px; line-height: 20px; letter-spacing: .04em; }
+  .home-notice-label svg { width: 12px; height: 12px; }
+  .glass-site #main-content .home-notice-text { font-size: 13px; font-weight: 500; line-height: 20px; }
+  .home-notice-unit { gap: 20px; padding-inline: 12px; }
+  .home-notice-separator { font-size: 12px; }
+  .home-notice-toggle { width: 36px; min-height: 34px; padding: 0; }
+  .home-notice-toggle svg { width: 15px; height: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .home-notice-track { width: 100%; animation: none; }
