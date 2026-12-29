@@ -148,7 +148,7 @@ export function Home() {
         </div>
       </section>
 
-      <HomeEvents content={content} />
+      <HomeEvents />
 
       <section className="section portal-principles">
         <div className="container">
