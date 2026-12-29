@@ -50,12 +50,12 @@
   -webkit-backdrop-filter: none;
 }
 .glass-site .wbf-masthead.emerald-glass-header[data-scrolled] :is(.masthead-mega, .header-account-menu) {
-  background: linear-gradient(115deg, #ffffffed, #edf8f0de 55%, #ffffffeb);
+  background: #ffffff;
   color: #176b3f;
   border-color: #ffffffd9;
   box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 #d8eade99, 0 20px 48px #123f2924;
-  backdrop-filter: blur(24px) saturate(135%);
-  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 .glass-site .wbf-masthead.emerald-glass-header[data-scrolled] :is(.masthead-mega-heading > span, .header-account-summary strong, .masthead-mega-links > a > svg) {
   color: #176b3f;
@@ -67,7 +67,7 @@
   border-color: #dce9dd;
 }
 .glass-site .wbf-masthead.emerald-glass-header[data-scrolled] :is(.header-action:hover, .masthead-toggle:hover, .mobile-contribute:hover, .masthead-location:hover, .masthead-mega-links > a:hover, .masthead-mega-links > a[aria-current="page"], .header-account-menu > a:hover, .header-account-menu > button:hover) {
-  background: #edf7ed;
+  background: #ffffff;
   color: #0b6536;
   border-color: #c4dfcb;
   box-shadow: none;
@@ -176,8 +176,21 @@
     height: 36px;
   }
   .glass-site .wbf-masthead .masthead-mega-links {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px 36px;
+    grid-template-columns: none;
+    grid-template-rows: 1fr;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(180px, 1fr);
+    gap: 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding-bottom: 10px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: #97b5a1 #edf4ef;
+  }
+  .glass-site .wbf-masthead .masthead-mega-links:focus-visible {
+    outline: 2px solid #176b3f;
+    outline-offset: 4px;
   }
   .glass-site .wbf-masthead.emerald-glass-header[data-scrolled] .masthead-mega-links > a {
     justify-content: space-between;
@@ -188,6 +201,7 @@
     font-size: 14px;
     font-weight: 500;
     line-height: 1.5;
+    scroll-snap-align: start;
   }
   .glass-site .wbf-masthead .masthead-nav-label > button[aria-expanded="true"] > svg {
     transform: rotate(180deg);
@@ -201,27 +215,27 @@
     height: 14px;
   }
 }
-/* Glass tiles share the same treatment across all navigation groups. */
+/* Opaque white tiles across all navigation groups. */
 .glass-site .wbf-masthead.emerald-glass-header[data-scrolled] :is(.masthead-mega-links > a, .header-account-menu > a, .masthead-mega-heading > button) {
-  background: linear-gradient(125deg, #ffffffb8, #ffffff52);
-  border-color: #ffffffd9;
+  background: #ffffff;
+  border-color: #e4e9e5;
   box-shadow: inset 0 1px 0 #ffffffeb, 0 3px 12px #163e2608;
   transition: background 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 .glass-site .wbf-masthead.emerald-glass-header[data-scrolled] :is(.masthead-mega-links > a, .header-account-menu > a, .masthead-mega-heading > button):is(:hover, :focus-visible, [aria-current="page"]) {
-  background: linear-gradient(125deg, #ffffffeb, #daf0dccc);
+  background: #ffffff;
   border-color: #aecfb9;
   color: #0b5934;
   box-shadow: inset 0 1px 0 #fff, 0 6px 18px #164b3014;
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass-site .wbf-masthead.emerald-glass-header[data-scrolled] :is(.masthead-mega, .header-account-menu) {
-    background: #f2f8f3;
+    background: #ffffff;
   }
 }
 @media (prefers-reduced-transparency: reduce) {
   .glass-site .wbf-masthead.emerald-glass-header[data-scrolled] :is(.masthead-mega, .header-account-menu) {
-    background: #f2f8f3;
+    background: #ffffff;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }

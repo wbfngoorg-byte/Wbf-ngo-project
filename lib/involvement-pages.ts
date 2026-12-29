@@ -111,22 +111,6 @@ export const involvementPages = [
     ],
   },
   {
-    id: "fellowship",
-    title: "Fellowship",
-    headline: "Fellowship",
-    summary: "Explore fellowship opportunities with Well Being Foundation.",
-    alt: "Illustration of young adult learners working with a mentor in a community workspace",
-    introduction: "Contact the foundation to discuss fellowship opportunities, your interests and how you would like to contribute. The team can share current availability and programme details.",
-    emptyTitle: "Fellowship enquiries",
-    emptyText: "Connect with the team for information about available opportunities.",
-    guideTitle: "Start a conversation about your next step.",
-    points: [
-      { title: "Share your interests", text: "Tell us about your background, experience and the community issues you would like to work on." },
-      { title: "Explore the opportunity", text: "Ask the team about eligibility, duration, location, mentorship and any financial support associated with an available fellowship." },
-      { title: "Confirm how to apply", text: "Request the application process and deadlines directly from the foundation before submitting an application." },
-    ],
-  },
-  {
     id: "rfps-and-announcements",
     title: "RFPs and Announcements",
     headline: "Open notices. Clear next steps.",
@@ -161,7 +145,6 @@ const involvementIcons = {
   internships: "book-open",
   apprenticeship: "lightbulb",
   "become-a-volunteer": "handshake",
-  fellowship: "graduation-cap",
   "rfps-and-announcements": "file",
 } as const;
 

@@ -5,15 +5,15 @@
   --glass-shadow: 0 12px 36px rgba(25, 55, 44, 0.07), inset 0 1px 0 #fff;
 }
 body {
-  background: #eff3ef;
+  background: #ffffff;
 }
 .glass-site,
 .admin-app {
-  background: linear-gradient(135deg, #e8efea 0%, #f5f3ed 44%, #e7efed 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #f5f3ed 44%, #e7efed 100%);
   color: #243e34;
 }
 .glass-site {
-  --ivory: #f4f5f0;
+  --ivory: #ffffff;
   --paper: #ffffffb8;
   --muted: #586b61;
 }
@@ -131,7 +131,7 @@ body {
 .glass-site :is(.wbf-masthead) {
   border-radius: 0;
   padding: 0;
-  background: #f5f8f2cc;
+  background: #ffffffcc;
 }
 .glass-site .masthead-bar {
   background: transparent;
@@ -180,7 +180,7 @@ body {
   margin: 26px auto 0;
   min-height: 660px;
   height: auto;
-  background: #dbe5de;
+  background: #ffffff;
   border-radius: 28px;
   overflow: hidden;
   padding: 30px;
@@ -219,7 +219,7 @@ body {
   max-width: none;
   margin: 0;
   padding: 38px;
-  background: #f8faf1d6;
+  background: #ffffffd6;
   border-radius: 24px;
 }
 .glass-site #main-content .banner-copy h1 {
@@ -480,7 +480,7 @@ body {
 }
 .glass-site .gather-date {
   border-radius: 12px;
-  background: #e5eee4b3;
+  background: #ffffffb3;
 }
 .glass-site .participation-photo > img {
   display: block;
@@ -505,7 +505,7 @@ body {
     .values-band,
     .profile-purpose
   ) {
-  background: #d9e7de80;
+  background: #ffffff80;
   border-block: 1px solid #ffffffbc;
   backdrop-filter: blur(14px);
 }
@@ -599,7 +599,7 @@ body {
 .glass-site .profile-banner {
   margin: 24px 3% 0;
   border-radius: 24px;
-  background: #e4ede4;
+  background: #ffffff;
   overflow: hidden;
 }
 .glass-site .profile-banner-art {
@@ -620,7 +620,7 @@ body {
   border-radius: 24px;
 }
 .glass-site .page-hero {
-  background: #e4ece18c;
+  background: #ffffff8c;
   margin: 24px 3% 0;
   border: 1px solid #ffffffd9;
   border-radius: 24px;
@@ -677,7 +677,7 @@ body {
 }
 .admin-sidebar {
   border-radius: 0;
-  background: #f1f6efde;
+  background: #ffffffde;
 }
 .admin-topbar {
   border-radius: 0;
@@ -690,11 +690,11 @@ body {
   (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
 ) {
   :root {
-    --glass-surface: #f6f9f3;
+    --glass-surface: #ffffff;
   }
   .glass-site .editorial-hero .banner-copy,
   .glass-site .masthead-dropdown {
-    background: #f5f8f0;
+    background: #ffffff;
   }
 }
 @media (max-width: 1100px) {
@@ -753,7 +753,7 @@ body {
     width: 100%;
     padding: 26px 22px;
     border-radius: 18px;
-    background: #f8faf1eb;
+    background: #ffffffeb;
   }
   .glass-site #main-content .banner-copy h1 {
     font-size: clamp(35px, 7vw, 52px);
@@ -889,11 +889,11 @@ body {
 }
 @media (prefers-reduced-transparency: reduce) {
   .glass-site {
-    --glass-surface: #f7f9f3;
+    --glass-surface: #ffffff;
   }
   .glass-site .banner-copy,
   .glass-site .masthead-dropdown {
-    background: #f7f9f3;
+    background: #ffffff;
   }
 }
 /* Contrast and shared account surfaces. */

@@ -1,4 +1,6 @@
 "use client";
+import { SiteLink } from "./site-link";
+
 import { ArrowUpRight, BookOpen } from "@/components/icons";
 import { impactPages, type ImpactTopic } from "@/lib/impact-pages";
 import { SectionTitle } from "./shared";
@@ -23,11 +25,11 @@ export function ImpactPoster({ topic }: { topic: ImpactTopic }) {
         <div className="container foundation-poster-inner">
           <div className="foundation-poster-copy">
             <nav aria-label="Breadcrumb">
-              <a href="/">Home</a>
+              <SiteLink href="/">Home</SiteLink>
               <span aria-hidden="true">/</span>
               {topic !== "our-impact" && (
                 <>
-                  <a href="/our-impact/">Impact</a>
+                  <SiteLink href="/our-impact/">Impact</SiteLink>
                   <span aria-hidden="true">/</span>
                 </>
               )}
@@ -41,13 +43,13 @@ export function ImpactPoster({ topic }: { topic: ImpactTopic }) {
       <nav className="foundation-topic-nav" aria-label="Explore impact">
         <div className="container">
           {impactPages.map((item) => (
-            <a
+            <SiteLink
               key={item.id}
               href={item.href}
               aria-current={item.id === topic ? "page" : undefined}
             >
               {item.title}
-            </a>
+            </SiteLink>
           ))}
         </div>
       </nav>
@@ -139,14 +141,14 @@ export function ImpactResources() {
       />
       <div className="foundation-content-grid">
         {resources.map((item) => (
-          <a className="foundation-link-card" key={item.href} href={item.href}>
+          <SiteLink className="foundation-link-card" key={item.href} href={item.href}>
             <BookOpen size={27} aria-hidden="true" />
             <h3>{item.title}</h3>
             <p>{item.text}</p>
             <span>
               Explore <ArrowUpRight size={18} aria-hidden="true" />
             </span>
-          </a>
+          </SiteLink>
         ))}
       </div>
     </section>

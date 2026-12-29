@@ -1,4 +1,6 @@
 "use client";
+import { SiteLink } from "./site-link";
+
 import { ArrowUpRight, BookOpen } from "@/components/icons";
 import { thematicPages } from "@/lib/thematic-pages";
 import { useSite } from "./context";
@@ -10,14 +12,14 @@ export function ThematicNavigation({ active }: { active?: string }) {
     <nav className="foundation-topic-nav" aria-label="Explore thematic areas">
       <div className="container">
         {thematicPages.map((item) => (
-          <a
+          <SiteLink
             key={item.id}
             href={item.href}
             aria-label={item.title}
             aria-current={item.id === active ? "page" : undefined}
           >
             {item.shortLabel}
-          </a>
+          </SiteLink>
         ))}
       </div>
     </nav>
@@ -46,9 +48,9 @@ export function ThematicDetail({ topic }: { topic: string }) {
         <div className="container foundation-poster-inner">
           <div className="foundation-poster-copy">
             <nav aria-label="Breadcrumb">
-              <a href="/">Home</a>
+              <SiteLink href="/">Home</SiteLink>
               <span aria-hidden="true">/</span>
-              <a href="/our-work/">Thematic Area</a>
+              <SiteLink href="/our-work/">Thematic Area</SiteLink>
               <span aria-hidden="true">/</span>
               <span aria-current="page">{page.title}</span>
             </nav>
@@ -114,7 +116,7 @@ export function ThematicDetail({ topic }: { topic: string }) {
         <SectionTitle label="RELATED INFORMATION" title="Take the next step." />
         <div className="foundation-content-grid">
           {page.resources.map((item) => (
-            <a
+            <SiteLink
               className="foundation-link-card"
               key={item.href}
               href={item.href}
@@ -125,7 +127,7 @@ export function ThematicDetail({ topic }: { topic: string }) {
               <span>
                 Explore <ArrowUpRight size={18} aria-hidden="true" />
               </span>
-            </a>
+            </SiteLink>
           ))}
         </div>
       </section>

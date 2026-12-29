@@ -8,7 +8,7 @@
 }
 .glass-site.is-home .portal-intro {
   isolation: isolate;
-  background: radial-gradient(at 100% 20%, #d5f4b9 0%, #0000 42%), #ffffff;
+  background: radial-gradient(at 100% 20%, #ffffff 0%, #0000 42%), #ffffff;
   padding-block: clamp(40px, 6vw, 88px);
   position: relative;
   overflow: clip;
@@ -18,7 +18,7 @@
   position: relative;
 }
 .glass-site.is-home .portal-intro-card {
-  background: linear-gradient(145deg, #fffffff5, #f6fcefec);
+  background: linear-gradient(145deg, #fffffff5, #ffffffec);
   border: 1px solid #dbe8d9;
   border-radius: 28px;
   box-shadow:
@@ -33,11 +33,11 @@
   margin-top: 42px;
 }
 .glass-site.is-home .portal-principles {
-  background: #eaf3e5;
+  background: #ffffff;
   border-block: 1px solid #d7e9df;
 }
 .glass-site.is-home .portal-principle-grid article {
-  background: linear-gradient(155deg, #ffffff, #f7fcf2);
+  background: linear-gradient(155deg, #ffffff, #ffffff);
   border: 1px solid #d6e5d2;
   border-radius: 25px;
   box-shadow: 0 20px 40px -28px #164e3666;
@@ -63,7 +63,7 @@
     0 8px 16px -6px #145a3d55;
 }
 .glass-site.is-home .portal-discovery {
-  background: radial-gradient(at 5% 100%, #d9eec5, #0000 55%), #ffffff;
+  background: radial-gradient(at 5% 100%, #ffffff, #0000 55%), #ffffff;
 }
 .glass-site.is-home
   :is(.portal-discovery-card, .portal-feature-card, .portal-events) {
@@ -182,7 +182,7 @@
 .focus-carousel-controls button {
   color: #145638;
   cursor: pointer;
-  background: #f7fcf2;
+  background: #ffffff;
   border: 1px solid #bad1b6;
   border-radius: 50%;
   place-items: center;
@@ -258,7 +258,7 @@
     opacity: 0;
     background: radial-gradient(
       circle at var(--glow-x, 50%) var(--glow-y, 50%),
-      #dfffc428,
+      #ffffff28,
       transparent 65%
     );
     transition: opacity 0.3s;

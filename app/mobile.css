@@ -149,11 +149,11 @@
     visibility: visible; inset: 0 auto 0 0; z-index: 80;
     width: min(300px, calc(100vw - 52px)); height: 100dvh;
     border-radius: 0 20px 20px 0; overflow-y: auto; overscroll-behavior: contain;
-    background: #f0f8f3; padding-top: 64px;
+    background: #ffffff; padding-top: 64px;
   }
   .admin-app .admin-drawer-close {
     display: grid; place-items: center; position: absolute; top: 12px; right: 12px;
-    width: 44px; height: 44px; border: 0; border-radius: 10px; background: #dcece1; color: #174b37;
+    width: 44px; height: 44px; border: 0; border-radius: 10px; background: #ffffff; color: #174b37;
   }
   .admin-app .admin-topbar > .mobile-toggle { width: 44px; height: 44px; }
   .admin-app :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { font-size: 16px; }

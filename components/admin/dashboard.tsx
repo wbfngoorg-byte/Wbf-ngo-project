@@ -42,6 +42,7 @@ import {
 } from "../site/shared";
 import { StoreManager } from "./store-manager";
 import { NavigationEditor } from "./navigation-editor";
+import { HomeNoticeSettings } from "./home-notice-settings";
 import { ContentEditor } from "./editor";
 import { Employees } from "./employees";
 import { Registrations } from "./registrations";
@@ -1484,6 +1485,12 @@ function SettingsPanel({ data, onSave, busy }: any) {
     );
   return (
     <>
+      <HomeNoticeSettings
+        key={JSON.stringify([data.organization.homeNoticeText, data.organization.homeNoticeEnabled])}
+        notice={data.organization}
+        busy={busy}
+        onSave={onSave}
+      />
       <form
         className="admin-card settings-form"
         onSubmit={(e) => {
@@ -1500,7 +1507,7 @@ function SettingsPanel({ data, onSave, busy }: any) {
         </p>
         <div className="form-grid">
           {Object.entries(data.organization)
-            .filter(([k]) => !["maintenance", "navigation"].includes(k))
+            .filter(([k]) => !["maintenance", "navigation", "homeNoticeText", "homeNoticeEnabled"].includes(k))
             .map(([key, val]: any) => (
               <Field
                 key={key}

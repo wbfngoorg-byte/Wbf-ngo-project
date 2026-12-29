@@ -88,7 +88,7 @@
   gap: 10px;
 }
 .profile-directory li {
-  background: #edf4e7;
+  background: #ffffff;
   border-radius: 10px;
   padding: 13px 16px;
   overflow-wrap: anywhere;
@@ -155,7 +155,7 @@
   margin: 24px 0;
 }
 .profile-facts > div {
-  background: #edf4e7;
+  background: #ffffff;
   border-radius: 12px;
   padding: 18px 22px;
 }
@@ -174,7 +174,7 @@
 .profile-context-note {
   border-left: 3px solid #70945a;
   padding: 12px 16px;
-  background: #f2f5e9;
+  background: #ffffff;
   font-size: 13px;
   line-height: 1.75;
   margin-top: 24px;
@@ -274,7 +274,7 @@
   margin-top: 30px;
   border: 1px solid #cee1c9;
   border-radius: 20px;
-  background: #f2f7eb;
+  background: #ffffff;
 }
 .profile-publication-link > svg {
   flex-shrink: 0;
@@ -300,7 +300,7 @@
 }
 .profile-index-grid a {
   justify-content: space-between;
-  background: #edf4e7;
+  background: #ffffff;
   border: 1px solid #d6e3cd;
   border-radius: 14px;
   padding: 24px;
@@ -341,7 +341,7 @@
   border-radius: 10px;
   border: 1px solid #98b093;
   color: #224c36;
-  background: #edf4e7;
+  background: #ffffff;
   cursor: pointer;
 }
 .profile-preview-controls button:disabled {

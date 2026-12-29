@@ -284,13 +284,12 @@ export function errorResponse(e: unknown) {
 }
 
 export async function organizationSettings(db: Database) {
-  const organization = {
-    ...defaults,
-    ...JSON.parse(
-      (await first(db, "SELECT value FROM settings WHERE id='organization'"))
-        .value,
-    ),
-  };
+  const row = await first(db, "SELECT value FROM settings WHERE id='organization'");
+  return normalizeOrganization(row?.value);
+}
+
+export function normalizeOrganization(value?: string | null) {
+  const organization = { ...defaults, ...JSON.parse(value || "{}") };
   // Keep saved navigation from older installations aligned with renamed labels.
   if (Array.isArray(organization.navigation)) {
     organization.navigation = organization.navigation.map(
@@ -319,7 +318,7 @@ export async function organizationSettings(db: Database) {
       "/store",
     ].every((href) => saved.some((link) => key(link.href) === href));
     const hasNewMenus = saved.some((link) =>
-      ["/our-impact", "/focus-areas", "/blog"].includes(key(link.href)),
+      ["/our-impact", "/focus-areas"].includes(key(link.href)),
     );
     if (previousLayout && !hasNewMenus) {
       organization.navigation = [
@@ -336,20 +335,10 @@ export async function organizationSettings(db: Database) {
         ),
       ];
     }
-    const current = organization.navigation as typeof saved;
-    const foundationIndex = current.findIndex(
-      (link) => key(link.href) === "/about",
+    // Nested sections stay out of the header, including on older saved menus.
+    organization.navigation = (organization.navigation as typeof saved).filter(
+      (link) => !["/governance", "/blog", "/media"].includes(key(link.href)),
     );
-    if (
-      foundationIndex >= 0 &&
-      !current.some((link) => key(link.href) === "/governance")
-    ) {
-      organization.navigation = [
-        ...current.slice(0, foundationIndex + 1),
-        { label: "Governance", href: "/governance/", visible: true },
-        ...current.slice(foundationIndex + 1),
-      ];
-    }
   }
   return organization;
 }

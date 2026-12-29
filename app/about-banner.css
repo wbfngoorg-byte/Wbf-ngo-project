@@ -305,7 +305,7 @@
   background: linear-gradient(110deg, #e0eef1, #f1f7f6);
 }
 .glass-site .about-overview-purpose .about-overview-mission {
-  background: linear-gradient(110deg, #e0edcc, #f1f6e9);
+  background: linear-gradient(110deg, #ffffff, #ffffff);
   border-color: #dce8d0;
 }
 .glass-site .about-overview-purpose h3 {
@@ -377,7 +377,7 @@
   padding: 30px;
   border: 1px solid #dce6d8;
   border-radius: 22px;
-  background: linear-gradient(135deg, #fffffff5, #f6faf0d9);
+  background: linear-gradient(135deg, #fffffff5, #ffffffd9);
   box-shadow: 0 10px 32px #173e2610;
 }
 .about-values-cards svg {
@@ -414,7 +414,7 @@
   color: #214d35;
 }
 .about-explore-cards > a:hover {
-  background: #edf5e7;
+  background: #ffffff;
   border-color: #9dbb96;
 }
 .about-explore-cards svg {
@@ -451,7 +451,7 @@
   margin-top: 48px;
   padding: 32px;
   border-radius: 22px;
-  background: #e9f1e2;
+  background: #ffffff;
   border: 1px solid #d5e2cb;
 }
 .about-locations ul {
@@ -530,7 +530,7 @@
   background: linear-gradient(120deg, #174a2b, #286646);
 }
 .glass-site .about-banner-link {
-  background: #eef6e4dc;
+  background: #ffffffdc;
   border: 1px solid #ffffff99;
   border-radius: 14px;
   box-shadow:
@@ -623,7 +623,7 @@
     -webkit-backdrop-filter: none;
   }
   .glass-site .about-banner-link {
-    background: #eef6e4;
+    background: #ffffff;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }

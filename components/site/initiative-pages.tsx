@@ -1,4 +1,6 @@
 "use client";
+import { SiteLink } from "./site-link";
+
 import { ArrowUpRight, BookOpen } from "@/components/icons";
 import { initiativePages, type InitiativeTopic } from "@/lib/initiative-pages";
 import { ButtonLink, SectionTitle } from "./shared";
@@ -35,9 +37,9 @@ export function InitiativeDetail({ topic }: { topic: InitiativeTopic }) {
         <div className="container foundation-poster-inner">
           <div className="foundation-poster-copy">
             <nav aria-label="Breadcrumb">
-              <a href="/">Home</a>
+              <SiteLink href="/">Home</SiteLink>
               <span aria-hidden="true">/</span>
-              <a href="/focus-areas/">Initiatives</a>
+              <SiteLink href="/focus-areas/">Initiatives</SiteLink>
               <span aria-hidden="true">/</span>
               <span aria-current="page">{page.title}</span>
             </nav>
@@ -53,14 +55,14 @@ export function InitiativeDetail({ topic }: { topic: InitiativeTopic }) {
       >
         <div className="container">
           {initiativePages.map((item) => (
-            <a
+            <SiteLink
               key={item.id}
               href={item.href}
               aria-label={item.title}
               aria-current={item.id === topic ? "page" : undefined}
             >
               {item.title}
-            </a>
+            </SiteLink>
           ))}
         </div>
       </nav>
@@ -88,7 +90,7 @@ export function InitiativeDetail({ topic }: { topic: InitiativeTopic }) {
             title="Explore the Project HER workshop."
             description="See the published event record for its date, venue and details. Contact the team about future activities."
           />
-          <a
+          <SiteLink
             className="foundation-link-card initiative-workshop-card"
             href={contentPath(workshop)}
           >
@@ -101,7 +103,7 @@ export function InitiativeDetail({ topic }: { topic: InitiativeTopic }) {
               View workshop details{" "}
               <ArrowUpRight size={18} aria-hidden="true" />
             </span>
-          </a>
+          </SiteLink>
         </section>
       )}
       <section className="foundation-band">
@@ -128,7 +130,7 @@ export function InitiativeDetail({ topic }: { topic: InitiativeTopic }) {
         />
         <div className="foundation-content-grid">
           {page.resources.map((item) => (
-            <a
+            <SiteLink
               className="foundation-link-card"
               key={item.href}
               href={item.href}
@@ -139,7 +141,7 @@ export function InitiativeDetail({ topic }: { topic: InitiativeTopic }) {
               <span>
                 Explore <ArrowUpRight size={18} aria-hidden="true" />
               </span>
-            </a>
+            </SiteLink>
           ))}
         </div>
       </section>

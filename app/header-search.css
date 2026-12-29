@@ -36,7 +36,7 @@
   width: 1px;
   flex: 0 0 1px;
   margin: 0 10px;
-  background: #dce2d7;
+  background: #ffffff;
 }
 .glass-site .wbf-masthead .masthead-search :is(a, button) {
   display: inline-flex;
@@ -54,7 +54,7 @@
 }
 .glass-site .wbf-masthead .masthead-search :is(a, button):hover {
   color: #246331;
-  background: #f0f6e9;
+  background: #ffffff;
 }
 .glass-site .wbf-masthead .masthead-search :is(a, button) svg {
   width: 24px;

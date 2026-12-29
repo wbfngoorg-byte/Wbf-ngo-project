@@ -1,4 +1,6 @@
 "use client";
+import { SiteLink } from "./site-link";
+
 import { CalendarDays } from "@/components/icons";
 import { eventPages, type EventTopic } from "@/lib/event-pages";
 import { SectionTitle } from "./shared";
@@ -23,9 +25,9 @@ export function EventPoster({ topic }: { topic: EventTopic }) {
         <div className="container foundation-poster-inner">
           <div className="foundation-poster-copy">
             <nav aria-label="Breadcrumb">
-              <a href="/">Home</a>
+              <SiteLink href="/">Home</SiteLink>
               <span aria-hidden="true">/</span>
-              <a href="/events/">Events</a>
+              <SiteLink href="/events/">Events</SiteLink>
               <span aria-hidden="true">/</span>
               <span aria-current="page">{page.title}</span>
             </nav>
@@ -38,13 +40,13 @@ export function EventPoster({ topic }: { topic: EventTopic }) {
       <nav className="foundation-topic-nav" aria-label="Explore events">
         <div className="container">
           {eventPages.map((item) => (
-            <a
+            <SiteLink
               key={item.id}
               href={`/${item.id}/`}
               aria-current={item.id === topic ? "page" : undefined}
             >
               {item.title}
-            </a>
+            </SiteLink>
           ))}
         </div>
       </nav>
@@ -76,9 +78,9 @@ export function EventGuide({ topic }: { topic: EventTopic }) {
               foundation.
             </p>
           </div>
-          <a className="button" href="/contact/">
+          <SiteLink className="button" href="/contact/">
             Contact the team
-          </a>
+          </SiteLink>
         </div>
       </div>
     </section>

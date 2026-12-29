@@ -1,11 +1,13 @@
 "use client";
+import { SiteLink } from "./site-link";
+import { SectionTitle } from "./shared";
+
 import { MessageCircle } from "@/components/icons";
 import {
   involvementPages,
   involvementLinks,
   type InvolvementTopic,
 } from "@/lib/involvement-pages";
-import { SectionTitle } from "./shared";
 
 export function InvolvementPoster({ topic }: { topic: InvolvementTopic }) {
   const page = involvementPages.find((item) => item.id === topic)!;
@@ -17,7 +19,7 @@ export function InvolvementPoster({ topic }: { topic: InvolvementTopic }) {
         aria-labelledby={`${topic}-title`}
       >
         <img
-          src={`/images/involvement/${topic === "fellowship" ? "internships" : page.id}.webp`}
+          src={`/images/involvement/${page.id}.webp`}
           alt={page.alt}
           width={1536}
           height={1024}
@@ -27,9 +29,9 @@ export function InvolvementPoster({ topic }: { topic: InvolvementTopic }) {
         <div className="container foundation-poster-inner">
           <div className="foundation-poster-copy">
             <nav aria-label="Breadcrumb">
-              <a href="/">Home</a>
+              <SiteLink href="/">Home</SiteLink>
               <span aria-hidden="true">/</span>
-              <a href="/get-involved/">Get Involved</a>
+              <SiteLink href="/get-involved/">Get Involved</SiteLink>
               <span aria-hidden="true">/</span>
               <span aria-current="page">{page.title}</span>
             </nav>
@@ -44,13 +46,13 @@ export function InvolvementPoster({ topic }: { topic: InvolvementTopic }) {
       >
         <div className="container">
           {involvementLinks.map(([title, href]) => (
-            <a
+            <SiteLink
               key={href}
               href={href}
               aria-current={href === `/${topic}/` ? "page" : undefined}
             >
               {title}
-            </a>
+            </SiteLink>
           ))}
         </div>
       </nav>
@@ -82,25 +84,11 @@ export function InvolvementGuide({ topic }: { topic: InvolvementTopic }) {
               about taking part.
             </p>
           </div>
-          <a className="button" href="/contact/">
+          <SiteLink className="button" href="/contact/">
             Contact the team
-          </a>
+          </SiteLink>
         </div>
       </div>
     </section>
-  );
-}
-
-export function Fellowship() {
-  const page = involvementPages.find((item) => item.id === "fellowship")!;
-  return (
-    <>
-      <InvolvementPoster topic="fellowship" />
-      <section className="section container narrow">
-        <SectionTitle label="FELLOWSHIP AT WBF" title="Learn, contribute and connect." description={page.introduction} />
-        <a className="button" href="/contact/">Enquire about fellowship</a>
-      </section>
-      <InvolvementGuide topic="fellowship" />
-    </>
   );
 }

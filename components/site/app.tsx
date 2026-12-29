@@ -2,6 +2,7 @@
 import { contentPhoto } from "@/lib/editorial-images";
 import { authenticPhoto } from "@/lib/photography";
 import { useEffect } from "react";
+import dynamic from "next/dynamic";
 import { SiteProvider, type SiteData } from "./context";
 import { Header, Footer } from "./shell";
 import { MobileDock } from "./mobile-dock";
@@ -10,12 +11,13 @@ import { Home } from "./home";
 import { ProfileContent } from "./profile-content";
 import { GovernanceDetail } from "./governance-pages";
 import { governancePages } from "@/lib/governance-pages";
+import { MediaOverview } from "./media-pages";
 import { ThematicDetail } from "./thematic-pages";
 import { thematicPages } from "@/lib/thematic-pages";
 import { InitiativeDetail } from "./initiative-pages";
 import { initiativePages } from "@/lib/initiative-pages";
 import { eventPages } from "@/lib/event-pages";
-import { InvolvementPoster, InvolvementGuide, Fellowship } from "./involvement-pages";
+import { InvolvementPoster, InvolvementGuide } from "./involvement-pages";
 import { MissionVision, FoundationPartners, FoundationCredentials, FoundationPolicies } from "./foundation-pages";
 import {
   About,
@@ -37,14 +39,14 @@ import {
   SearchPage,
   DocumentList,
 } from "./pages";
-import { AuthForm } from "../forms/auth";
-import { DonateForm } from "../forms/donate";
-import { ApplicationForm } from "../forms/application";
-import { Account } from "../forms/account";
-import { Store } from "./store";
-import { Downloads } from "./downloads";
-import { Admin } from "../admin/dashboard";
-import { AppointmentPage } from "../forms/appointment";
+const AuthForm = dynamic(() => import("../forms/auth").then((module) => module.AuthForm));
+const DonateForm = dynamic(() => import("../forms/donate").then((module) => module.DonateForm));
+const ApplicationForm = dynamic(() => import("../forms/application").then((module) => module.ApplicationForm));
+const Account = dynamic(() => import("../forms/account").then((module) => module.Account));
+const Store = dynamic(() => import("./store").then((module) => module.Store));
+const Downloads = dynamic(() => import("./downloads").then((module) => module.Downloads));
+const Admin = dynamic(() => import("../admin/dashboard").then((module) => module.Admin));
+const AppointmentPage = dynamic(() => import("../forms/appointment").then((module) => module.AppointmentPage));
 import { PageHero, Empty, CTABand, ButtonLink } from "./shared";
 export function Site({
   data,
@@ -180,6 +182,7 @@ export function Site({
   else if (page === "credentials") screen = <FoundationCredentials />;
   else if (page === "policies") screen = <FoundationPolicies />;
   else if (page === "governance") screen = <Governance />;
+  else if (page === "media") screen = <MediaOverview />;
   else if (governanceTopic) screen = <GovernanceDetail topic={governanceTopic.id} />;
   else if (thematicTopic) screen = <ThematicDetail topic={thematicTopic.id} />;
   else if (initiativeTopic) screen = <InitiativeDetail topic={initiativeTopic.id} />;
@@ -237,7 +240,6 @@ export function Site({
         partnerLogin={partnerAuth}
       />
     );
-  else if (page === "fellowship") screen = <Fellowship />;
   else if (page === "user") screen = <Account />;
   else if (page === "donate" || page === "donate-now") screen = <DonateForm />;
   else if (page === "contact" || page === "csr-partnerships")
@@ -331,7 +333,7 @@ export function Site({
         }
       >
         {!["store", "product", "user"].includes(page) && <Header path={path} />}
-        <main id="main-content">{screen}</main>
+        <main id="main-content" key={path + JSON.stringify(query)}>{screen}</main>
         <SiteMotion path={path} />
         {!["store", "product", "user"].includes(page) &&
           !partnerAuth && <Footer />}

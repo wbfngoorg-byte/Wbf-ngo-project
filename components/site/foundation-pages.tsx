@@ -1,4 +1,7 @@
 "use client";
+import dynamic from "next/dynamic";
+import { SiteLink } from "./site-link";
+
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -16,7 +19,7 @@ import {
 } from "@/lib/about-content";
 import { ButtonLink, CTABand, SectionTitle } from "./shared";
 import { PartnerLogos } from "./partner-logos";
-import { PartnerApplication } from "../forms/partner-application";
+const PartnerApplication = dynamic(() => import("../forms/partner-application").then((module) => module.PartnerApplication));
 import { ResourceNavigation } from "./resource-pages";
 import { ProfileContent } from "./profile-content";
 import { policyCovers } from "@/lib/policy-covers";
@@ -62,21 +65,21 @@ export function FoundationPoster({ topic }: { topic: FoundationTopic }) {
                 Our community roots and the work that brings us together.
               </p>
             </div>
-            <a href="/mission-vision/">
+            <SiteLink href="/mission-vision/">
               Our Mission & Vision <ArrowUpRight size={18} aria-hidden="true" />
-            </a>
+            </SiteLink>
           </div>
         </section>
         <nav className="foundation-topic-nav" aria-label="Explore the foundation">
           <div className="container">
             {Object.entries(foundationPages).filter(([key]) => key !== "mission").map(([key, item]) => (
-              <a
+              <SiteLink
                 href={item.href}
                 key={key}
                 aria-current={key === topic ? "page" : undefined}
               >
                 {item.label}
-              </a>
+              </SiteLink>
             ))}
           </div>
         </nav>
@@ -102,7 +105,7 @@ export function FoundationPoster({ topic }: { topic: FoundationTopic }) {
         <div className={photo ? "about-photo-hero-inner" : "container foundation-poster-inner"}>
           <div className={photo ? "about-photo-hero-copy" : "foundation-poster-copy"}>
             <nav aria-label="Breadcrumb">
-              <a href="/">Home</a>
+              <SiteLink href="/">Home</SiteLink>
               <span aria-hidden="true">/</span>
               <span aria-current="page">{page.label}</span>
             </nav>
@@ -114,13 +117,13 @@ export function FoundationPoster({ topic }: { topic: FoundationTopic }) {
       <nav className="foundation-topic-nav" aria-label="Explore the foundation">
         <div className="container">
           {Object.entries(foundationPages).filter(([key]) => key !== "mission").map(([key, item]) => (
-            <a
+            <SiteLink
               href={item.href}
               key={key}
               aria-current={key === topic ? "page" : undefined}
             >
               {item.label}
-            </a>
+            </SiteLink>
           ))}
         </div>
       </nav>
@@ -212,9 +215,9 @@ export function FoundationPartners() {
       <FoundationPoster topic="partners" />
       <nav className="container partners-page-actions" aria-label="Partnership sections">
         <ButtonLink href="#partner-form">Start a CSR Partnership</ButtonLink>
-        <a href="#partner-logos">Our partners</a>
-        <a href="#why-partner">Why partner with WBF?</a>
-        <a href="#how-partnership-works">How it works</a>
+        <SiteLink href="#partner-logos">Our partners</SiteLink>
+        <SiteLink href="#why-partner">Why partner with WBF?</SiteLink>
+        <SiteLink href="#how-partnership-works">How it works</SiteLink>
       </nav>
       <PartnerLogos />
       <section className="foundation-band partners-benefits" id="why-partner">
@@ -290,14 +293,14 @@ export function FoundationCredentials() {
                 "/downloads/",
               ],
             ].map(([title, text, href]) => (
-              <a className="foundation-link-card" href={href} key={href}>
+              <SiteLink className="foundation-link-card" href={href} key={href}>
                 <ShieldCheck size={28} aria-hidden="true" />
                 <h3>{title}</h3>
                 <p>{text}</p>
                 <span>
                   View documents <ArrowUpRight size={18} aria-hidden="true" />
                 </span>
-              </a>
+              </SiteLink>
             ))}
           </div>
         </div>
@@ -332,7 +335,7 @@ export function FoundationPolicies() {
           </div>
           <div className="policy-cover-grid">
             {policyCovers.map(({ title, number, image, pdf }) => (
-              <a
+              <SiteLink
                 className="policy-cover-card"
                 href={pdf || image}
                 target="_blank"
@@ -348,7 +351,7 @@ export function FoundationPolicies() {
                   <h3>{title}</h3>
                   <span className="policy-cover-action">{pdf ? "View PDF" : "View cover"} <ArrowUpRight size={18} aria-hidden="true" /></span>
                 </div>
-              </a>
+              </SiteLink>
             ))}
           </div>
         </div>
@@ -382,7 +385,7 @@ export function FoundationPolicies() {
               "/cookies/",
             ],
           ].map(([title, text, href]) => (
-            <a className="foundation-link-card" href={href} key={href}>
+            <SiteLink className="foundation-link-card" href={href} key={href}>
               <BookOpen size={27} aria-hidden="true" />
               <h3>{title}</h3>
               <p>{text}</p>
@@ -390,7 +393,7 @@ export function FoundationPolicies() {
                 Read {title.toLowerCase()}{" "}
                 <ArrowUpRight size={18} aria-hidden="true" />
               </span>
-            </a>
+            </SiteLink>
           ))}
         </div>
       </section>

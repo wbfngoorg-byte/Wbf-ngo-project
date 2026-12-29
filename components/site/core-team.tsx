@@ -1,4 +1,6 @@
 "use client";
+import { SiteLink } from "./site-link";
+
 
 import Link from "next/link";
 import {
@@ -200,12 +202,12 @@ export function CoreTeam() {
           </p>
           <div className="people-explore-grid">
             {explore.map(({ title, href, icon: Icon, text }) => (
-              <a href={href} key={href}>
+              <SiteLink href={href} key={href}>
                 <Icon size={28} aria-hidden="true" />
                 <h3>{title}</h3>
                 <p>{text}</p>
                 <ArrowRight size={17} aria-hidden="true" />
-              </a>
+              </SiteLink>
             ))}
           </div>
         </section>
@@ -216,13 +218,13 @@ export function CoreTeam() {
       >
         <div className="people-width">
           {foundationLinks.map(([label, href]) => (
-            <a
+            <SiteLink
               key={href}
               href={href}
               aria-current={href === "/our-team/" ? "page" : undefined}
             >
               {label}
-            </a>
+            </SiteLink>
           ))}
         </div>
       </nav>

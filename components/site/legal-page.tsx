@@ -1,4 +1,6 @@
 "use client";
+import { SiteLink } from "./site-link";
+
 
 import { useState } from "react";
 import {
@@ -161,7 +163,7 @@ export function LegalPage({
       <header className="legal-hero">
         <div className="legal-container">
           <nav className="legal-breadcrumb" aria-label="Breadcrumb">
-            <a href="/">Home</a>
+            <SiteLink href="/">Home</SiteLink>
             <ChevronRight size={13} aria-hidden="true" />
             <span>Policies & information</span>
           </nav>
@@ -207,7 +209,7 @@ export function LegalPage({
             {(Object.keys(policies) as PolicyKind[]).map((key) => {
               const TabIcon = policies[key].icon;
               return (
-                <a
+                <SiteLink
                   key={key}
                   href={`/${key}/`}
                   aria-current={kind === key ? "page" : undefined}
@@ -215,7 +217,7 @@ export function LegalPage({
                   <TabIcon size={18} aria-hidden="true" />
                   {policies[key].title}
                   <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
+                </SiteLink>
               );
             })}
           </nav>
@@ -225,14 +227,14 @@ export function LegalPage({
         <aside className="legal-sidebar">
           <nav aria-label="On this page">
             <span className="legal-eyebrow">ON THIS PAGE</span>
-            <a href="#policy-overview">
+            <SiteLink href="#policy-overview">
               <span>00</span>Overview
-            </a>
+            </SiteLink>
             {topics.map((topic, index) => (
-              <a key={topic.id} href={`#${topic.id}`}>
+              <SiteLink key={topic.id} href={`#${topic.id}`}>
                 <span>{String(index + 1).padStart(2, "0")}</span>
                 {topic.title}
-              </a>
+              </SiteLink>
             ))}
           </nav>
           <div className="legal-help">
@@ -241,9 +243,9 @@ export function LegalPage({
             <p>
               Have a question about {policy.question}? Our team is here to help.
             </p>
-            <a href="mailto:wbfngo@gmail.com">
+            <SiteLink href="mailto:wbfngo@gmail.com">
               Get in touch <ArrowUpRight size={17} />
-            </a>
+            </SiteLink>
             <small>Mon–Sat · 10 AM–6 PM IST</small>
           </div>
         </aside>
@@ -309,10 +311,10 @@ export function LegalPage({
           )}
           <div className="legal-next">
             <span>KEEP READING</span>
-            <a href={`/${policy.next}/`}>
+            <SiteLink href={`/${policy.next}/`}>
               {next.title}
               <ArrowRight size={22} />
-            </a>
+            </SiteLink>
           </div>
         </div>
       </div>

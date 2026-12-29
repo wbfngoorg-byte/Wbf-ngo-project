@@ -1,4 +1,6 @@
 "use client";
+import { SiteLink } from "./site-link";
+
 import { useEffect, useState } from "react";
 import {
   ArrowLeft,
@@ -230,10 +232,10 @@ export function StoreCheckout({
             : "Your payment is verified. You can follow your order from My Account."}
         </p>
         <div>
-          <a className="shop-primary" href="/user/?tab=store">
+          <SiteLink className="shop-primary" href="/user/?tab=store">
             View my orders <ArrowRight size={18} />
-          </a>
-          <a href="/store/">Continue shopping</a>
+          </SiteLink>
+          <SiteLink href="/store/">Continue shopping</SiteLink>
         </div>
       </section>
     );
@@ -242,17 +244,17 @@ export function StoreCheckout({
       <section className="checkout-empty shop-width">
         <h1>Your bag is empty</h1>
         <p>Add a product to continue to checkout.</p>
-        <a className="shop-primary" href="/store/">
+        <SiteLink className="shop-primary" href="/store/">
           Continue shopping <ArrowRight size={18} />
-        </a>
+        </SiteLink>
       </section>
     );
   return (
     <section className="shop-checkout shop-width">
-      <a className="shop-back" href="/store/?bag=1">
+      <SiteLink className="shop-back" href="/store/?bag=1">
         <ArrowLeft size={17} />
         Back to shopping bag
-      </a>
+      </SiteLink>
       <div className="checkout-heading">
         <div>
           <p className="shop-kicker">SECURE CHECKOUT</p>
@@ -291,7 +293,7 @@ export function StoreCheckout({
                 <p>
                   Sign in to save your delivery details and track your order.
                 </p>
-                <a
+                <SiteLink
                   className="shop-primary"
                   href={
                     "/login/?next=" +
@@ -301,7 +303,7 @@ export function StoreCheckout({
                   }
                 >
                   Sign in <ArrowRight size={17} />
-                </a>
+                </SiteLink>
               </div>
             )}
           </section>
@@ -545,20 +547,20 @@ export function StoreOrder({ id }: { id: string }) {
     return (
       <section className="checkout-empty shop-width">
         <h1>Sign in to view your order</h1>
-        <a
+        <SiteLink
           className="shop-primary"
           href={"/login/?next=" + encodeURIComponent("/store/?order=" + id)}
         >
           Sign in
-        </a>
+        </SiteLink>
       </section>
     );
   return (
     <section className="shop-checkout shop-width">
-      <a className="shop-back" href="/user/?tab=store">
+      <SiteLink className="shop-back" href="/user/?tab=store">
         <ArrowLeft size={17} />
         My orders
-      </a>
+      </SiteLink>
       {error && <Notice error>{error}</Notice>}
       {!order ? (
         <Loading />

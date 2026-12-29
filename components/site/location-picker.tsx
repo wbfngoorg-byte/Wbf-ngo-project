@@ -1,4 +1,6 @@
 "use client";
+import { SiteLink } from "./site-link";
+
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
@@ -239,7 +241,7 @@ export function LocationPicker() {
             <MapPin size={24} aria-hidden="true" />
             <h3>No city found</h3>
             <p>
-              Try another spelling, or <a href="/contact/">contact WBF</a> about
+              Try another spelling, or <SiteLink href="/contact/">contact WBF</SiteLink> about
               getting involved in your area.
             </p>
           </div>
@@ -277,10 +279,10 @@ export function LocationPicker() {
                 <span>
                   <strong>WBF office · New Delhi</strong>
                   {organization.address}
-                  <a href="/contact/#office-location">
+                  <SiteLink href="/contact/#office-location">
                     Office details & directions{" "}
                     <ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
+                  </SiteLink>
                 </span>
               </p>
             )}
@@ -291,7 +293,7 @@ export function LocationPicker() {
                 </p>
                 <div className="location-activities">
                   {activities.slice(0, 4).map((entry) => (
-                    <a
+                    <SiteLink
                       key={entry.id}
                       href={`/${entry.kind === "event" ? "events" : "careers"}/${entry.slug}/`}
                     >
@@ -300,15 +302,15 @@ export function LocationPicker() {
                         <small>{entry.data.location}</small>
                       </span>
                       <ArrowUpRight size={16} aria-hidden="true" />
-                    </a>
+                    </SiteLink>
                   ))}
                 </div>
               </>
             ) : (
               <p>
                 No local activities are listed here yet.{" "}
-                <a href="/get-involved/">Explore ways to get involved</a> or{" "}
-                <a href="/contact/">talk to our team</a>.
+                <SiteLink href="/get-involved/">Explore ways to get involved</SiteLink> or{" "}
+                <SiteLink href="/contact/">talk to our team</SiteLink>.
               </p>
             )}
           </section>

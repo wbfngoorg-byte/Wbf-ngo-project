@@ -1,4 +1,6 @@
 "use client";
+import { SiteLink } from "./site-link";
+
 
 import { Home, Search, Heart, CalendarDays, UserRound } from "@/components/icons";
 import { useSite } from "./context";
@@ -16,10 +18,10 @@ export function MobileDock({ path }: { path: string }) {
   return (
     <nav className="mobile-dock" aria-label="Mobile shortcuts">
       {items.map(({ label, href, icon: Icon, active, primary }) => (
-        <a key={label} href={href} className={primary ? "mobile-dock-primary" : undefined} aria-current={active ? "page" : undefined}>
+        <SiteLink key={label} href={href} className={primary ? "mobile-dock-primary" : undefined} aria-current={active ? "page" : undefined}>
           <span className="mobile-dock-icon"><Icon size={22} strokeWidth={1.8} aria-hidden="true" /></span>
           <span className="mobile-dock-label">{label}</span>
-        </a>
+        </SiteLink>
       ))}
     </nav>
   );

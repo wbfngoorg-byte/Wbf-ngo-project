@@ -1,3 +1,5 @@
+import { HOME_NOTICE_MAX_LENGTH } from "../home-notice";
+import { readPublicData } from "./public-data";
 import { createUploadTickets, uploadedForm, cleanupUploads } from "./uploads";
 import type { Database } from "../../db/types";
 import {
@@ -14,7 +16,6 @@ import {
   tokenEmail,
   sendNotification,
   decode,
-  publicEntry,
   organizationSettings,
   bucket,
   json,
@@ -44,7 +45,6 @@ import { paymentReady, razor, settle, webhook } from "./payments";
 import {
   handleStoreCheckout,
   storeWebhook,
-  releaseExpiredStoreStock,
 } from "./store-checkout";
 import { contentKinds, employeeRoles, studentAccessRoles } from "../content";
 import { registerRequest, manageRegistrations } from "./registrations";
@@ -87,19 +87,7 @@ export async function handle(req: Request) {
     }
     if (path === "uploads" && method === "POST") return await createUploadTickets(db, req);
     if (path === "public" && method === "GET") {
-      await releaseExpiredStoreStock(db);
-      const organization = await organizationSettings(db);
-      const rows = await all(
-        db,
-        "SELECT * FROM content WHERE status='published' AND (published_at IS NULL OR published_at<=?) ORDER BY sort ASC,created_at DESC",
-        now(),
-      );
-      return json({
-        organization,
-        content: rows.map(publicEntry),
-        paymentsEnabled: !!paymentReady(),
-        emailEnabled: !!(config.RESEND_API_KEY && config.EMAIL_FROM),
-      });
+      return json(await readPublicData(db, true));
     }
     if (path === "auth/me" && method === "GET")
       return json({ user: await currentUser(db, req) });
@@ -852,6 +840,16 @@ async function admin(db: Database, req: Request, path: string, url: URL) {
       const old: Record<string, any> = await organizationSettings(db);
       for (const [key, val] of Object.entries(b)) {
         assert(key in old, "Unknown setting.");
+        if (key === "homeNoticeText") {
+          assert(typeof val === "string" && val.length <= HOME_NOTICE_MAX_LENGTH, `Notice must be text of at most ${HOME_NOTICE_MAX_LENGTH} characters.`);
+          old[key] = (val as string).trim();
+          continue;
+        }
+        if (key === "homeNoticeEnabled") {
+          assert(typeof val === "boolean", "Set notice visibility to true or false.");
+          old[key] = val;
+          continue;
+        }
         if (key === "navigation") {
           assert(
             Array.isArray(val) && val.length <= 8,
@@ -874,6 +872,7 @@ async function admin(db: Database, req: Request, path: string, url: URL) {
         if (key.startsWith("social") || key === "heroImage") safeUrl(val);
         old[key] = val;
       }
+      assert(!old.homeNoticeEnabled || old.homeNoticeText.trim().length > 0, "Enter a notice message before showing it on the homepage.");
       await run(
         db,
         "UPDATE settings SET value=?,updated_at=? WHERE id='organization'",

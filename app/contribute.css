@@ -2,8 +2,8 @@
   color: #101e25;
   background:
     radial-gradient(ellipse at 2% 0%, #ffffffec, transparent 60%),
-    radial-gradient(ellipse at 90% 18%, #fafff5e8, transparent 70%),
-    linear-gradient(145deg, #e7f4e9 20%, #eaf4df 55%, #bddaa1);
+    radial-gradient(ellipse at 90% 18%, #ffffffe8, transparent 70%),
+    linear-gradient(145deg, #ffffff 20%, #ffffff 55%, #ffffff);
   padding: 32px clamp(18px, 3vw, 48px) 40px;
 }
 .contribute-layout {
@@ -48,7 +48,7 @@
   border-radius: 30px;
   padding: 4px 13px;
   margin: 0 0 12px;
-  background: #e0f3df;
+  background: #ffffff;
   color: #096025;
   font-size: 10px;
   letter-spacing: 0.27em;
@@ -88,7 +88,7 @@
   width: 48px;
   height: 48px;
   margin: 0 auto 8px;
-  background: #dcf3dc;
+  background: #ffffff;
   border-radius: 50%;
   color: #076a2b;
 }
@@ -159,7 +159,7 @@
   height: 48px;
   border: 3px solid #fff;
   border-radius: 50%;
-  background: #f1faf0;
+  background: #ffffff;
   color: #086d2d;
   box-shadow: 0 2px 8px #26563109;
 }
@@ -301,7 +301,7 @@
 }
 .contribute-amounts button[aria-pressed="true"] {
   border-color: #21883c;
-  background: #e7f6e6;
+  background: #ffffff;
   box-shadow: inset 0 0 0 1px #21883c12;
 }
 .contribute-amounts button[aria-pressed="true"] span {
@@ -335,7 +335,7 @@
 }
 .contribute-other-amount.is-selected {
   border-color: #21883c;
-  background: #f8fdf6;
+  background: #ffffff;
 }
 .contribute-other-amount:focus-within {
   outline: 2px solid #247f3f;
@@ -382,7 +382,7 @@
   height: 34px;
   flex: 0 0 34px;
   border-radius: 50%;
-  background: #f0f5f0;
+  background: #ffffff;
   color: #0b6b31;
 }
 .contribute-cause strong {
@@ -400,10 +400,10 @@
 }
 .contribute-cause:has(input:checked) {
   border-color: #25813e;
-  background: #edf8e9;
+  background: #ffffff;
 }
 .contribute-cause:has(input:checked) .contribute-cause-icon {
-  background: #dff3dc;
+  background: #ffffff;
 }
 .contribute-cause:has(input:focus-visible) {
   outline: 2px solid #247f3f;
@@ -521,7 +521,7 @@
   padding: 9px 11px;
   margin: 10px 0;
   border: 1px solid #dce8d9;
-  background: #f1f7ec;
+  background: #ffffff;
   border-radius: 8px;
   font-size: 11px;
   line-height: 1.5;

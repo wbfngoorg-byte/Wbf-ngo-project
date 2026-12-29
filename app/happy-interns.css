@@ -1,6 +1,6 @@
 .glass-site .happy-interns {
   padding-block: clamp(48px, 6vw, 88px);
-  background: #f5f7ef;
+  background: #ffffff;
   scroll-margin-top: 240px;
   overflow: hidden;
 }
@@ -19,7 +19,7 @@
 .happy-interns-count { margin-right: 12px; font-size: 15px; font-weight: 600; color: #173e2c; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .happy-interns-count span { color: #526d5b; font-weight: 400; }
 .happy-interns-controls button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #c8d8c8; border-radius: 50%; background: #ffffff; color: #176b3f; cursor: pointer; }
-.happy-interns-controls button:hover, .happy-interns-link:hover { background: #e4eddb; }
+.happy-interns-controls button:hover, .happy-interns-link:hover { background: #ffffff; }
 .happy-interns :is(button, a, [tabindex]):focus-visible { outline: 3px solid #238149; outline-offset: 4px; }
 @media (max-width: 900px) {
   .happy-interns-slide { flex-basis: calc((100% - 20px) / 2); }

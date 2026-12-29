@@ -1,3 +1,4 @@
+import { SiteLink } from "./site-link";
 export const refundTopics = [
   {
     id: "refund-eligibility",
@@ -39,13 +40,13 @@ export function RefundPolicy() {
           the New Delhi office by phone or email during business hours.
         </p>
         <p>
-          <a
+          <SiteLink
             href="https://wbfngo.org/uploads/images/IMG_0892.jpg"
             target="_blank"
             rel="noreferrer"
           >
             Refund Policy
-          </a>
+          </SiteLink>
         </p>
       </section>
       {refundTopics.map((topic, index) => (
@@ -66,10 +67,10 @@ export function RefundPolicy() {
               <p>
                 Send the payment reference, donor name, amount, payment date,
                 and a short explanation to{" "}
-                <a href="mailto:wbfngo@gmail.com">wbfngo@gmail.com</a> or{" "}
-                <a href="mailto:info@wbfngo.org">info@wbfngo.org</a>, or call{" "}
-                <a href="tel:+919891129635">+91 9891 129 635</a> or{" "}
-                <a href="tel:+919555822425">+91 9555 822 425</a>.
+                <SiteLink href="mailto:wbfngo@gmail.com">wbfngo@gmail.com</SiteLink> or{" "}
+                <SiteLink href="mailto:info@wbfngo.org">info@wbfngo.org</SiteLink>, or call{" "}
+                <SiteLink href="tel:+919891129635">+91 9891 129 635</SiteLink> or{" "}
+                <SiteLink href="tel:+919555822425">+91 9555 822 425</SiteLink>.
               </p>
             )}
           </div>

@@ -102,8 +102,8 @@
 .downloads-intro {
   padding: 28px 0 48px;
   background:
-    radial-gradient(ellipse at 90% 20%, #c9e5ce, transparent 50%),
-    linear-gradient(120deg, #edf5e6, #e3f0e6);
+    radial-gradient(ellipse at 90% 20%, #ffffff, transparent 50%),
+    linear-gradient(120deg, #ffffff, #ffffff);
   border-bottom: 1px solid #d7e5d6;
 }
 .downloads-intro nav {
@@ -222,7 +222,7 @@
 .downloads-filters button span {
   padding: 2px 6px;
   border-radius: 20px;
-  background: #edf4ea;
+  background: #ffffff;
   color: #345c43;
   font-size: 11px;
 }
@@ -264,11 +264,11 @@
   height: 56px;
   border-radius: 14px;
   color: #35744d;
-  background: #edf5e9;
+  background: #ffffff;
 }
 .download-type {
   color: #4e6959;
-  background: #f3f6f1;
+  background: #ffffff;
   padding: 5px 9px;
   border-radius: 6px;
   font-size: 11px;
@@ -363,7 +363,7 @@
   padding: 26px;
   margin-top: 32px;
   border-radius: 18px;
-  background: #e8f0e3;
+  background: #ffffff;
 }
 .downloads-help h3 {
   font-size: 18px;

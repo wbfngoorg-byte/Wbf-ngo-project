@@ -1,4 +1,6 @@
 "use client";
+import { SiteLink } from "./site-link";
+
 
 import { useState } from "react";
 import { ArrowUpRight, BookOpen } from "@/components/icons";
@@ -20,7 +22,7 @@ function ProfileSourcePages({ pages }: { pages: number[] }) {
         const preview = profilePagePreview(number);
         return (
           <figure className="profile-inline-page" key={number}>
-            <a
+            <SiteLink
               href={preview.src}
               target="_blank"
               rel="noreferrer"
@@ -33,7 +35,7 @@ function ProfileSourcePages({ pages }: { pages: number[] }) {
                 height={preview.height}
                 loading="lazy"
               />
-            </a>
+            </SiteLink>
           </figure>
         );
       })}
@@ -168,7 +170,7 @@ export function ProfileProgrammeDirectory() {
         {programmeIds.map((id) => {
           const item = profileSections.find((section) => section.id === id)!;
           return (
-            <a
+            <SiteLink
               key={id}
               className="profile-programme-card"
               href={`/${item.routes[0]}/#profile-${id}`}
@@ -189,7 +191,7 @@ export function ProfileProgrammeDirectory() {
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </span>
               </div>
-            </a>
+            </SiteLink>
           );
         })}
       </div>
@@ -208,9 +210,9 @@ export function ProfilePublicationLink() {
           roadmap in a 20-page profile.
         </p>
       </div>
-      <a className="button" href="/profile/#profile-source">
+      <SiteLink className="button" href="/profile/#profile-source">
         Preview profile <ArrowUpRight size={17} aria-hidden="true" />
-      </a>
+      </SiteLink>
     </article>
   );
 }
@@ -245,10 +247,10 @@ export function ProfileArchive({ initialPage }: { initialPage?: string }) {
             ["Collaborations", "/partners/"],
             ["Contact", "/contact/#profile-profile-contact"],
           ].map(([label, href]) => (
-            <a href={href} key={href}>
+            <SiteLink href={href} key={href}>
               {label}
               <ArrowUpRight size={18} aria-hidden="true" />
-            </a>
+            </SiteLink>
           ))}
         </div>
       </section>
@@ -300,7 +302,7 @@ export function ProfileArchive({ initialPage }: { initialPage?: string }) {
           Page {selected} of 20 · {source.title}
         </p>
         <figure className="profile-source-figure">
-          <a
+          <SiteLink
             href={profilePagePreview(selected).src}
             target="_blank"
             rel="noreferrer"
@@ -314,7 +316,7 @@ export function ProfileArchive({ initialPage }: { initialPage?: string }) {
               height={profilePagePreview(selected).height}
               loading="lazy"
             />
-          </a>
+          </SiteLink>
         </figure>
         <div className="profile-readable-page" key={`text-${selected}`}>
           <h3>Page {selected}: readable content</h3>
@@ -366,10 +368,10 @@ export function ProfileArchive({ initialPage }: { initialPage?: string }) {
               </div>
             ))
           )}
-          <a className="text-link" href={`/${source.route}/`}>
+          <SiteLink className="text-link" href={`/${source.route}/`}>
             Explore the related page{" "}
             <ArrowUpRight size={17} aria-hidden="true" />
-          </a>
+          </SiteLink>
         </div>
       </section>
     </>
@@ -386,7 +388,7 @@ export function ProfilePhotoCollection() {
       <h2 id="profile-photos-title">Activities in pictures.</h2>
       <div className="profile-programme-grid">
         {photos.map((item) => (
-          <a
+          <SiteLink
             className="profile-programme-card"
             key={item.id}
             href={`/${item.routes[0]}/#profile-${item.id}`}
@@ -401,7 +403,7 @@ export function ProfilePhotoCollection() {
             <div>
               <h3>{item.title}</h3>
             </div>
-          </a>
+          </SiteLink>
         ))}
       </div>
     </section>

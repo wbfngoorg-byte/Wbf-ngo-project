@@ -209,7 +209,7 @@
   height: 42px;
   border: 3px solid white;
   border-radius: 50%;
-  background: #cee5de;
+  background: #ffffff;
   color: #21584b;
   display: grid;
   place-items: center;
@@ -254,7 +254,7 @@
   overflow: hidden;
   isolation: isolate;
   border-radius: 20px;
-  background: #e2eee8;
+  background: #ffffff;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -273,10 +273,10 @@
   z-index: -1;
   background: linear-gradient(
     90deg,
-    #e6f1eafa 0%,
-    #e6f1eaf2 29%,
-    #e6f1ea80 55%,
-    #e6f1ea00 82%
+    #fffffffa 0%,
+    #fffffff2 29%,
+    #ffffff80 55%,
+    #ffffff00 82%
   );
 }
 .member-welcome-copy {
@@ -328,7 +328,7 @@
   display: flex;
   gap: 28px;
   padding: 17px 25px;
-  background: #f3faf0b8;
+  background: #ffffffb8;
   backdrop-filter: blur(8px);
   font-size: 10px;
   color: #365a57;
@@ -355,7 +355,7 @@
   min-width: 0;
 }
 .member-stat.mint {
-  background: #e1f1e9;
+  background: #ffffff;
 }
 .member-stat.peach {
   background: #fbebdf;
@@ -561,7 +561,7 @@
   height: 33px;
   flex-shrink: 0;
   border-radius: 11px;
-  background: #e6f2ed;
+  background: #ffffff;
   color: #458b71;
   display: grid;
   place-items: center;
@@ -611,7 +611,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  background: #eaf4ef;
+  background: #ffffff;
   padding: 13px;
   border-radius: 13px;
   color: #2c7565;
@@ -1125,13 +1125,13 @@
 .member-access-badges span {
   padding: 7px 10px;
   border-radius: 8px;
-  background: #eaf0ed;
+  background: #ffffff;
   color: #496154;
   font-size: 12px;
   overflow-wrap: anywhere;
 }
 .member-access-badges span.enabled {
-  background: #ceebdc;
+  background: #ffffff;
   color: #175637;
 }
 .member-access-badges a {

@@ -1,6 +1,6 @@
 .glass-site .appointment-page {
   background:
-    radial-gradient(ellipse at 5% 8%, #eaf1df, transparent 48%), #f8faf4;
+    radial-gradient(ellipse at 5% 8%, #ffffff, transparent 48%), #ffffff;
   padding: 24px 28px 80px;
   color: #193c2d;
 }
@@ -191,7 +191,7 @@
   height: 50px;
   border-radius: 15px;
   color: #456d32;
-  background: #edf3e1;
+  background: #ffffff;
 }
 .glass-site #main-content .booking-card-heading p {
   font-size: 9px;
@@ -323,7 +323,7 @@
 }
 .booking-format label.selected {
   color: #386138;
-  background: #f0f6e7;
+  background: #ffffff;
   border-color: #99b678;
 }
 .booking-format input {
@@ -442,7 +442,7 @@
   line-height: 1.8;
 }
 .booking-success dl {
-  background: #f4f8ed;
+  background: #ffffff;
   border: 1px solid #e3ebd7;
   padding: 20px;
   border-radius: 14px;

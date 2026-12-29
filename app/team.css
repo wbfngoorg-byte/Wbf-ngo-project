@@ -1,5 +1,5 @@
 .people-reference-page {
-  background: linear-gradient(180deg, #f7fafc, #eef5f4);
+  background: #ffffff;
   color: #111827;
   padding-bottom: 0;
 }
@@ -282,7 +282,7 @@
   padding: 48px 0 32px;
   margin-top: 28px;
   border-top: 1px solid #dde7df;
-  background: #f5f8f5;
+  background: #ffffff;
 }
 .team-partners-heading {
   text-align: center;

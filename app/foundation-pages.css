@@ -75,7 +75,7 @@
   margin: 0;
 }
 .foundation-topic-nav {
-  background: #f5f8ef;
+  background: #ffffff;
   border-bottom: 1px solid #dce5d4;
 }
 .foundation-topic-nav > div {
@@ -99,7 +99,7 @@
   background: #205c40;
 }
 .foundation-topic-nav a:hover {
-  background: #e0ecd7;
+  background: #ffffff;
   color: #174a31;
 }
 .foundation-purpose-grid {
@@ -110,11 +110,11 @@
 .foundation-purpose-grid article {
   padding: clamp(26px, 3vw, 48px);
   border-radius: 26px;
-  background: #f2f7ea;
+  background: #ffffff;
   border: 1px solid #dbe6d3;
 }
 .foundation-purpose-grid article:nth-child(2) {
-  background: #e8f1e7;
+  background: #ffffff;
 }
 .foundation-purpose-grid article > svg {
   display: block;
@@ -130,7 +130,7 @@
 }
 .foundation-band {
   padding-block: 60px;
-  background: #eef4e8;
+  background: #ffffff;
   border-block: 1px solid #d7e9df;
 }
 .foundation-content-grid {
@@ -289,7 +289,7 @@
 }
 
 .governance-artwork-banner[data-topic="legal-regulatory-compliance"] {
-  background: #ebfbf1;
+  background: #ffffff;
 }
 
 .governance-banner-title {
@@ -313,7 +313,7 @@
 }
 
 .governance-artwork-banner[data-topic="legal-regulatory-compliance"] .governance-breadcrumbs-bar {
-  background: #ebfbf1;
+  background: #ffffff;
 }
 
 .governance-breadcrumbs-bar nav {
@@ -358,7 +358,7 @@
 }
 
 .governance-artwork-banner[data-topic="legal-regulatory-compliance"] .governance-artwork-full-banner {
-  background: #ebfbf1;
+  background: #ffffff;
 }
 
 .governance-artwork-full-banner > img {
@@ -572,7 +572,7 @@
   margin-bottom: 28px;
   border: 1px solid #d7e6da;
   border-radius: 16px;
-  background: #eef4e8;
+  background: #ffffff;
   color: #405d49;
   font-size: 14px;
   line-height: 1.7;
@@ -594,7 +594,7 @@
 }
 .resource-policy-links {
   padding-block: 30px;
-  background: #f4f7ee;
+  background: #ffffff;
 }
 .resource-policy-links h2 {
   font-size: clamp(25px, 2.6vw, 36px);
@@ -610,7 +610,7 @@
 }
 
 .policy-library {
-  background: #f5f7f0;
+  background: #ffffff;
   border-bottom: 1px solid #dce6d7;
 }
 .policy-library-heading {

@@ -32,19 +32,24 @@ for (const width of [1440, 390, 768, 320]) {
   });
 }
 
-test("Governance menu and overview cards open dedicated pages", async ({ page }) => {
+test("Foundation opens the Governance overview before its dedicated topic pages", async ({ page }) => {
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 1000 });
-    await page.goto("/governance/");
+    await page.goto("/about/");
     if (width === 390) await page.getByRole("button", { name: "Open menu", exact: true }).click();
-    await page.getByRole("button", { name: "Governance submenu", exact: true }).click();
+    await expect(page.getByRole("button", { name: "Governance submenu", exact: true })).toHaveCount(0);
+    await page.getByRole("button", { name: "Foundation submenu", exact: true }).click();
     const menu = page.locator(".masthead-mega");
+    await menu.getByRole("link", { name: "Governance", exact: true }).click();
+    await expect(page).toHaveURL(/\/governance\/?$/);
+    await expect(page.getByRole("heading", { name: "Governance", exact: true })).toBeVisible();
     for (const topic of governancePages) {
-      await expect(menu.getByRole("link", { name: topic.title, exact: true })).toHaveAttribute("href", topic.href);
+      await expect(page.getByRole("link", { name: `Explore ${topic.title}`, exact: true })).toHaveAttribute("href", topic.href);
       expect(topic.href).not.toContain("#");
     }
-    await menu.getByRole("link", { name: "Board Governance", exact: true }).click();
+    await page.getByRole("link", { name: "Explore Board Governance", exact: true }).click();
     await expect(page).toHaveURL(/\/board-governance\/?$/);
+    await expect(page.locator('.masthead-nav-item.is-active > .masthead-nav-label > a')).toHaveText("Foundation");
     await page.getByRole("navigation", { name: "Explore governance" }).getByRole("link", { name: "Financial Governance", exact: true }).click();
     await expect(page).toHaveURL(/\/financial-governance\/?$/);
     await page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Governance", exact: true }).click();

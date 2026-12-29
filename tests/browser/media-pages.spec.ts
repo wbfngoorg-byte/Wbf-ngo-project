@@ -61,7 +61,7 @@ for (const width of [1440, 390, 768, 320]) {
   });
 }
 
-test("media menu, article search, categories and detail links work", async ({
+test("Resources opens the Media overview and its collections, search and detail links", async ({
   page,
   request,
 }) => {
@@ -73,16 +73,22 @@ test("media menu, article search, categories and detail links work", async ({
       await page
         .getByRole("button", { name: "Open menu", exact: true })
         .click();
+    await expect(page.getByRole("button", { name: "Media submenu", exact: true })).toHaveCount(0);
     await page
-      .getByRole("button", { name: "Media submenu", exact: true })
+      .getByRole("button", { name: "Resources submenu", exact: true })
       .click();
     const menu = page.locator(".masthead-mega");
+    await menu.getByRole("link", { name: "Media", exact: true }).click();
+    await expect(page).toHaveURL(/\/media\/?$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Media");
+    const overview = page.getByRole("region", { name: "Media sections" });
     for (const topic of mediaPages)
       await expect(
-        menu.getByRole("link", { name: topic.title, exact: true }),
-      ).toHaveAttribute("href", `/${topic.id}/`);
-    await menu.getByRole("link", { name: "Blogs", exact: true }).click();
+        overview.getByRole("link", { name: `Explore ${topic.title}`, exact: true }),
+      ).toHaveAttribute("href", new RegExp(`^/${topic.id}/?$`));
+    await overview.getByRole("link", { name: "Explore Blogs", exact: true }).click();
     await expect(page).toHaveURL(/\/blog\/?$/);
+    await expect(page.locator('.masthead-nav-item.is-active > .masthead-nav-label > a')).toHaveText("Resources");
   }
   for (const id of ["news", "blog"]) {
     const expected: Entry[] = content.filter(
@@ -139,6 +145,7 @@ test("media menu, article search, categories and detail links work", async ({
     await expect(page.getByRole("dialog")).toHaveCount(0);
   }
   const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap).toContain("/media/");
   for (const topic of mediaPages) expect(sitemap).toContain(`/${topic.id}/`);
 });
 

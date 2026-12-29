@@ -532,7 +532,8 @@ test("application validation, persistence, deduplication, review and history", a
   assert.equal(profile.applications[0].status, "approved");
   assert.equal(profile.applications[0].notes, undefined);
   assert.equal(profile.history.length, 2);
-  assert.equal(profile.history[0].message, "Welcome to the team");
+  // Creation and review may share a timestamp; assert the review entry itself.
+  assert.ok(profile.history.some((entry) => entry.message === "Welcome to the team"));
 });
 test("members cannot access or withdraw another member’s application", async () => {
   const a = await member("one@example.test"),
@@ -1113,6 +1114,28 @@ test("applications must use their verified account email and correct opportunity
     ).status,
     400,
   );
+});
+
+test("Nested Governance and Media stay out of fresh and legacy header navigation", async () => {
+  const initial = (await request("public")).data.organization;
+  assert.ok(initial.navigation.some((link) => link.href === "/about/"));
+  assert.ok(initial.navigation.some((link) => link.href === "/resources/"));
+  assert.ok(!initial.navigation.some((link) => ["/governance", "/blog", "/media"].includes(link.href.replace(/\/$/, ""))));
+  for (const href of ["/governance", "/governance/", "/blog", "/blog/", "/media", "/media/"]) {
+    const custom = { label: "Custom contact", href: "/contact/", visible: false };
+    const legacy = {
+      ...initial,
+      navigation: [
+        { label: "Foundation", href: "/about/", visible: true },
+        { label: "Resources", href: "/resources/", visible: true },
+        { label: href.startsWith("/governance") ? "Governance" : "Media", href, visible: true },
+        custom,
+      ],
+    };
+    sqlite.prepare("UPDATE settings SET value=? WHERE id='organization'").run(JSON.stringify(legacy));
+    const settings = (await request("public")).data.organization;
+    assert.deepEqual(settings.navigation, [legacy.navigation[0], legacy.navigation[1], custom]);
+  }
 });
 
 test("navigation edits are permission checked and reject unsafe destinations", async () => {
@@ -2716,4 +2739,53 @@ test("appointment request migration preserves existing staff appointments", asyn
     assert.equal(row.status, "scheduled");
     assert.deepEqual(legacy.prepare("PRAGMA foreign_key_check").all(), []);
   } finally { legacy.close(); }
+});
+
+
+test("public API combines content and settings while retaining inventory refresh", async () => {
+  await request("public");
+  const queries = [];
+  config.DB.prepare = (query) => { queries.push(query); return db.prepare(query); };
+  const response = await request("public");
+  assert.equal(response.status, 200);
+  assert.equal(queries.length, 2);
+  assert.match(queries[0], /UPDATE store_orders/);
+  assert.ok(response.data.content.every((entry) => !("organization_json" in entry)));
+  sqlite.prepare("UPDATE content SET status='draft'").run();
+  const empty = await request("public");
+  assert.equal(empty.status, 200);
+  assert.deepEqual(empty.data.content, []);
+  assert.ok(empty.data.organization.name);
+});
+
+
+test("homepage notice defaults, admin publishing, visibility and validation stay live", async () => {
+  const first = (await request("public")).data.organization;
+  assert.equal(first.homeNoticeEnabled, true);
+  assert.equal(first.homeNoticeText, "Well Being Foundation does not accept Sadqa, Zakat, or interest-based funds; however, we can facilitate direct connections with eligible beneficiaries for such contributions.");
+  const staff = await admin();
+  const cookie = await member();
+  const data = { homeNoticeText: "  Community meeting on Sunday.  ", homeNoticeEnabled: true };
+  assert.equal((await request("admin/settings", { method: "PATCH", data })).status, 401);
+  assert.equal((await request("admin/settings", { method: "PATCH", cookie, data })).status, 403);
+  assert.equal((await request("admin/settings", { method: "PATCH", cookie: staff, data })).status, 200);
+  const updated = (await request("public")).data.organization;
+  assert.equal(updated.homeNoticeText, "Community meeting on Sunday.");
+  assert.equal(updated.homeNoticeEnabled, true);
+  assert.equal(updated.heroTitle, first.heroTitle);
+  assert.equal((await request("admin/settings", { cookie: staff })).data.organization.homeNoticeText, updated.homeNoticeText);
+  for (const invalid of [
+    { homeNoticeEnabled: "true" }, { homeNoticeText: true },
+    { homeNoticeText: "x".repeat(1201) }, { homeNoticeText: "   " },
+  ]) {
+    assert.equal((await request("admin/settings", { method: "PATCH", cookie: staff, data: invalid })).status, 400);
+    assert.equal((await request("public")).data.organization.homeNoticeText, updated.homeNoticeText);
+  }
+  assert.equal((await request("admin/settings", { method: "PATCH", cookie: staff, data: { homeNoticeEnabled: false, homeNoticeText: "" } })).status, 200);
+  const hidden = (await request("public")).data.organization;
+  assert.equal(hidden.homeNoticeEnabled, false);
+  assert.equal(hidden.homeNoticeText, "");
+  assert.equal((await request("admin/settings", { method: "PATCH", cookie: staff, data: { homeNoticeEnabled: true } })).status, 400);
+  assert.equal((await request("admin/settings", { method: "PATCH", cookie: staff, data: { homeNoticeEnabled: true, homeNoticeText: "New notice" } })).status, 200);
+  assert.equal((await request("public")).data.organization.homeNoticeText, "New notice");
 });

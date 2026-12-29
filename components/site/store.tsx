@@ -1,4 +1,6 @@
 "use client";
+import { SiteLink } from "./site-link";
+
 import { useState, useEffect, type PointerEvent } from "react";
 import {
   ShoppingBag,
@@ -223,12 +225,12 @@ export function Store({ slug }: { slug?: string }) {
     <>
       <div className="shop-header-wrap">
       <header className="shop-header shop-width">
-        <a className="shop-brand" href="/store/" aria-label="WBF E-Store home">
+        <SiteLink className="shop-brand" href="/store/" aria-label="WBF E-Store home">
           <WbfLogo size={42} />
           <span>
             WBF Store<span>WELL BEING FOUNDATION</span>
           </span>
-        </a>
+        </SiteLink>
         <form className="shop-header-search" role="search" onSubmit={(event) => {
           event.preventDefault();
           if (slug || checkoutView || orderId) location.assign(`/store/?q=${encodeURIComponent(q)}#collection`);
@@ -255,12 +257,12 @@ export function Store({ slug }: { slug?: string }) {
             <Heart size={22} fill={favoritesOnly ? "currentColor" : "none"} />
             <span className="shop-action-label">Loved</span>
           </button>
-          <a
+          <SiteLink
             href={user ? "/user/" : "/login/?next=/store/"}
             aria-label={user ? "My account" : "Sign in to your account"}
           >
             <UserRound size={18} /><span className="shop-action-label">{user ? "Account" : "Login / Signup"}</span>
-          </a>
+          </SiteLink>
           <button
             className="shop-bag-button"
             onClick={() =>
@@ -274,8 +276,8 @@ export function Store({ slug }: { slug?: string }) {
         </div>
       </header>
       <div className="shop-nav-row shop-width">
-        <nav aria-label="Store navigation"><a href="/store/">Shop</a><a href="/store/#categories">Categories</a><a href="/store/#collection">Our collection</a><a href="/about/">About WBF <ArrowUpRight size={13} /></a></nav>
-        <nav aria-label="Store help"><a href="/privacy/">Policy</a><a href="/contact/">Help & support <ArrowUpRight size={13} /></a></nav>
+        <nav aria-label="Store navigation"><SiteLink href="/store/">Shop</SiteLink><SiteLink href="/store/#categories">Categories</SiteLink><SiteLink href="/store/#collection">Our collection</SiteLink><SiteLink href="/about/">About WBF <ArrowUpRight size={13} /></SiteLink></nav>
+        <nav aria-label="Store help"><SiteLink href="/privacy/">Policy</SiteLink><SiteLink href="/contact/">Help & support <ArrowUpRight size={13} /></SiteLink></nav>
       </div>
       </div>
       {orderId ? (
@@ -309,8 +311,8 @@ export function Store({ slug }: { slug?: string }) {
                   <h1 id="shop-banner-heading">Every piece.<br /><em>A personal<br /> touch.</em></h1>
                   <p className="shop-banner-description">Explore handprinted clothing, home décor and accessories, thoughtfully crafted by skilled artisans.</p>
                   <div className="shop-banner-actions">
-                    <a href="#collection" className="shop-banner-cta">Shop the collection <span><ArrowRight size={19} aria-hidden="true" /></span></a>
-                    <a href="#categories" className="shop-banner-secondary">Explore categories <ArrowUpRight size={16} aria-hidden="true" /></a>
+                    <SiteLink href="#collection" className="shop-banner-cta">Shop the collection <span><ArrowRight size={19} aria-hidden="true" /></span></SiteLink>
+                    <SiteLink href="#categories" className="shop-banner-secondary">Explore categories <ArrowUpRight size={16} aria-hidden="true" /></SiteLink>
                   </div>
                   <p className="shop-banner-details">Clothing <span aria-hidden="true">·</span> Home décor <span aria-hidden="true">·</span> Accessories</p>
                 </div>
@@ -320,7 +322,7 @@ export function Store({ slug }: { slug?: string }) {
                 <div className="shop-category-grid">{categoryCards.map((item) => <button key={item.name} className="shop-category-card" onClick={() => chooseCategory(item.name)}><span className="shop-category-photo"><ProductArt product={item.product} /></span><strong>{item.name}</strong><span>{item.count} pieces <ArrowUpRight size={15} /></span></button>)}</div>
               </section>
               <section className="shop-discover shop-width" aria-labelledby="discover-title">
-                <div><p className="shop-kicker">THOUGHTFULLY MADE. JOYFULLY CHOSEN.</p><h2 id="discover-title">A little handmade.<br />A whole lot of heart.</h2><p>Find your next favourite. From bags to jewellery, make room for pieces with personality.</p><a className="shop-dark-link" href="#collection">Find your favourite <ArrowUpRight size={17} /></a></div>
+                <div><p className="shop-kicker">THOUGHTFULLY MADE. JOYFULLY CHOSEN.</p><h2 id="discover-title">A little handmade.<br />A whole lot of heart.</h2><p>Find your next favourite. From bags to jewellery, make room for pieces with personality.</p><SiteLink className="shop-dark-link" href="#collection">Find your favourite <ArrowUpRight size={17} /></SiteLink></div>
                 <img src="/images/store-collection-hero.png" alt="Illustration of a woman carrying a handmade tote bag" loading="lazy" />
               </section>
             </>
@@ -332,7 +334,7 @@ export function Store({ slug }: { slug?: string }) {
           >
             {slug && (
               <nav className="shop-breadcrumbs" aria-label="Breadcrumb">
-                <a href="/store/">E-Store</a>
+                <SiteLink href="/store/">E-Store</SiteLink>
                 <span>/</span>
                 <span aria-current="page">
                   {product?.title || "Product not found"}
@@ -520,17 +522,17 @@ export function Store({ slug }: { slug?: string }) {
                           }
                         />
                       </button>
-                      <a
+                      <SiteLink
                         href={"/product/?slug=" + p.slug}
                         className="product-placeholder"
                       >
                         <ProductArt product={p} />
-                      </a>
+                      </SiteLink>
                       <div className="shop-product-info">
                         <p className="shop-product-category">{category(p)}</p>
-                        <a href={"/product/?slug=" + p.slug}>
+                        <SiteLink href={"/product/?slug=" + p.slug}>
                           <h3>{p.title}</h3>
-                        </a>
+                        </SiteLink>
                         <div className="shop-product-price-row">
                           <strong>{money(price(p))}</strong>
                           <small aria-live="polite">{cart[p.id] > 0 ? `${cart[p.id]} in your bag` : ""}</small>
@@ -594,18 +596,18 @@ export function Store({ slug }: { slug?: string }) {
         <section className="shop-story-tiles shop-width" aria-label="Discover more from WBF">
           <button className="shop-story-tile" onClick={() => chooseCategory("Bags & accessories")}><span>MADE TO GO<br />EVERYWHERE.</span><img src="/images/products/crystal-beaded-bag-1.webp" alt="Handmade beaded bag" loading="lazy" /><span className="shop-tile-bottom">Carry a little character.<ArrowUpRight /></span></button>
           <button className="shop-story-tile" onClick={() => chooseCategory("Crochet")}><span>LITTLE THINGS.<br />LOVELY DETAILS.</span><img src="/images/products/crochet-sunglasses-mat-1.webp" alt="Handmade crochet accessory" loading="lazy" /><span className="shop-tile-bottom">Discover the joy of crochet.<ArrowUpRight /></span></button>
-          <a className="shop-story-tile" href="/about/"><span>PEOPLE.<br />PURPOSE. POSSIBILITY.</span><HandHeart className="shop-tile-heart" strokeWidth={1} /><span className="shop-tile-bottom">Meet Well Being Foundation.<ArrowUpRight /></span></a>
+          <SiteLink className="shop-story-tile" href="/about/"><span>PEOPLE.<br />PURPOSE. POSSIBILITY.</span><HandHeart className="shop-tile-heart" strokeWidth={1} /><span className="shop-tile-bottom">Meet Well Being Foundation.<ArrowUpRight /></span></SiteLink>
         </section>
       )}
       <footer className="shop-footer shop-width">
-        <a className="shop-back" href="/">
+        <SiteLink className="shop-back" href="/">
           <ArrowLeft size={17} /> Back to Well Being Foundation
-        </a>
+        </SiteLink>
         <span>WBF E-Store · Made with purpose</span>
         <nav aria-label="Store policies">
-          <a href="/contact/">Contact</a>
-          <a href="/privacy/">Privacy</a>
-          <a href="/terms/">Terms</a>
+          <SiteLink href="/contact/">Contact</SiteLink>
+          <SiteLink href="/privacy/">Privacy</SiteLink>
+          <SiteLink href="/terms/">Terms</SiteLink>
         </nav>
       </footer>
       {show && (
@@ -673,9 +675,9 @@ export function Store({ slug }: { slug?: string }) {
                   <span>Total</span>
                   <strong>{money(total)}</strong>
                 </div>
-                <a className="button full" href="/store/?checkout=1">
+                <SiteLink className="button full" href="/store/?checkout=1">
                   Proceed to checkout <ArrowRight size={18} />
-                </a>
+                </SiteLink>
                 <p className="shop-cart-secure">
                   <ShieldCheck size={15} />
                   Pay securely with UPI, cards or netbanking

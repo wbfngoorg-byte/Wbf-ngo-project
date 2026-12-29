@@ -1,4 +1,6 @@
 "use client";
+import { SiteLink } from "./site-link";
+
 import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight, CalendarDays, MapPin } from "@/components/icons";
 import { niceDate } from "@/lib/content";
@@ -6,6 +8,7 @@ import { useSite } from "./context";
 import { FocusCarousel } from "./focus-carousel";
 import { StoriesMotion } from "./stories-motion";
 import { HappyInterns } from "./happy-interns";
+import { HomeNotice } from "./home-notice";
 import {
   ButtonLink,
   SectionTitle,
@@ -95,17 +98,19 @@ export function Home() {
                 <ButtonLink href={hero.link} light>
                   {hero.action}
                 </ButtonLink>
-                <a
+                <SiteLink
                   className="portal-hero-secondary"
                   href="/become-a-volunteer/"
                 >
                   Become a volunteer <ArrowRight size={17} />
-                </a>
+                </SiteLink>
               </div>
             </div>
           </div>
         </div>
       </section>
+
+      <HomeNotice text={o.homeNoticeText} enabled={o.homeNoticeEnabled === true} />
 
       <section
         className="portal-intro section"
@@ -125,9 +130,9 @@ export function Home() {
               <p className="eyebrow">WELL BEING FOUNDATION</p>
               <h2>Opportunity begins with people.</h2>
               <p>{o.about}</p>
-              <a className="text-link" href="/about/">
+              <SiteLink className="text-link" href="/about/">
                 Get to know us <ArrowUpRight size={18} />
-              </a>
+              </SiteLink>
             </div>
           </article>
           <article className="portal-intro-card portal-intro-reverse">
@@ -143,9 +148,9 @@ export function Home() {
               <p className="eyebrow">OUR SHARED PURPOSE</p>
               <h2>Working together. Moving forward.</h2>
               <p>{o.mission}</p>
-              <a className="text-link" href="/our-approach/">
+              <SiteLink className="text-link" href="/our-approach/">
                 How we work <ArrowUpRight size={18} />
-              </a>
+              </SiteLink>
             </div>
           </article>
         </div>
@@ -191,7 +196,7 @@ export function Home() {
           {events.length ? (
             <div className="portal-event-grid">
               {events.map((e) => (
-                <a
+                <SiteLink
                   key={e.id}
                   href={`/events/${e.slug}/`}
                   className="portal-event-card"
@@ -211,7 +216,7 @@ export function Home() {
                   <span className="text-link">
                     View event <ArrowRight size={16} />
                   </span>
-                </a>
+                </SiteLink>
               ))}
             </div>
           ) : (
@@ -343,9 +348,9 @@ export function Home() {
               <ButtonLink href={selectedPath.href} light>
                 Explore this option
               </ButtonLink>
-              <a className="portal-pathfinder-contact" href="/contact/">
+              <SiteLink className="portal-pathfinder-contact" href="/contact/">
                 Or speak with our team <ArrowRight size={16} />
-              </a>
+              </SiteLink>
             </article>
           </div>
         </div>
@@ -387,9 +392,9 @@ export function Home() {
               {user ? "Open my dashboard" : "Join the WBF community"}
             </ButtonLink>
             {!user && (
-              <a href="/login/">
+              <SiteLink href="/login/">
                 Already a member? Sign in <ArrowRight size={16} />
-              </a>
+              </SiteLink>
             )}
           </div>
         </div>

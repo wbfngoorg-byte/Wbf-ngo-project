@@ -342,7 +342,7 @@
   cursor: pointer;
 }
 .auth-account-types button[aria-pressed="true"] {
-  background: #b9ebcf;
+  background: #ffffff;
   color: #123b2b;
   border-color: #d6f6e4;
 }
@@ -399,7 +399,7 @@
 }
 .registration-types input:checked + span {
   color: #123c27;
-  background: #c9edcf;
+  background: #ffffff;
   border-color: #e4f8df;
 }
 .registration-types input:checked + span small {

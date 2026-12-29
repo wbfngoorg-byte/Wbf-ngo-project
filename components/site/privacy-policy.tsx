@@ -1,3 +1,4 @@
+import { SiteLink } from "./site-link";
 export const privacyTopics = [
   { id: "information-we-collect", title: "Information We Collect" },
   { id: "how-we-use-it", title: "How We Use It" },
@@ -17,19 +18,19 @@ export function PrivacyPolicy() {
           We use personal information only to manage donations, volunteer and
           contact forms, user accounts, and support requests. For privacy
           questions, contact us at{" "}
-          <a href="mailto:wbfngo@gmail.com">wbfngo@gmail.com</a>,{" "}
-          <a href="tel:+919891129635">+91 9891 129 635</a>, or{" "}
-          <a href="tel:+919555822425">+91 9555 822 425</a> during Mon-Sat, 10 AM
+          <SiteLink href="mailto:wbfngo@gmail.com">wbfngo@gmail.com</SiteLink>,{" "}
+          <SiteLink href="tel:+919891129635">+91 9891 129 635</SiteLink>, or{" "}
+          <SiteLink href="tel:+919555822425">+91 9555 822 425</SiteLink> during Mon-Sat, 10 AM
           - 6 PM IST.
         </p>
         <p>
-          <a
+          <SiteLink
             href="https://wbfngo.org/uploads/images/IMG_0892.jpg"
             target="_blank"
             rel="noreferrer"
           >
             Well Being Foundation contact and outreach
-          </a>
+          </SiteLink>
         </p>
       </section>
       <section
@@ -105,13 +106,13 @@ export function PrivacyPolicy() {
           </p>
           <p>
             <strong>Phone:</strong>{" "}
-            <a href="tel:+919891129635">+91 9891 129 635</a> /{" "}
-            <a href="tel:+919555822425">+91 9555 822 425</a>
+            <SiteLink href="tel:+919891129635">+91 9891 129 635</SiteLink> /{" "}
+            <SiteLink href="tel:+919555822425">+91 9555 822 425</SiteLink>
           </p>
           <p>
             <strong>Email:</strong>{" "}
-            <a href="mailto:wbfngo@gmail.com">wbfngo@gmail.com</a> /{" "}
-            <a href="mailto:info@wbfngo.org">info@wbfngo.org</a>
+            <SiteLink href="mailto:wbfngo@gmail.com">wbfngo@gmail.com</SiteLink> /{" "}
+            <SiteLink href="mailto:info@wbfngo.org">info@wbfngo.org</SiteLink>
           </p>
           <p>
             <strong>Hours:</strong> Mon - Sat, 10 AM - 6 PM IST. We usually

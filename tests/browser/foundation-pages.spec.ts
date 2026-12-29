@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { foundationPages } from "../../lib/foundation-pages";
+import { foundationLinks, foundationPages } from "../../lib/foundation-pages";
 import { foundationMission, foundationVision } from "../../lib/about-content";
 
 for (const width of [1440, 390, 768, 320]) {
@@ -25,8 +25,9 @@ for (const width of [1440, 390, 768, 320]) {
         expect((await poster.boundingBox())!.width).toBeGreaterThanOrEqual(width - 1);
       }
       const navigation = page.locator('.foundation-topic-nav[aria-label="Explore the foundation"]');
-      await expect(navigation.getByRole("link")).toHaveCount(6);
-      await expect(navigation.getByRole("link", { name: topic.label, exact: true })).toHaveAttribute("aria-current", "page");
+      await expect(navigation.getByRole("link")).toHaveCount(foundationLinks.length);
+      if (foundationLinks.some(([, href]) => href === topic.href))
+        await expect(navigation.getByRole("link", { name: topic.label, exact: true })).toHaveAttribute("aria-current", "page");
       expect(await page.locator("#main-content").innerText()).toContain(topic.description);
       expect(await page.locator("#main-content h2").count()).toBeGreaterThan(0);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), topic.href).toBe(true);
@@ -42,12 +43,13 @@ test("Foundation menu links to distinct topics and preserves application and doc
   await page.goto("/about/");
   await page.getByRole("button", { name: "Foundation submenu", exact: true }).click();
   const menu = page.locator(".masthead-mega");
-  for (const topic of Object.values(foundationPages)) {
-    await expect(menu.getByRole("link", { name: topic.label, exact: true })).toHaveAttribute("href", topic.href);
-    expect(topic.href).not.toContain("#");
+  for (const [label, href] of foundationLinks) {
+    await expect(menu.getByRole("link", { name: label, exact: true })).toHaveAttribute("href", href);
+    expect(href).not.toContain("#");
   }
-  await menu.getByRole("link", { name: "Mission | Vision", exact: true }).click();
-  await expect(page).toHaveURL(/\/mission-vision\/?$/);
+  await menu.getByRole("link", { name: "Governance", exact: true }).click();
+  await expect(page).toHaveURL(/\/governance\/?$/);
+  await page.goto("/mission-vision/");
   await expect(page.locator(".foundation-purpose-grid")).toContainText(foundationMission);
   await expect(page.locator(".foundation-purpose-grid")).toContainText(foundationVision);
   await page.locator(".foundation-topic-nav").getByRole("link", { name: "Partner", exact: true }).click();

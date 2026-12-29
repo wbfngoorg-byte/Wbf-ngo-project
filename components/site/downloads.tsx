@@ -1,4 +1,6 @@
 "use client";
+import { SiteLink } from "./site-link";
+
 import { useState } from "react";
 import {
   Download,
@@ -96,7 +98,7 @@ export function Downloads() {
       <section className="downloads-intro">
         <div className="container">
           <nav aria-label="Breadcrumb">
-            <a href="/">Home</a>
+            <SiteLink href="/">Home</SiteLink>
             <span aria-hidden="true">/</span>
             <span>Downloads</span>
           </nav>
@@ -181,7 +183,7 @@ export function Downloads() {
                 </p>
                 <div className="download-card-actions">
                   {fileType(entry, url) === "PDF" && (
-                    <a
+                    <SiteLink
                       href={previewUrl(url)}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -190,9 +192,9 @@ export function Downloads() {
                       <Eye size={17} aria-hidden="true" />
                       Preview PDF
                       <ArrowUpRight size={16} aria-hidden="true" />
-                    </a>
+                    </SiteLink>
                   )}
-                  <a
+                  <SiteLink
                     href={url}
                     download
                     target="_blank"
@@ -202,7 +204,7 @@ export function Downloads() {
                     <Download size={17} aria-hidden="true" />
                     Download {fileType(entry, url)}
                     <ArrowUpRight size={16} aria-hidden="true" />
-                  </a>
+                  </SiteLink>
                 </div>
               </article>
             ))}
@@ -231,9 +233,9 @@ export function Downloads() {
                 View all downloads
               </button>
             ) : (
-              <a href="/contact/">
+              <SiteLink href="/contact/">
                 Contact the foundation <ArrowUpRight size={16} />
-              </a>
+              </SiteLink>
             )}
           </div>
         )}
@@ -242,9 +244,9 @@ export function Downloads() {
             <h3>Looking for another document?</h3>
             <p>Get in touch with our team and we’ll help you find it.</p>
           </div>
-          <a href="/contact/">
+          <SiteLink href="/contact/">
             Contact us <ArrowUpRight size={18} />
-          </a>
+          </SiteLink>
         </div>
       </section>
     </div>

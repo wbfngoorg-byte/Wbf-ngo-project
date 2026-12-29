@@ -237,7 +237,7 @@ body {
 /* A brighter invitation, shared across the homepage and information pages. */
 .glass-site .community-callout {
   padding: 60px 0;
-  background: linear-gradient(115deg, #e6eee5, #f6f4eb 52%, #e6efea);
+  background: linear-gradient(115deg, #ffffff, #f6f4eb 52%, #ffffff);
   border-block: 1px solid #fff9;
 }
 .glass-site .community-callout-card {
@@ -308,7 +308,7 @@ body {
     border-color 0.18s;
 }
 .glass-site .community-callout-paths a:hover {
-  background: #f0f6eb;
+  background: #ffffff;
   border-color: #8ca78e;
 }
 .glass-site .community-callout-action {

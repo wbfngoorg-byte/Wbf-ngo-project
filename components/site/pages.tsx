@@ -1,4 +1,7 @@
 "use client";
+import dynamic from "next/dynamic";
+import { SiteLink } from "./site-link";
+
 import { editorialImages, editorialImageProps } from "@/lib/editorial-images";
 import { useState } from "react";
 import { CoreTeam } from "./core-team";
@@ -57,9 +60,9 @@ import {
 } from "./about-details";
 import { FoundationPoster } from "./foundation-pages";
 import { governancePages } from "@/lib/governance-pages";
-import { ContactForm } from "../forms/contact";
-import { PartnerApplication } from "../forms/partner-application";
-import { ApplicationForm } from "../forms/application";
+const ContactForm = dynamic(() => import("../forms/contact").then((module) => module.ContactForm));
+const PartnerApplication = dynamic(() => import("../forms/partner-application").then((module) => module.PartnerApplication));
+const ApplicationForm = dynamic(() => import("../forms/application").then((module) => module.ApplicationForm));
 import {
   niceDate,
   contentPath,
@@ -91,9 +94,9 @@ export function Governance() {
             </span>
             <h2 id={`${id}-title`}>{title}</h2>
             <p>{summary}</p>
-            <a className="text-link governance-topic-link" href={href} aria-label={`Explore ${title}`}>
+            <SiteLink className="text-link governance-topic-link" href={href} aria-label={`Explore ${title}`}>
               Explore topic <ArrowUpRight size={18} aria-hidden="true" />
-            </a>
+            </SiteLink>
           </article>
         ))}
       </section>
@@ -141,9 +144,9 @@ export function About() {
               className="about-quick-links"
               aria-label="Explore the foundation"
             >
-              <a href="/our-team/">Meet the team</a>
-              <a href="/our-approach/">Our approach</a>
-              <a href="/our-impact/">Our impact</a>
+              <SiteLink href="/our-team/">Meet the team</SiteLink>
+              <SiteLink href="/our-approach/">Our approach</SiteLink>
+              <SiteLink href="/our-impact/">Our impact</SiteLink>
             </nav>
           </div>
           <div id="mission-vision" className="about-overview-purpose" role="group" aria-label="Mission and vision">
@@ -185,9 +188,9 @@ export function Work({ showThematicNavigation = true }: { showThematicNavigation
           <span>Health</span>
           <span>Livelihood</span>
         </div>
-        <a className="button light" href="#work-focus-areas">
+        <SiteLink className="button light" href="#work-focus-areas">
           Explore Our Work <ArrowRight size={18} aria-hidden="true" />
-        </a>
+        </SiteLink>
       </PageHero>
       {showThematicNavigation && <ThematicNavigation />}
       <section
@@ -235,7 +238,7 @@ export function Approach() {
       </section>
       <div className="approach-intro container">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a>
+          <SiteLink href="/">Home</SiteLink>
           <span aria-hidden="true">/</span>
           <span aria-current="page">Our Approach</span>
         </nav>
@@ -320,9 +323,9 @@ export function Impact() {
                 <strong>{m.data.value}</strong>
                 <h3>{m.title}</h3>
                 <p>{m.data.period}</p>
-                <a href={m.source} target="_blank" rel="noreferrer">
+                <SiteLink href={m.source} target="_blank" rel="noreferrer">
                   View data source ↗
-                </a>
+                </SiteLink>
               </div>
             ))}
           </div>
@@ -337,9 +340,9 @@ export function Impact() {
                 programme, location or reporting period.
               </p>
             </div>
-            <a className="text-link" href="/contact/">
+            <SiteLink className="text-link" href="/contact/">
               Request information <ArrowUpRight size={16} />
-            </a>
+            </SiteLink>
           </div>
         )}
       </section>
@@ -424,14 +427,14 @@ export function Involved({ internships = false }: { internships?: boolean }) {
       <section className="section container">
         <div className="opportunity-grid">
           {involvementOpportunities.map(({ icon, title, summary, href }) => (
-            <a className="opportunity-card" href={href} key={title}>
+            <SiteLink className="opportunity-card" href={href} key={title}>
               <NamedIcon name={icon} size={34} />
               <h2>{title}</h2>
               <p>{summary}</p>
               <span className="text-link">
                 Explore opportunities <ArrowUpRight size={18} />
               </span>
-            </a>
+            </SiteLink>
           ))}
         </div>
       </section>
@@ -498,9 +501,9 @@ export function Membership() {
           {!user && (
             <p style={{ marginTop: 18 }}>
               New here?{" "}
-              <a href="/register/" style={{ textDecoration: "underline" }}>
+              <SiteLink href="/register/" style={{ textDecoration: "underline" }}>
                 Create a Student account
-              </a>
+              </SiteLink>
               .
             </p>
           )}
@@ -544,7 +547,7 @@ export function Contact({ partnership = false }: { partnership?: boolean }) {
             </p>
           )}
           <ContactDetails />
-          <a
+          <SiteLink
             href="https://www.google.com/maps/search/?api=1&query=White+House+Business+Tower+Khizrabad+New+Delhi"
             className="map-link"
             target="_blank"
@@ -555,7 +558,7 @@ export function Contact({ partnership = false }: { partnership?: boolean }) {
               Find our New Delhi office<small>Open in Google Maps</small>
             </span>
             <ArrowUpRight size={20} />
-          </a>
+          </SiteLink>
         </div>
         <ContactForm
           partnership={partnership}
@@ -717,7 +720,7 @@ export function Listings({
                   <div className="event-info">
                     <p className="eyebrow">{p.category}</p>
                     <h3>
-                      <a href={contentPath(p)}>{p.title}</a>
+                      <SiteLink href={contentPath(p)}>{p.title}</SiteLink>
                     </h3>
                     <p>{p.summary}</p>
                     <div className="event-meta">
@@ -853,14 +856,14 @@ export function Detail({ item }: { item: Entry }) {
             </div>
           )}
           {item.source && (
-            <a
+            <SiteLink
               className="text-link"
               href={item.source}
               target="_blank"
               rel="noreferrer"
             >
               View the foundation’s source <ArrowUpRight size={16} />
-            </a>
+            </SiteLink>
           )}
           {!program && (
             <button
@@ -945,7 +948,7 @@ export function DocumentList({ items }: { items: Entry[] }) {
   return (
     <div className="document-grid">
       {items.map((d) => (
-        <a
+        <SiteLink
           href={d.data.url || d.source}
           target="_blank"
           rel="noreferrer"
@@ -961,12 +964,13 @@ export function DocumentList({ items }: { items: Entry[] }) {
             </small>
           </div>
           <Download size={19} />
-        </a>
+        </SiteLink>
       ))}
     </div>
   );
 }
 const resourceLinks = [
+  ["Media", "News, blogs, photographs, videos and films.", "/media/"],
   ["Annual Report", "Annual updates from the foundation.", "/annual-report/"],
   [
     "Certificate",
@@ -1052,14 +1056,14 @@ export function Resources({ page, sourcePage }: { page: string; sourcePage?: str
                       {d.data.fileType || "PDF"} · Opens source document
                     </small>
                   </div>
-                  <a
+                  <SiteLink
                     className="button"
                     href={d.data.url || d.source}
                     target="_blank"
                     rel="noreferrer"
                   >
                     <Download size={19} /> Download PDF
-                  </a>
+                  </SiteLink>
                 </article>
               ))
             ) : null}
@@ -1099,12 +1103,12 @@ export function Resources({ page, sourcePage }: { page: string; sourcePage?: str
         {page === "resources" || page === "content" ? (
           <div className="resource-links">
             {resourceLinks.map(([title, text, href]) => (
-              <a href={href} key={href}>
+              <SiteLink href={href} key={href}>
                 <FileText size={26} strokeWidth={1.3} />
                 <h3>{title}</h3>
                 <p>{text}</p>
                 <ArrowUpRight size={18} />
-              </a>
+              </SiteLink>
             ))}
           </div>
         ) : (
@@ -1157,10 +1161,10 @@ export function Resources({ page, sourcePage }: { page: string; sourcePage?: str
                     ["Refunds", "/refund/"],
                     ["Cookies", "/cookies/"],
                   ].map(([title, href]) => (
-                    <a href={href} key={href}>
+                    <SiteLink href={href} key={href}>
                       <h3>{title}</h3>
                       <ArrowUpRight size={20} />
-                    </a>
+                    </SiteLink>
                   ))}
                 </div>
               </>
@@ -1274,14 +1278,14 @@ export function Gallery({
             <h3>{active.title}</h3>
             <p>{active.summary}</p>
             {video && active.data.url && (
-              <a
+              <SiteLink
                 className="button"
                 href={active.data.url}
                 target="_blank"
                 rel="noreferrer"
               >
                 Watch at source <ArrowUpRight size={17} />
-              </a>
+              </SiteLink>
             )}
           </div>
         </div>
@@ -1396,7 +1400,7 @@ export function Utility({ page }: { page: string }) {
                 </p>
               </>
             )}
-            <a
+            <SiteLink
               className="text-link"
               href={
                 "https://wbfngo.org/" +
@@ -1411,7 +1415,7 @@ export function Utility({ page }: { page: string }) {
               rel="noreferrer"
             >
               Read the foundation’s published policy <ArrowUpRight size={16} />
-            </a>
+            </SiteLink>
           </article>
         )}
       </section>
@@ -1455,7 +1459,7 @@ export function SearchPage({ initialQuery = "" }: { initialQuery?: string }) {
         )}
         <div className="search-results">
           {matches.map((p) => (
-            <a
+            <SiteLink
               href={
                 p.kind === "product"
                   ? "/product/?slug=" + p.slug
@@ -1471,7 +1475,7 @@ export function SearchPage({ initialQuery = "" }: { initialQuery?: string }) {
               <h3>{p.title}</h3>
               <p>{p.summary}</p>
               <ArrowUpRight size={18} />
-            </a>
+            </SiteLink>
           ))}
         </div>
         {q && !matches.length && (

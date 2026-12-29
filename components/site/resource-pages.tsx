@@ -1,20 +1,22 @@
 "use client";
+import { SiteLink } from "./site-link";
+
 import { BookOpen } from "@/components/icons";
-import { resourcePages, type ResourceTopic } from "@/lib/resource-pages";
+import { resourcePages, resourceTopicLinks, type ResourceTopic } from "@/lib/resource-pages";
 import { SectionTitle } from "./shared";
 
-export function ResourceNavigation({ active }: { active: ResourceTopic }) {
+export function ResourceNavigation({ active }: { active: ResourceTopic | "media" }) {
   return (
     <nav className="foundation-topic-nav" aria-label="Explore resources">
       <div className="container">
-        {resourcePages.map((item) => (
-          <a
-            key={item.id}
-            href={`/${item.id}/`}
-            aria-current={item.id === active ? "page" : undefined}
+        {resourceTopicLinks.map(([title, href]) => (
+          <SiteLink
+            key={href}
+            href={href}
+            aria-current={href === `/${active}/` ? "page" : undefined}
           >
-            {item.title}
-          </a>
+            {title}
+          </SiteLink>
         ))}
       </div>
     </nav>
@@ -41,9 +43,9 @@ export function ResourcePoster({ topic }: { topic: ResourceTopic }) {
         <div className="container foundation-poster-inner">
           <div className="foundation-poster-copy">
             <nav aria-label="Breadcrumb">
-              <a href="/">Home</a>
+              <SiteLink href="/">Home</SiteLink>
               <span aria-hidden="true">/</span>
-              <a href="/resources/">Resources</a>
+              <SiteLink href="/resources/">Resources</SiteLink>
               <span aria-hidden="true">/</span>
               <span aria-current="page">{page.title}</span>
             </nav>
@@ -93,9 +95,9 @@ export function ResourceGuide({ topic }: { topic: ResourceTopic }) {
                 : "Include the document title, year or reference and your question when contacting the foundation."}
             </p>
           </div>
-          <a className="button" href="/contact/">
+          <SiteLink className="button" href="/contact/">
             Contact the team
-          </a>
+          </SiteLink>
         </div>
       </div>
     </section>

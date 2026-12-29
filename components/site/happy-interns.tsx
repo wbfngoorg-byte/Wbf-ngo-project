@@ -1,4 +1,6 @@
 "use client";
+import { SiteLink } from "./site-link";
+
 
 import { useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
@@ -42,9 +44,9 @@ export function HappyInterns() {
             <h2 id="happy-interns-title">Our Happy Interns</h2>
             <p>Celebrating the dedication, learning and achievements of our interns.</p>
           </div>
-          <a className="happy-interns-link" href="/internships/">
+          <SiteLink className="happy-interns-link" href="/internships/">
             Become an intern <ArrowUpRight size={18} aria-hidden="true" />
-          </a>
+          </SiteLink>
         </div>
 
         <div

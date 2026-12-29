@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { build } from "esbuild";
-import { resourcePages } from "../../lib/resource-pages";
+import { resourcePages, resourceTopicLinks } from "../../lib/resource-pages";
 
 for (const width of [1440, 390, 768, 320]) {
   test(`resource pages show topic posters and readable content at ${width}px`, async ({
@@ -33,7 +33,7 @@ for (const width of [1440, 390, 768, 320]) {
         width - 1,
       );
       const nav = page.getByRole("navigation", { name: "Explore resources" });
-      await expect(nav.getByRole("link")).toHaveCount(5);
+      await expect(nav.getByRole("link")).toHaveCount(resourceTopicLinks.length);
       await expect(
         nav.getByRole("link", { name: topic.title, exact: true }),
       ).toHaveAttribute("aria-current", "page");

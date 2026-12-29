@@ -8,10 +8,10 @@
 .glass-site {
   background: linear-gradient(
     125deg,
-    #dcebe2,
-    #f6f7ef 34%,
-    #e2eeea 68%,
-    #f3f6f0
+    #ffffff,
+    #ffffff 34%,
+    #ffffff 68%,
+    #ffffff
   );
   --portal-green: #174e3d;
   --terra: #2f684d;
@@ -39,7 +39,7 @@
 }
 .glass-site .wbf-masthead {
   border: 0;
-  background: #f6fbf2c9;
+  background: #ffffffc9;
   box-shadow: 0 5px 25px #123e2e14;
   backdrop-filter: blur(28px) saturate(135%);
   -webkit-backdrop-filter: blur(28px) saturate(135%);
@@ -187,7 +187,7 @@
   box-shadow: 0 14px 38px #153e2f24;
 }
 .glass-site .masthead-dropdown {
-  background: #f4faf2f5;
+  background: #fffffff5;
   backdrop-filter: blur(28px);
   -webkit-backdrop-filter: blur(28px);
 }
@@ -279,7 +279,7 @@
   gap: 20px;
 }
 .glass-site .portal-hero-actions .button.light {
-  background: #f3f9e9;
+  background: #ffffff;
   border-color: #fff;
   color: #1a4b38;
   font-size: 13px;
@@ -582,7 +582,7 @@
   padding: 16px;
   border: 1px solid #d3e0d5;
   border-radius: 13px;
-  background: #f6faf3ad;
+  background: #ffffffad;
   transition: border-color 0.2s;
 }
 .portal-event-card:hover {
@@ -653,7 +653,7 @@
   margin: 0;
 }
 .glass-site .portal-discovery {
-  background: #d8e9dd66;
+  background: #ffffff66;
   border-block: 1px solid #ffffffc7;
 }
 .portal-discovery-grid {
@@ -900,7 +900,7 @@
     right: 12px;
     margin: 0;
     padding: 18px;
-    background: #f3f9f1f7;
+    background: #fffffff7;
     border: 1px solid #fff;
     border-radius: 16px;
     box-shadow: 0 15px 35px #153e2f26;
@@ -1172,7 +1172,7 @@
 }
 @media (prefers-reduced-transparency: reduce) {
   .glass-site {
-    --glass-surface: #f8fbf5;
+    --glass-surface: #ffffff;
   }
   .portal-hero-copy {
     background: #194737;
@@ -1182,7 +1182,7 @@
   .portal-events,
   .portal-discovery-card,
   .portal-principle-grid article {
-    background: #f8fbf5;
+    background: #ffffff;
   }
 }
 

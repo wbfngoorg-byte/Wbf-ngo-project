@@ -127,7 +127,7 @@
   font-weight: 650;
 }
 .glass-site .page-hero .button.light {
-  background: #eef6e4;
+  background: #ffffff;
   color: #235c36;
   border-color: #ffffffb3;
   border-radius: 14px;
@@ -147,7 +147,7 @@
   min-width: 0;
   border: 1px solid #ffffffdf;
   border-radius: 22px;
-  background: linear-gradient(135deg, #ffffffd9, #f5f9f1b8);
+  background: linear-gradient(135deg, #ffffffd9, #ffffffb8);
   box-shadow:
     0 12px 32px #234c3210,
     inset 0 1px 0 #ffffffd9;
@@ -234,7 +234,7 @@
 .error-page .error-panel .button {
   display: inline-flex;
   margin-top: 24px;
-  background: #edf5e4;
+  background: #ffffff;
   color: #235c36;
   border-radius: 14px;
 }
@@ -324,7 +324,7 @@
   padding: clamp(24px, 2.6vw, 36px);
   border: 1px solid #d5e6dc;
   border-radius: 22px;
-  background: linear-gradient(135deg, #ffffff, #eef6f1);
+  background: linear-gradient(135deg, #ffffff, #ffffff);
   box-shadow:
     inset 0 1px 0 #fff,
     0 12px 32px #163d2910;
@@ -344,7 +344,7 @@
   margin-bottom: 22px;
   border: 1px solid #cee7d8;
   border-radius: 14px;
-  background: #dff1e7;
+  background: #ffffff;
   color: #245d42;
   font-size: 16px;
   font-weight: 750;
@@ -392,7 +392,7 @@
       .faq-list details,
       .account-stat-grid > div
     ) {
-    background: #f8fbf5;
+    background: #ffffff;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }

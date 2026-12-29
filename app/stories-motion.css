@@ -1,6 +1,6 @@
 .glass-site .stories-motion {
   padding-block: clamp(48px, 6vw, 88px);
-  background: radial-gradient(ellipse at 50% 65%, #dfedda 0, #f4f8f0 42%, #ffffff 75%);
+  background: radial-gradient(ellipse at 50% 65%, #ffffff 0, #ffffff 42%, #ffffff 75%);
   overflow: hidden;
 }
 .stories-motion-heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
@@ -11,7 +11,7 @@
 .stories-status { color: #536c5d; font-size: 13px; font-variant-numeric: tabular-nums; }
 .stories-slider-arrows { display: flex; gap: 10px; }
 .stories-slider-arrows button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid #c8dccc; border-radius: 50%; background: white; color: #176b3f; cursor: pointer; }
-.stories-slider-arrows button:hover:not(:disabled) { background: #e2efd9; }
+.stories-slider-arrows button:hover:not(:disabled) { background: #ffffff; }
 .stories-slider-arrows button:disabled { opacity: .35; cursor: default; }
 .stories-deck { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 60px) / 4); gap: 20px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding-block: 4px 12px; }
 .stories-deck::-webkit-scrollbar { display: none; }
@@ -23,14 +23,14 @@
 .stories-reel-shade { position: absolute; inset: 0; background: linear-gradient(180deg, #051d2133, transparent 30%); pointer-events: none; }
 .stories-reel-play { position: absolute; top: 45%; left: 50%; transform: translate(-50%,-50%); width: 62px; height: 62px; display: grid; place-items: center; border: 1px solid #ffffffb3; border-radius: 50%; background: #ffffff30; backdrop-filter: blur(10px); box-shadow: 0 4px 24px #0002; }
 .stories-reel-play > svg { margin-left: 3px; }
-.stories-instagram-link:hover { background: #e2efd9; }
+.stories-instagram-link:hover { background: #ffffff; }
 .stories-motion :is(button,a):focus-visible { outline: 3px solid #238149; outline-offset: 4px; }
 .stories-player { position: fixed; inset: 0; margin: auto; width: min(460px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 32px); padding: 0; border: 1px solid #e3eee3; border-radius: 20px; background: #ffffff; color: #173e2c; box-shadow: 0 32px 90px #00150c66; }
 .stories-player::backdrop { background: #071d17b3; backdrop-filter: blur(8px); }
 .stories-player-inner { padding: 14px; }
 .stories-player header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
 .glass-site .stories-player h3 { font-size: 16px; line-height: 1.4; margin: 0; }
-.stories-player header button { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border: 1px solid #dce8dd; border-radius: 50%; background: #f2f8f0; color: #176b3f; cursor: pointer; }
+.stories-player header button { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border: 1px solid #dce8dd; border-radius: 50%; background: #ffffff; color: #176b3f; cursor: pointer; }
 .stories-player iframe { display: block; width: 100%; height: min(620px, calc(100dvh - 190px)); min-height: 180px; border: 0; border-radius: 10px; background: #ffffff; }
 .stories-player-inner > a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; color: #176b3f; font-size: 14px; font-weight: 600; margin-top: 8px; }
 @media (max-width: 700px) {

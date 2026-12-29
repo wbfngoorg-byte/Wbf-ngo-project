@@ -11,6 +11,7 @@ export async function generateMetadata({
   searchParams: Promise<Record<string, string>>;
 }) {
   const { slug } = await params;
+  if (slug[0] === "fellowship") notFound();
   const query = await searchParams;
   const kind = (
     {
@@ -23,7 +24,7 @@ export async function generateMetadata({
   )[slug[0]];
   const item =
     slug[1] || query.slug
-      ? (await publicData()).content.find(
+      ? (await publicData(["store", "product"].includes(slug[0]))).content.find(
           (x) => x.kind === kind && x.slug === (slug[1] || query.slug),
         )
       : undefined;
@@ -61,13 +62,14 @@ export default async function Page({
   searchParams: Promise<Record<string, string>>;
 }) {
   const { slug } = await params;
+  if (slug[0] === "fellowship") notFound();
   const query = await searchParams;
   if (slug[0] === "csr-government-partners") redirect("/partners/#partner-logos");
   if (slug[0] === "login" && query.context === "partner") {
     const next = query.next ? `?next=${encodeURIComponent(query.next)}` : "";
     redirect(`/partner-login/${next}`);
   }
-  const data = await publicData();
+  const data = await publicData(["store", "product"].includes(slug[0]));
   if (
     slug[0] !== "admin" &&
     !routeTitles[slug[0]] &&

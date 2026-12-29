@@ -78,7 +78,7 @@
   flex-shrink: 0;
   white-space: nowrap;
   padding: 11px 22px;
-  background: #eef6e6;
+  background: #ffffff;
   color: #235c36;
   font-weight: 700;
   gap: 9px;
@@ -172,7 +172,7 @@
   cursor: pointer;
 }
 .glass-site .header-account-menu > :is(a, button):hover {
-  background: #e7f3eb;
+  background: #ffffff;
 }
 .glass-site .header-account-menu > :is(a, button):focus-visible {
   outline: 2px solid #53a47a;
@@ -501,7 +501,7 @@
   color: #6a8372;
 }
 .glass-site .masthead-mega-links > a:is(:hover, [aria-current="page"]) {
-  background: #eaf4e9;
+  background: #ffffff;
   border-color: #d1e4d2;
   color: #236d3c;
 }

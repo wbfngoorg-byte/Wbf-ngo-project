@@ -5,7 +5,7 @@ test("desktop menus open on hover and stay reachable across the full-width panel
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
   const nav = page.getByRole("navigation", { name: "Main navigation", exact: true });
-  for (const label of ["Foundation", "Governance", "Thematic Area", "Impact", "Initiatives", "Events", "Media", "Resources", "Get Involved"]) {
+  for (const label of ["Foundation", "Thematic Area", "Impact", "Initiatives", "Events", "Resources", "Get Involved"]) {
     await nav.getByRole("link", { name: label, exact: true }).hover();
     const panel = page.locator(".masthead-mega");
     await expect(panel).toHaveAttribute("aria-label", `${label} links`);
@@ -13,6 +13,8 @@ test("desktop menus open on hover and stay reachable across the full-width panel
     const box = (await panel.boundingBox())!;
     expect(box.x).toBeCloseTo(0, 0);
     expect(box.width).toBeCloseTo(1440, 0);
+    const rows = await panel.locator(".masthead-mega-links > a").evaluateAll((links) => links.map((link) => Math.round(link.getBoundingClientRect().top)));
+    expect(new Set(rows).size).toBe(1);
     await panel.locator("a").last().hover();
     await page.waitForTimeout(300);
     await expect(panel).toBeVisible();

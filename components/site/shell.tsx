@@ -1,4 +1,6 @@
 "use client";
+import { SiteLink } from "./site-link";
+
 import { SocialLogo } from "./brand-logos";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import {
@@ -35,14 +37,9 @@ import { involvementLinks } from "@/lib/involvement-pages";
 const subnavigation: Record<string, [string, string][]> = {
   "/about/": foundationLinks,
   "/our-work/": thematicLinks,
-  "/governance/": governanceAreas.map(({ id, title }) => [
-    title,
-    `/${id}/`,
-  ]),
   "/events/": eventLinks,
   "/our-impact/": impactLinks,
   "/focus-areas/": initiativeLinks,
-  "/blog/": mediaLinks,
   "/get-involved/": involvementLinks,
   "/resources/": resourceTopicLinks,
 };
@@ -64,9 +61,9 @@ function HeaderSearch() {
         maxLength={120}
       />
       <span className="search-pill-divider" aria-hidden="true" />
-      <a className="search-pill-account" href={user ? "/user/" : "/login/"} aria-label={user ? "My account" : "Sign in"}>
+      <SiteLink className="search-pill-account" href={user ? "/user/" : "/login/"} aria-label={user ? "My account" : "Sign in"}>
         <UserRound size={24} aria-hidden="true" />
-      </a>
+      </SiteLink>
       <button type="submit" aria-label="Search website">
         <Search size={24} aria-hidden="true" />
       </button>
@@ -92,13 +89,14 @@ export function Header({ path }: { path: string }) {
     navigationLinks.find((link) => path.startsWith(link.href))?.href ||
     navigationLinks.find(
       (link) =>
-        link.href === "/blog/" &&
-        ["/news/", "/photos/", "/gallery/", "/videos/", "/films/"].includes(
-          path,
-        ),
+        link.href === "/resources/" &&
+        (mediaLinks.some(([, href]) => path.startsWith(href)) ||
+          path === "/gallery/"),
     )?.href ||
     navigationLinks.find((link) =>
-      subnavigation[link.href]?.some(([, child]) => child === path),
+      subnavigation[link.href]?.some(([, child]) => child === path) ||
+      (link.href === "/about/" &&
+        governanceAreas.some(({ id }) => path.replace(/\/$/, "") === `/${id}`)),
     )?.href;
   const menuGroups = navigationLinks
     .map((link, index) => ({
@@ -237,9 +235,9 @@ export function Header({ path }: { path: string }) {
   };
   return (
     <>
-      <a className="skip-link" href="#main-content">
+      <SiteLink className="skip-link" href="#main-content">
         Skip to content
-      </a>
+      </SiteLink>
       <header
         className="wbf-masthead emerald-glass-header"
         ref={root}
@@ -260,9 +258,9 @@ export function Header({ path }: { path: string }) {
         </div>
         <div className="masthead-bar">
           <Brand full />
-          <a className="mobile-contribute" href="/donate/" aria-label="Contribute">
+          <SiteLink className="mobile-contribute" href="/donate/" aria-label="Contribute">
             <Heart size={21} aria-hidden="true" />
-          </a>
+          </SiteLink>
           <button
             type="button"
             className="masthead-toggle"
@@ -289,18 +287,18 @@ export function Header({ path }: { path: string }) {
           >
           <div className="masthead-tools">
             <div className={"masthead-actions" + (!user ? " is-guest" : "")}>
-              <a
+              <SiteLink
                 className="header-action header-downloads"
                 href="/downloads/"
                 aria-current={path === "/downloads/" ? "page" : undefined}
               >
                 <Download size={18} aria-hidden="true" />
                 <span>Download</span>
-              </a>
-              <a className="masthead-donate header-action" href="/donate/">
+              </SiteLink>
+              <SiteLink className="masthead-donate header-action" href="/donate/">
                 <Heart size={19} aria-hidden="true" />
                 <span>Contribute</span>
-              </a>
+              </SiteLink>
               {user ? (
                 <div
                   className="header-account"
@@ -337,31 +335,31 @@ export function Header({ path }: { path: string }) {
                         <strong>{user.name}</strong>
                         <small>{user.email}</small>
                       </div>
-                      <a href="/user/?tab=profile">
+                      <SiteLink href="/user/?tab=profile">
                         <UserRound size={17} />
                         My Profile
-                      </a>
-                      <a href="/user/">
+                      </SiteLink>
+                      <SiteLink href="/user/">
                         <Home size={17} />
                         Account overview
-                      </a>
-                      <a href="/user/?tab=applications">
+                      </SiteLink>
+                      <SiteLink href="/user/?tab=applications">
                         <ClipboardList size={17} />
                         My applications
-                      </a>
-                      <a href="/user/?tab=donations">
+                      </SiteLink>
+                      <SiteLink href="/user/?tab=donations">
                         <Heart size={17} />
                         My donations
-                      </a>
-                      <a href="/user/?tab=settings">
+                      </SiteLink>
+                      <SiteLink href="/user/?tab=settings">
                         <Settings size={17} />
                         Settings
-                      </a>
+                      </SiteLink>
                       {user.permissions?.length > 0 && (
-                        <a href="/admin/">
+                        <SiteLink href="/admin/">
                           <Settings size={17} />
                           Administration
-                        </a>
+                        </SiteLink>
                       )}
                       <button
                         type="button"
@@ -393,15 +391,15 @@ export function Header({ path }: { path: string }) {
                 </div>
               ) : (
                 <>
-                  <a href="/login/" className="header-action header-login">
+                  <SiteLink href="/login/" className="header-action header-login">
                     Log in
-                  </a>
-                  <a
+                  </SiteLink>
+                  <SiteLink
                     href="/register/"
                     className="portal-register header-action header-register"
                   >
                     Register
-                  </a>
+                  </SiteLink>
                 </>
               )}
               <div className="header-account header-partner"
@@ -423,14 +421,14 @@ export function Header({ path }: { path: string }) {
                     className="header-account-menu"
                     aria-label="Partner options"
                   >
-                    <a href="/csr-partnerships/#partner-form">
+                    <SiteLink href="/csr-partnerships/#partner-form">
                       <ClipboardList size={17} aria-hidden="true" />
                       Partner Form
-                    </a>
-                    <a href="/partner-login/">
+                    </SiteLink>
+                    <SiteLink href="/partner-login/">
                       <UserRound size={17} aria-hidden="true" />
                       Partner Login
-                    </a>
+                    </SiteLink>
                   </nav>
                 )}
               </div>
@@ -456,7 +454,7 @@ export function Header({ path }: { path: string }) {
                   onPointerLeave={(event) => closeOnLeave(event, id)}
                 >
                   <div className="masthead-nav-label">
-                    <a
+                    <SiteLink
                       href={href}
                       target={
                         href.replace(/\/$/, "") === "/store"
@@ -473,7 +471,7 @@ export function Header({ path }: { path: string }) {
                       {href === "/" && <Home size={17} />}
                       {href === "/store/" && <ShoppingBag size={16} />}
                       {href.replace(/\/$/, "") === "/store" ? "E-Store" : label}
-                    </a>
+                    </SiteLink>
                     {children && (
                       <button
                         type="button"
@@ -490,6 +488,7 @@ export function Header({ path }: { path: string }) {
                     <div
                       className="masthead-mega"
                       id={id}
+                      data-navigation={href}
                       aria-label={label + " links"}
                     >
                       <div className="masthead-mega-heading">
@@ -502,16 +501,16 @@ export function Header({ path }: { path: string }) {
                           <X size={18} />
                         </button>
                       </div>
-                      <div className="masthead-mega-links">
+                      <div className="masthead-mega-links" tabIndex={0} role="group" aria-label={`${label} sections`}>
                         {children.map(([title, url]) => (
-                          <a
+                          <SiteLink
                             key={url}
                             href={url}
                             aria-current={path === url ? "page" : undefined}
                           >
                             <span>{title}</span>
                             <ChevronRight size={18} aria-hidden="true" />
-                          </a>
+                          </SiteLink>
                         ))}
                       </div>
                     </div>
@@ -577,7 +576,7 @@ export function Footer() {
               aria-label="Follow Well Being Foundation"
             >
               {socials.map((s) => (
-                <a
+                <SiteLink
                   href={s.href}
                   key={s.kind}
                   className={"footer-social footer-social-" + s.kind}
@@ -586,7 +585,7 @@ export function Footer() {
                   aria-label={s.label + " (opens in a new tab)"}
                 >
                   <SocialLogo name={s.kind} size={24} />
-                </a>
+                </SiteLink>
               ))}
             </div>
           </div>
@@ -598,14 +597,14 @@ export function Footer() {
             >
               <h3>{title}</h3>
               {links.map(([label, href]) => (
-                <a
+                <SiteLink
                   href={href}
                   key={href}
                   target={href === "/store/" ? "_blank" : undefined}
                   rel={href === "/store/" ? "noopener noreferrer" : undefined}
                 >
                   {label}
-                </a>
+                </SiteLink>
               ))}
             </nav>
           ))}
@@ -616,12 +615,12 @@ export function Footer() {
             reserved.
           </span>
           <nav aria-label="Footer policies">
-            <a href="/privacy/">Privacy</a>
-            <a href="/terms/">Terms</a>
-            <a href="/refund/">Refunds</a>
-            <a href="/cookies/">Cookies</a>
-            <a href="/accessibility/">Accessibility</a>
-            <a href="/admin/">Admin</a>
+            <SiteLink href="/privacy/">Privacy</SiteLink>
+            <SiteLink href="/terms/">Terms</SiteLink>
+            <SiteLink href="/refund/">Refunds</SiteLink>
+            <SiteLink href="/cookies/">Cookies</SiteLink>
+            <SiteLink href="/accessibility/">Accessibility</SiteLink>
+            <SiteLink href="/admin/">Admin</SiteLink>
           </nav>
         </div>
         <p className="photo-disclosure">

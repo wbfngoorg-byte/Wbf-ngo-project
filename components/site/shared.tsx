@@ -1,4 +1,6 @@
 "use client";
+import { SiteLink } from "./site-link";
+
 import { WbfLogo } from "./brand-logos";
 import { editorialAlt, editorialImageProps, isGenericPhoto } from "@/lib/editorial-images";
 import { pageBanner } from "@/lib/page-banners";
@@ -49,7 +51,7 @@ export function Brand({
   full?: boolean;
 }) {
   return (
-    <a
+    <SiteLink
       href="/"
       className={
         "brand official-brand" +
@@ -68,7 +70,7 @@ export function Brand({
           </span>
         )}
       </span>
-    </a>
+    </SiteLink>
   );
 }
 export function ButtonLink({
@@ -83,7 +85,7 @@ export function ButtonLink({
   light?: boolean;
 }) {
   return (
-    <a
+    <SiteLink
       className={
         "button " + (secondary ? "secondary " : "") + (light ? "light " : "")
       }
@@ -91,7 +93,7 @@ export function ButtonLink({
     >
       {children}
       <ArrowUpRight size={17} />
-    </a>
+    </SiteLink>
   );
 }
 export function SectionTitle({
@@ -117,10 +119,10 @@ export function SectionTitle({
         )}
       </div>
       {link && href && (
-        <a className="text-link" href={href}>
+        <SiteLink className="text-link" href={href}>
           {link}
           <ArrowUpRight size={18} />
-        </a>
+        </SiteLink>
       )}
     </div>
   );
@@ -179,7 +181,7 @@ export function PageHero({
       <div className="container page-hero-inner">
         <div className="page-hero-copy">
           <nav className="breadcrumbs" aria-label="Breadcrumb">
-            <a href="/">Home</a>
+            <SiteLink href="/">Home</SiteLink>
             <span aria-hidden="true">/</span>
             <span aria-current="page">{eyebrow || title}</span>
           </nav>
@@ -231,7 +233,7 @@ export function ProgramGrid({
       }
     >
       {items.slice(0, limit).map((p, i) => (
-        <a
+        <SiteLink
           data-program-card
           className={
             split ? "work-focus-card" : "program-card focus-photo-card"
@@ -265,7 +267,7 @@ export function ProgramGrid({
               <ArrowUpRight size={19} />
             </span>
           </div>
-        </a>
+        </SiteLink>
       ))}
     </div>
   );
@@ -293,7 +295,7 @@ export function StoryCards({
               data-theme={theme}
               key={p.id}
             >
-              <a
+              <SiteLink
                 className="news-photo"
                 href={contentPath(p)}
                 aria-label={"Read " + p.title}
@@ -304,13 +306,13 @@ export function StoryCards({
                   alt={editorialAlt(p.image) || ""}
                   loading="lazy"
                 />
-              </a>
+              </SiteLink>
               <div className="news-card-copy">
                 <h3>
-                  <a href={contentPath(p)}>{p.title}</a>
+                  <SiteLink href={contentPath(p)}>{p.title}</SiteLink>
                 </h3>
                 <p>{p.summary}</p>
-                <a
+                <SiteLink
                   className="news-read"
                   href={contentPath(p)}
                   aria-label={"Read the story: " + p.title}
@@ -321,7 +323,7 @@ export function StoryCards({
                   <span className="news-next">
                     <ChevronRight size={20} />
                   </span>
-                </a>
+                </SiteLink>
               </div>
             </article>
           );
@@ -333,7 +335,7 @@ export function StoryCards({
     <div className="story-grid">
       {items.map((p) => (
         <article className="story-card" key={p.id}>
-          <a href={contentPath(p)} className="story-image">
+          <SiteLink href={contentPath(p)} className="story-image">
             <img
               src={authenticPhoto(p.image)}
               {...editorialImageProps(authenticPhoto(p.image))}
@@ -345,20 +347,20 @@ export function StoryCards({
               loading="lazy"
             />
             <span className="photo-label">Illustrative photography</span>
-          </a>
+          </SiteLink>
           <div className="story-body">
             <div className="meta">
               <span>{p.category || "Community"}</span>
               <span>{niceDate(p.published_at)}</span>
             </div>
             <h3>
-              <a href={contentPath(p)}>{p.title}</a>
+              <SiteLink href={contentPath(p)}>{p.title}</SiteLink>
             </h3>
             <p>{p.summary}</p>
-            <a className="text-link" href={contentPath(p)}>
+            <SiteLink className="text-link" href={contentPath(p)}>
               Read the story
               <ArrowUpRight size={16} />
-            </a>
+            </SiteLink>
           </div>
         </article>
       ))}
@@ -385,15 +387,15 @@ export function CTABand() {
             className="community-callout-paths"
             aria-label="Ways to contribute"
           >
-            <a href="/become-a-volunteer/">
+            <SiteLink href="/become-a-volunteer/">
               Give your time <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-            <a href="/volunteering-internships/">
+            </SiteLink>
+            <SiteLink href="/volunteering-internships/">
               Share your skills <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-            <a href="/csr-partnerships/">
+            </SiteLink>
+            <SiteLink href="/csr-partnerships/">
               Partner with us <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
+            </SiteLink>
           </nav>
         </div>
         <div className="community-callout-action">
@@ -403,10 +405,10 @@ export function CTABand() {
           <ButtonLink href="/become-a-volunteer/" light>
             Join our community
           </ButtonLink>
-          <a className="community-callout-contact" href="/contact/">
+          <SiteLink className="community-callout-contact" href="/contact/">
             Have a question? Let’s talk{" "}
             <ArrowRight size={16} aria-hidden="true" />
-          </a>
+          </SiteLink>
         </div>
       </div>
     </section>
@@ -474,15 +476,15 @@ export function ContactDetails() {
         <Phone />
         <p>
           <strong>Give us a call</strong>
-          <a href={"tel:" + o.phone.replace(/\s/g, "")}>{o.phone}</a>
-          <a href={"tel:" + o.phone2.replace(/\s/g, "")}>{o.phone2}</a>
+          <SiteLink href={"tel:" + o.phone.replace(/\s/g, "")}>{o.phone}</SiteLink>
+          <SiteLink href={"tel:" + o.phone2.replace(/\s/g, "")}>{o.phone2}</SiteLink>
         </p>
       </div>
       <div>
         <Mail />
         <p>
           <strong>Write to us</strong>
-          <a href={"mailto:" + o.email}>{o.email}</a>
+          <SiteLink href={"mailto:" + o.email}>{o.email}</SiteLink>
         </p>
       </div>
       <div>

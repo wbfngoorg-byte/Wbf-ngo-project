@@ -1,4 +1,6 @@
 "use client";
+import { SiteLink } from "./site-link";
+
 import { ArrowUpRight, BookOpen } from "@/components/icons";
 import { governancePages, type GovernanceTopic } from "@/lib/governance-pages";
 import { ButtonLink, SectionTitle } from "./shared";
@@ -46,9 +48,9 @@ export function GovernanceDetail({ topic }: { topic: GovernanceTopic }) {
           <div className="container foundation-poster-inner">
             <div className="foundation-poster-copy">
               <nav aria-label="Breadcrumb">
-                <a href="/">Home</a>
+                <SiteLink href="/">Home</SiteLink>
                 <span aria-hidden="true">/</span>
-                <a href="/governance/">Governance</a>
+                <SiteLink href="/governance/">Governance</SiteLink>
                 <span aria-hidden="true">/</span>
                 <span aria-current="page">{page.title}</span>
               </nav>
@@ -64,14 +66,14 @@ export function GovernanceDetail({ topic }: { topic: GovernanceTopic }) {
       >
         <div className="container">
           {governancePages.map((item) => (
-            <a
+            <SiteLink
               key={item.id}
               href={item.href}
               aria-label={item.title}
               aria-current={item.id === topic ? "page" : undefined}
             >
               {item.shortLabel}
-            </a>
+            </SiteLink>
           ))}
         </div>
       </nav>
@@ -116,7 +118,7 @@ export function GovernanceDetail({ topic }: { topic: GovernanceTopic }) {
         />
         <div className="foundation-content-grid">
           {page.resources.map((item) => (
-            <a
+            <SiteLink
               className="foundation-link-card"
               key={item.href}
               href={item.href}
@@ -127,7 +129,7 @@ export function GovernanceDetail({ topic }: { topic: GovernanceTopic }) {
               <span>
                 Explore <ArrowUpRight size={18} aria-hidden="true" />
               </span>
-            </a>
+            </SiteLink>
           ))}
         </div>
       </section>

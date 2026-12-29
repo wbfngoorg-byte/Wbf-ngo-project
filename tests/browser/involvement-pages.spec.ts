@@ -24,7 +24,7 @@ for (const width of [1440, 390, 768, 320]) {
       const poster = page.locator(".involvement-poster > img");
       await expect(poster).toHaveAttribute(
         "src",
-        `/images/involvement/${topic.id === "fellowship" ? "internships" : topic.id}.webp`,
+        `/images/involvement/${topic.id}.webp`,
       );
       await expect
         .poll(() =>

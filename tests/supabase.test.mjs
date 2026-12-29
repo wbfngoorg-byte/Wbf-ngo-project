@@ -23,7 +23,7 @@ const config = {
 };
 globalThis.__WBF_PG_TEST_ENV = config;
 await build({
-  entryPoints: ["lib/server/api.ts", "db/postgres.ts", "db/sql.ts"],
+  entryPoints: ["lib/server/api.ts", "db/postgres.ts", "db/sql.ts", "lib/server/public-data.ts"],
   outdir: "outputs/pg-tests",
   outbase: ".",
   bundle: true,
@@ -33,6 +33,7 @@ await build({
   plugins: [testEnvironment("__WBF_PG_TEST_ENV")],
 });
 const { handle } = await import("../outputs/pg-tests/lib/server/api.mjs");
+const { readPublicData } = await import("../outputs/pg-tests/lib/server/public-data.mjs");
 const { databaseAdapter } = await import("../outputs/pg-tests/db/postgres.mjs");
 const { postgresQuery } = await import("../outputs/pg-tests/db/sql.mjs");
 const pg = new PGlite({ parsers: { 20: safeInteger } });
@@ -547,4 +548,23 @@ test("scheduled cleanup requires its secret and waits beyond signed URL lifetime
   assert.equal(response.data.removed, 1);
   assert.equal(objects.has("staging/" + old.id), false);
   assert.equal(objects.has("staging/" + fresh.id), true);
+});
+
+
+test("public pages use one fresh PostgreSQL read, including an empty catalog", async () => {
+  await request("public");
+  const queries = [];
+  const measured = { ...db, prepare(query) { queries.push(query); return db.prepare(query); } };
+  const first = await readPublicData(measured);
+  assert.equal(queries.length, 1);
+  assert.ok(first.content.length > 50);
+  assert.ok(first.content.every((entry) => !("organization_json" in entry)));
+  await raw("UPDATE settings SET value=jsonb_set(value::jsonb, '{name}', '\"Latest name\"')::text WHERE id='organization'");
+  await raw("UPDATE content SET status='draft'");
+  const empty = await readPublicData(measured);
+  assert.equal(queries.length, 2);
+  assert.equal(empty.organization.name, "Latest name");
+  assert.deepEqual(empty.content, []);
+  await raw("UPDATE content SET status='published', published_at='2999-01-01T00:00:00.000Z'");
+  assert.deepEqual((await readPublicData(measured)).content, []);
 });

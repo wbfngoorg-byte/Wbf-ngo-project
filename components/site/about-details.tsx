@@ -1,3 +1,4 @@
+import { SiteLink } from "./site-link";
 import {
   ArrowUpRight,
   HeartHandshake,
@@ -116,10 +117,10 @@ export function AboutCredentials() {
             <li key={location}>{location}</li>
           ))}
         </ul>
-        <a className="text-link" href="/contact/">
+        <SiteLink className="text-link" href="/contact/">
           Connect with the foundation{" "}
           <ArrowUpRight size={17} aria-hidden="true" />
-        </a>
+        </SiteLink>
       </div>
     </section>
   );
@@ -151,11 +152,11 @@ export function AboutPeople() {
             "/our-impact/",
           ],
         ].map(([title, text, href]) => (
-          <a key={href} href={href}>
+          <SiteLink key={href} href={href}>
             <h3>{title}</h3>
             <p>{text}</p>
             <ArrowUpRight size={22} aria-hidden="true" />
-          </a>
+          </SiteLink>
         ))}
       </div>
     </section>

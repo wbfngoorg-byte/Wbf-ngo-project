@@ -1,5 +1,5 @@
 .glass-site.is-store {
-  background: #edf6ef;
+  background: #ffffff;
   color: #162b23;
   min-height: 100vh;
   padding: 24px 0 0;
@@ -68,7 +68,7 @@
   background: #103d27;
 }
 .shop-header nav a:hover {
-  background: #ddecdf;
+  background: #ffffff;
   color: #143c28;
 }
 .shop-header-actions {
@@ -87,7 +87,7 @@
   cursor: pointer;
 }
 .shop-header-actions :is(button, a):hover {
-  background: #e5f0e7;
+  background: #ffffff;
 }
 .shop-header-actions .shop-bag-button span {
   position: absolute;
@@ -173,7 +173,7 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: #c6e4c6;
+  background: #ffffff;
   color: #143c29;
 }
 .shop-primary:hover {
@@ -337,7 +337,7 @@
   height: 220px;
   margin: 10px;
   border-radius: 15px;
-  background: radial-gradient(ellipse at 50% 35%, #eff7ee, #deebdf);
+  background: radial-gradient(ellipse at 50% 35%, #ffffff, #ffffff);
   color: #79a485;
   gap: 18px;
 }
@@ -483,7 +483,7 @@
 .is-store .product-detail .product-placeholder {
   height: 440px;
   border-radius: 20px;
-  background: #e1ede2;
+  background: #ffffff;
   color: #719879;
 }
 .glass-site #main-content .product-detail h1 {
@@ -511,7 +511,7 @@
   padding: 22px;
 }
 .is-store .cart-panel {
-  background: #f4faf5;
+  background: #ffffff;
   border: 1px solid #fff;
   border-radius: 26px;
   padding: 38px;
@@ -519,7 +519,7 @@
   box-shadow: 0 25px 100px #001f2750;
 }
 .is-store .cart-panel .modal-close {
-  background: #e4efe5;
+  background: #ffffff;
   color: #285a38;
   border-radius: 50%;
   width: 36px;
@@ -652,7 +652,7 @@
   .shop-hero-copy {
     width: 100%;
     padding: 30px 25px;
-    background: linear-gradient(0deg, #e4f2e6 92%, #e4f2e6ed);
+    background: linear-gradient(0deg, #ffffff 92%, #ffffffed);
   }
   .glass-site #main-content .shop-hero h1 {
     font-size: 43px;
@@ -778,7 +778,7 @@
 .shop-product-gallery { min-width: 0; }
 .shop-product-thumbnails { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
 .shop-product-thumbnails button { display: block; min-width: 0; padding: 5px; border: 2px solid #d8e3d6; border-radius: 12px; background: #ffffff; cursor: pointer; }
-.shop-product-thumbnails button[aria-pressed="true"] { border-color: #287342; background: #edf6e7; }
+.shop-product-thumbnails button[aria-pressed="true"] { border-color: #287342; background: #ffffff; }
 .shop-product-thumbnails button:focus-visible { outline: 3px solid #287342; outline-offset: 3px; }
 .shop-product-thumbnails img { display: block; width: 100%; height: 80px; object-fit: contain; border-radius: 7px; }
 @media(max-width: 600px) { .shop-product-thumbnails img { height: 58px; } }

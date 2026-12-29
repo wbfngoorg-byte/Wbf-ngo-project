@@ -59,3 +59,4 @@ export const foundationLinks: [string, string][] = Object.values(
   foundationPages,
 ).filter(({ href }) => href !== "/mission-vision/" && href !== "/policies/")
   .map(({ label, href }) => [label, href]);
+foundationLinks.push(["Governance", "/governance/"]);

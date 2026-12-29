@@ -137,3 +137,4 @@ export type ResourceTopic = (typeof resourcePages)[number]["id"];
 export const resourceTopicLinks: [string, string][] = resourcePages.map(
   ({ title, id }) => [title, `/${id}/`],
 );
+resourceTopicLinks.push(["Media", "/media/"]);

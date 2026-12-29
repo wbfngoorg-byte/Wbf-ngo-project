@@ -1,3 +1,4 @@
+import { DEFAULT_HOME_NOTICE } from "../home-notice";
 import type { Database } from "../../db/types";
 import {
   updateEducationAndSkills,
@@ -18,6 +19,8 @@ export const defaults = {
   heroText:
     "Together, we create opportunities for people to learn, thrive, and build a more inclusive and sustainable future.",
   heroImage: "/images/hero.jpg",
+  homeNoticeText: DEFAULT_HOME_NOTICE,
+  homeNoticeEnabled: true,
   mission:
     "To support communities through education, health, skills and opportunities for lasting change.",
   vision:

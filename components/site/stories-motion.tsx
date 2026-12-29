@@ -1,4 +1,6 @@
 "use client";
+import { SiteLink } from "./site-link";
+
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Play, X } from "@/components/icons";
@@ -59,9 +61,9 @@ export function StoriesMotion() {
             <h2 id="stories-motion-title">Stories in motion.</h2>
             <p>People, purpose and everyday moments from Well Being Foundation.</p>
           </div>
-          <a className="stories-instagram-link" href="https://www.instagram.com/wbfngo/reels/" target="_blank" rel="noreferrer">
+          <SiteLink className="stories-instagram-link" href="https://www.instagram.com/wbfngo/reels/" target="_blank" rel="noreferrer">
             <SocialLogo name="instagram" size={20} aria-hidden="true" /> @wbfngo <ArrowUpRight size={18} aria-hidden="true" />
-          </a>
+          </SiteLink>
         </header>
         <div className="stories-slider-controls">
           <span className="stories-status" aria-live="polite" aria-atomic="true">{position.first}–{position.last} / {stories.length} reels</span>
@@ -95,7 +97,7 @@ export function StoriesMotion() {
         {playing !== null && <div className="stories-player-inner">
           <header><h3 id="stories-player-title">{stories[playing].title}</h3><button type="button" autoFocus aria-label="Close video" onClick={() => setPlaying(null)}><X size={22} /></button></header>
           <iframe src={`https://www.instagram.com/reel/${stories[playing].id}/embed/`} title={`Instagram reel: ${stories[playing].title}`} allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen />
-          <a href={`https://www.instagram.com/reel/${stories[playing].id}/`} target="_blank" rel="noreferrer">Watch on Instagram <ArrowUpRight size={17} aria-hidden="true" /></a>
+          <SiteLink href={`https://www.instagram.com/reel/${stories[playing].id}/`} target="_blank" rel="noreferrer">Watch on Instagram <ArrowUpRight size={17} aria-hidden="true" /></SiteLink>
         </div>}
       </dialog>
     </section>
