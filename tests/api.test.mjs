@@ -68,7 +68,7 @@ beforeEach(() => {
   sqlite?.close();
   sqlite = new DatabaseSync(":memory:");
   sqlite.exec(sql);
-  config.DB = db;
+  config.DB = { ...db };
   config.RAZORPAY_TEST_ENABLED = "false";
   delete config.STORE_PAYMENTS_ENABLED;
   delete config.RESEND_API_KEY;
@@ -109,6 +109,30 @@ async function request(
   };
 }
 const pass = "A test password that is long!";
+test("concurrent public requests initialize once while later CMS changes remain live", async () => {
+  let initializations = 0;
+  config.DB.prepare = (sql) => {
+    if (sql.includes("id='store-access-v1'")) initializations++;
+    return db.prepare(sql);
+  };
+  const responses = await Promise.all([request("public"), request("public"), request("auth/me")]);
+  assert.deepEqual(responses.map((response) => response.status), [200, 200, 200]);
+  assert.equal(initializations, 1);
+  sqlite.prepare("UPDATE settings SET value=json_set(value, '$.name', ?) WHERE id='organization'").run("Updated foundation");
+  assert.equal((await request("public")).data.organization.name, "Updated foundation");
+  assert.equal(initializations, 1);
+});
+test("a failed database initialization can recover on the next request", async () => {
+  let attempts = 0;
+  config.DB.prepare = (sql) => {
+    if (sql.includes("id='store-access-v1'") && ++attempts === 1)
+      throw new Error("Simulated transient initialization failure");
+    return db.prepare(sql);
+  };
+  assert.equal((await request("public")).status, 500);
+  assert.equal((await request("public")).status, 200);
+  assert.equal(attempts, 2);
+});
 async function admin() {
   let r = await request("setup", {
     method: "POST",
@@ -183,6 +207,8 @@ test("store photos populate fresh and existing products without overwriting staf
   sqlite.prepare("UPDATE content SET data=json_set(data,'$.images',json(?)) WHERE id='product-68'")
     .run(JSON.stringify(["/media/staff-gallery.png"]));
   const before = sqlite.prepare("SELECT data FROM content WHERE id='product-67'").get();
+  // An older installation runs its content upgrades on a new server connection.
+  config.DB = { ...db };
   await request("public");
   assert.equal(sqlite.prepare("SELECT image FROM content WHERE id='product-69'").get().image, "/media/staff-photo.png");
   assert.deepEqual(JSON.parse(sqlite.prepare("SELECT data FROM content WHERE id='product-68'").get().data).images, ["/media/staff-gallery.png"]);

@@ -2,13 +2,13 @@
 
 /* Phone layouts use rounded photo cards and a reachable floating action bar. */
 @media (max-width: 700px) {
-  html { scroll-padding-bottom: 84px; }
+  html { scroll-padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
   .glass-site {
     background: #ffffff;
     color: #1b633f;
     --ink: #1b633f;
     --muted: #486d55;
-    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    padding-bottom: calc(104px + env(safe-area-inset-bottom));
     --mobile-accent: #cde995;
   }
   .glass-site .wbf-masthead.emerald-glass-header[data-scrolled] {
@@ -198,50 +198,89 @@
   .glass-site .shop-header { border-radius: 26px; box-shadow: none; }
   .glass-site .shop-product-card { border-radius: 26px; }
 
+  /* Equal columns and shared icon rows keep all five shortcuts aligned. */
   .mobile-dock {
     position: fixed;
-    inset-inline: 16px;
-    bottom: calc(8px + env(safe-area-inset-bottom));
+    inset-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
+    bottom: calc(12px + env(safe-area-inset-bottom));
     z-index: 45;
     display: grid;
-    grid-template-columns: 1fr 1fr 1.16fr 1fr 1fr;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     align-items: center;
-    max-width: 360px;
-    height: 60px;
+    max-width: 400px;
+    height: 76px;
     margin-inline: auto;
     padding: 6px;
-    border: 1px solid #d7e7da;
-    border-radius: 999px;
-    background: #ffffff;
-    box-shadow: 0 12px 36px #10211930;
+    border: 1px solid #ffffff26;
+    border-radius: 26px;
+    background: #173e2e;
+    box-shadow: 0 10px 28px #10211930, inset 0 1px 0 #ffffff12;
   }
   .mobile-dock a {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 3px;
+    gap: 4px;
     min-width: 0;
-    min-height: 44px;
-    border-radius: 20px;
-    color: #286143;
+    height: 62px;
+    min-height: 62px;
+    padding: 3px 0 10px;
+    border-radius: 16px;
+    color: #c4d5ca;
     text-decoration: none;
+    touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
+    transition: color 160ms ease, background 160ms ease;
   }
-  .mobile-dock-icon { display: grid; place-items: center; height: 20px; }
-  .mobile-dock-icon > svg { width: 18px; height: 18px; }
-  .mobile-dock-label { font-size: 10px; font-weight: 600; line-height: 1.1; }
-  .mobile-dock a[aria-current="page"] { color: #0b6536; background: #edf7ed; }
-  .mobile-dock a[aria-current="page"] .mobile-dock-label { text-decoration: underline; text-underline-offset: 4px; }
-  .mobile-dock a.mobile-dock-primary { gap: 3px; color: #176b3f; }
-  .mobile-dock-primary .mobile-dock-icon {
-    width: 26px;
-    height: 26px;
+  .mobile-dock-icon {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    transition: transform 160ms ease;
+  }
+  .mobile-dock-icon > svg { width: 22px; height: 22px; }
+  .mobile-dock-label {
+    font-size: 10px;
+    font-weight: 550;
+    line-height: 1.3;
+    letter-spacing: .01em;
+    white-space: nowrap;
+  }
+  .mobile-dock a[aria-current="page"] { color: #fff; }
+  .mobile-dock a[aria-current="page"] .mobile-dock-label { font-weight: 750; }
+  .mobile-dock a[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    bottom: 2px;
+    left: calc(50% - 2px);
+    width: 4px;
+    height: 4px;
     border-radius: 50%;
     background: #cde995;
-    color: #1d3523;
   }
-  .mobile-dock a:focus-visible { outline: 2px solid #176b3f; outline-offset: 2px; }
+  .mobile-dock a.mobile-dock-primary {
+    color: #f1f4e8;
+  }
+  .mobile-dock-primary .mobile-dock-icon {
+    border-radius: 50%;
+    background: var(--surface-pistachio, #f1f4e8);
+  }
+  .mobile-dock-primary .mobile-dock-icon > svg {
+    color: #dc2626;
+  }
+  .mobile-dock-primary[aria-current="page"] .mobile-dock-icon {
+    background: #cde995;
+  }
+  .mobile-dock a:active .mobile-dock-icon { transform: scale(.94); }
+  .mobile-dock a:focus-visible {
+    outline: 2px solid #cde995;
+    outline-offset: 2px;
+    background: #ffffff12;
+  }
   .glass-site:has(.wbf-masthead[data-menu-open="true"], dialog[open], .modal-backdrop, .member-sidebar.is-open) .mobile-dock,
   .glass-site:has(input:focus, textarea:focus, select:focus) .mobile-dock {
     visibility: hidden;
@@ -252,4 +291,15 @@
 @media (max-height: 500px) and (max-width: 700px) {
   .mobile-dock { display: none; }
   .glass-site { padding-bottom: 24px; }
+}
+
+@media (hover: hover) and (max-width: 700px) {
+  .mobile-dock a:hover { color: #fff; background: #ffffff0d; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile-dock a, .mobile-dock-icon { transition: none; }
+}
+@media (forced-colors: active) {
+  .mobile-dock, .mobile-dock-primary .mobile-dock-icon { border-color: ButtonText; }
+  .mobile-dock a[aria-current="page"] { outline: 2px solid Highlight; }
 }

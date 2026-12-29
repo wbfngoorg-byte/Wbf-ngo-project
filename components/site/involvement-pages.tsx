@@ -2,6 +2,7 @@
 import { MessageCircle } from "@/components/icons";
 import {
   involvementPages,
+  involvementLinks,
   type InvolvementTopic,
 } from "@/lib/involvement-pages";
 import { SectionTitle } from "./shared";
@@ -42,13 +43,13 @@ export function InvolvementPoster({ topic }: { topic: InvolvementTopic }) {
         aria-label="Explore ways to get involved"
       >
         <div className="container">
-          {involvementPages.map((item) => (
+          {involvementLinks.map(([title, href]) => (
             <a
-              key={item.id}
-              href={`/${item.id}/`}
-              aria-current={item.id === topic ? "page" : undefined}
+              key={href}
+              href={href}
+              aria-current={href === `/${topic}/` ? "page" : undefined}
             >
-              {item.title}
+              {title}
             </a>
           ))}
         </div>

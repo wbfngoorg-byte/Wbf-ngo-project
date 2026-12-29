@@ -35,7 +35,7 @@ import { mediaPages, type MediaTopic } from "@/lib/media-pages";
 import { ResourcePoster, ResourceGuide } from "./resource-pages";
 import { resourcePages } from "@/lib/resource-pages";
 import { InvolvementPoster, InvolvementGuide } from "./involvement-pages";
-import { involvementPages } from "@/lib/involvement-pages";
+import { involvementPages, involvementOpportunities } from "@/lib/involvement-pages";
 import {
   PageHero,
   SectionTitle,
@@ -417,48 +417,17 @@ export function Involved({ internships = false }: { internships?: boolean }) {
   return (
     <>
       <PageHero
-        eyebrow={internships ? "INTERNSHIPS" : "GET INVOLVED"}
-        title={
-          internships
-            ? "Learn with purpose. Grow through action."
-            : "There’s a place for you here."
-        }
+        eyebrow="GET INVOLVED"
+        title="There’s a place for you here."
         description="Bring your time, your skills, and your belief in a better tomorrow."
       />
       <section className="section container">
         <div className="opportunity-grid">
-          {(
-            [
-              [
-                "handshake",
-                "Volunteer",
-                "Offer your time and skills to community-focused work.",
-                "/become-a-volunteer/",
-              ],
-              [
-                "book-open",
-                "Internships",
-                "Learn through practical experience and shared purpose.",
-                "/internships/apply/",
-              ],
-              [
-                "users",
-                "Careers",
-                "Build a career connected to people and possibility.",
-                "/careers/",
-              ],
-              [
-                "leaf",
-                "Partner with us",
-                "Explore a thoughtful collaboration with your organization.",
-                "/csr-partnerships/",
-              ],
-            ] as [IconName, string, string, string][]
-          ).map(([icon, title, text, href]) => (
+          {involvementOpportunities.map(({ icon, title, summary, href }) => (
             <a className="opportunity-card" href={href} key={title}>
               <NamedIcon name={icon} size={34} />
               <h2>{title}</h2>
-              <p>{text}</p>
+              <p>{summary}</p>
               <span className="text-link">
                 Explore opportunities <ArrowUpRight size={18} />
               </span>

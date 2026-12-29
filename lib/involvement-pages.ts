@@ -156,7 +156,37 @@ export const involvementPages = [
   },
 ] as const;
 export type InvolvementTopic = (typeof involvementPages)[number]["id"];
-export const involvementLinks: [string, string][] = involvementPages.map(
-  ({ title, id }) => [title, `/${id}/`],
+const involvementIcons = {
+  careers: "users",
+  internships: "book-open",
+  apprenticeship: "lightbulb",
+  "become-a-volunteer": "handshake",
+  fellowship: "graduation-cap",
+  "rfps-and-announcements": "file",
+} as const;
+
+// The landing page, header and topic navigation share every destination.
+export const involvementOpportunities = [
+  ...involvementPages.map(({ title, id, summary }) => ({
+    title,
+    href: `/${id}/`,
+    summary,
+    icon: involvementIcons[id],
+  })),
+  {
+    title: "Appointment",
+    href: "/appointment/",
+    summary: "Request a meeting with the foundation to discuss your interests and next steps.",
+    icon: "calendar" as const,
+  },
+  {
+    title: "Partner with us",
+    href: "/csr-partnerships/",
+    summary: "Explore a thoughtful collaboration with your organization.",
+    icon: "leaf" as const,
+  },
+];
+
+export const involvementLinks: [string, string][] = involvementOpportunities.map(
+  ({ title, href }) => [title, href],
 );
-involvementLinks.push(["Appointment", "/appointment/"]);

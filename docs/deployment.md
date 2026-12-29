@@ -7,7 +7,7 @@
 - **Supabase Storage:** uploaded images, PDFs and partnership documents in the private `wbf-files` bucket.
 - Bundled files under `public/` deploy with the website. Temporary shopping-bag/UI preferences may remain in the browser until a submission is completed.
 
-The current workspace points to `wdnftqhhnmoqubjlmsmi` (Seoul). On 10 December 2026, the historical 402-record backup and current local PGlite data were merged into 412 records across 27 application tables, preserving historical revisions. All three SQL migrations were applied and every imported row was verified. All 11 uploaded objects (9,587,611 bytes) were copied to the private `wbf-files` bucket and checksum-verified; all 10 database-referenced media files passed the storage check. The source backups remain under ignored `outputs/`. Vercel publication is pending. The production build, 16 PostgreSQL tests, 8 Storage tests, and 28 runtime checks passed. A signed 5 MiB private upload and authenticated download were checksum-verified, with anonymous access denied. For the local production preview, use `http://localhost:5173` so the request origin matches Next.js.
+The current workspace points to `wdnftqhhnmoqubjlmsmi` (Seoul). On 10 December 2026, the historical 402-record backup and current local PGlite data were merged into 412 records across 27 application tables, preserving historical revisions. All three SQL migrations were applied and every imported row was verified. All 11 uploaded objects (9,587,611 bytes) were copied to the private `wbf-files` bucket and checksum-verified; all 10 database-referenced media files passed the storage check. The source backups remain under ignored `outputs/`. The current production target is **WBF (`wbf5`) → `wbf-ngo-project`**, at https://wbf-ngo-project-gamma.vercel.app. The publication repository is `wbfngoorg-byte/Wbf-ngo-project`, branch `main`; confirm that repository in the target project’s Git settings before publishing. The repository homepage still points to an older Vercel project; do not use that old domain for acceptance checks. The production build, 16 PostgreSQL tests, 8 Storage tests, and 28 runtime checks passed. A signed 5 MiB private upload and authenticated download were checksum-verified, with anonymous access denied. For the local production preview, use `http://localhost:5173` so the request origin matches Next.js.
 
 ## 1. Supabase configuration and verification
 
@@ -61,7 +61,7 @@ Set production values for **Production**. Use a separate Supabase test project f
 
 Optional integrations keep their existing variables: `RAZORPAY_TEST_ENABLED`, `STORE_PAYMENTS_ENABLED`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`, `RESEND_API_KEY`, `EMAIL_FROM` and `CONTACT_NOTIFICATION_EMAIL`. Payment and email functionality remains disabled/queued until configured.
 
-Click **Deploy** after the local checks pass. The CLI alternative, from the app root, is `npx vercel` followed by `npx vercel --prod` after linking the correct project and configuring its variables. No CLI token or deployment has been created by this migration.
+Click **Deploy** after the local checks pass. The CLI alternative, from the app root, is `npx vercel` followed by `npx vercel --prod` after linking the correct project and configuring its variables. The existing production project deploys from the connected GitHub `main` branch; verify the exact production URL above after pushing.
 
 ## 3. Check the deployed app
 
@@ -78,3 +78,31 @@ Vercel functions have a [4.5 MB request/response body limit](https://vercel.com/
 ## Recovery and local state
 
 Old hosting configuration and original local state are archived under ignored `outputs/previous-hosting/`; they are not runtime dependencies and are excluded from Vercel deployment. Existing externally hosted resources have not been remotely deleted. SQL and file backups are private data, excluded by `.gitignore` and `.vercelignore`.
+
+
+## Repeatable production verification
+
+`.github/workflows/validate.yml` checks types, API behavior, PostgreSQL semantics,
+Storage behavior and the production build on pushes and pull requests. It starts
+the built server with an isolated PGlite database, scans public routes and assets,
+and runs the Get Involved, partnership and registration browser checks. These
+checks use test data and mocked external submissions; they do not write to the
+production database or send messages/payments.
+
+After deployment, run the read-only check against the actual production domain:
+
+```sh
+npm run deploy:smoke -- https://wbf-ngo-project-gamma.vercel.app outputs/deployment-live.json
+```
+
+The check verifies public/auth APIs, sitemap destinations, application entry
+points and same-origin images, stylesheets, scripts and CSS assets. A successful
+build alone does not prove that production environment variables, data and files
+are available. Inspect the JSON report and run the browser checks before accepting
+a release. GitHub validation and Vercel deployment run independently; inspect both
+statuses, since the workflow does not configure Vercel deployment protection.
+
+Get Involved cards, the header menu and topic navigation share the destinations in
+`lib/involvement-pages.ts`, including Fellowship, Apprenticeship, RFPs, Appointment
+and partnerships. Database initialization is shared per connection and retried
+on failure; live CMS reads and account/application writes are not cached.

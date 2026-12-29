@@ -24,6 +24,7 @@
     "storage:check": "node scripts/storage.mjs check",
     "storage:cleanup": "node scripts/storage.mjs cleanup",
     "deploy:check": "node scripts/deploy-check.mjs",
+    "deploy:smoke": "node scripts/smoke-deployment.mjs",
     "test:storage": "node --test tests/storage.test.mjs"
   },
   "dependencies": {

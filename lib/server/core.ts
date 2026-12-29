@@ -6,9 +6,20 @@ import { seed, defaults } from "./seed";
 import { assert, digest, uid, now, randomToken, HttpError } from "./security";
 import { navigation, studentAccessRoles } from "../content";
 export { config };
+const initializedDatabases = new WeakMap<Database, Promise<void>>();
 export async function database() {
   const db = getDb();
-  await seed(db);
+  let initialized = initializedDatabases.get(db);
+  if (!initialized) {
+    initialized = seed(db).catch((error) => {
+      initializedDatabases.delete(db);
+      throw error;
+    });
+    initializedDatabases.set(db, initialized);
+  }
+  // Share initialization across concurrent requests; retry a failed cold start.
+  // Only initialization is memoized. Application records are always read live.
+  await initialized;
   return db;
 }
 export async function all(db: Database, sql: string, ...args: any[]) {

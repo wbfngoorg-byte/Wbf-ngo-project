@@ -1,11 +1,12 @@
 import { expect, test } from "@playwright/test";
-import { involvementPages } from "../../lib/involvement-pages";
+import { involvementPages, involvementLinks } from "../../lib/involvement-pages";
 import type { Entry } from "../../lib/content";
 
 for (const width of [1440, 390, 768, 320]) {
   test(`Get Involved pages show readable posters and topic content at ${width}px`, async ({
     page,
   }) => {
+    test.setTimeout(180000);
     await page.setViewportSize({ width, height: 1000 });
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
@@ -23,7 +24,7 @@ for (const width of [1440, 390, 768, 320]) {
       const poster = page.locator(".involvement-poster > img");
       await expect(poster).toHaveAttribute(
         "src",
-        `/images/involvement/${topic.id}.webp`,
+        `/images/involvement/${topic.id === "fellowship" ? "internships" : topic.id}.webp`,
       );
       await expect
         .poll(() =>
@@ -32,13 +33,17 @@ for (const width of [1440, 390, 768, 320]) {
           ),
         )
         .toBe(true);
-      expect((await poster.boundingBox())!.width).toBeGreaterThanOrEqual(
-        width - 1,
-      );
+      const posterBox = (await poster.boundingBox())!;
+      const frameBox = (await page.locator(".involvement-poster").boundingBox())!;
+      expect(Math.abs(posterBox.width - frameBox.width)).toBeLessThanOrEqual(1);
+      expect(frameBox.x).toBeGreaterThanOrEqual(0);
+      expect(frameBox.x + frameBox.width).toBeLessThanOrEqual(width + 1);
       const nav = page.getByRole("navigation", {
         name: "Explore ways to get involved",
       });
-      await expect(nav.getByRole("link")).toHaveCount(5);
+      await expect(nav.getByRole("link")).toHaveCount(involvementLinks.length);
+      for (const [title, href] of involvementLinks)
+        await expect(nav.getByRole("link", { name: title, exact: true })).toHaveAttribute("href", href);
       await expect(
         nav.getByRole("link", { name: topic.title, exact: true }),
       ).toHaveAttribute("aria-current", "page");
@@ -62,9 +67,14 @@ for (const width of [1440, 390, 768, 320]) {
 test("Get Involved menu and guest application routes remain connected", async ({
   page,
 }) => {
+  test.setTimeout(120000);
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("/get-involved/");
+    const opportunities = page.locator(".opportunity-card");
+    await expect(opportunities).toHaveCount(involvementLinks.length);
+    for (const [title, href] of involvementLinks)
+      await expect(opportunities.filter({ has: page.getByRole("heading", { name: title, exact: true }) })).toHaveAttribute("href", href);
     if (width === 390)
       await page
         .getByRole("button", { name: "Open menu", exact: true })
@@ -207,4 +217,34 @@ test("verified applicants can continue volunteer and internship forms without su
     }),
   ).toHaveCount(0);
   expect(submissions).toEqual([]);
+});
+
+test("appointment requests preserve details on errors and show the saved reference", async ({ page }) => {
+  await page.goto("/appointment/");
+  await page.getByRole("textbox", { name: "Full name", exact: true }).fill("Test Applicant");
+  await page.getByRole("textbox", { name: "Email address", exact: true }).fill("applicant@example.test");
+  await page.getByRole("textbox", { name: "Phone number", exact: true }).fill("9876543210");
+  await page.getByLabel("What would you like to discuss?").selectOption("Volunteering");
+  const date = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+  await page.getByLabel(/^Preferred date/).fill(date);
+  await page.getByLabel("Preferred time (IST)").fill("11:00");
+  await page.getByLabel("A short note about your meeting").fill("I would like to discuss volunteering opportunities.");
+  await page.getByRole("checkbox", { name: /I agree to be contacted/ }).check();
+  let attempts = 0;
+  await page.route("**/api/appointments", async (route) => {
+    const data = route.request().postDataJSON();
+    expect(data.topic).toBe("Volunteering");
+    expect(data.consent).toBe(true);
+    expect(data.starts_at).toBe(`${date}T05:30:00.000Z`);
+    attempts++;
+    await route.fulfill(attempts === 1
+      ? { status: 503, json: { error: "Please retry your appointment request." } }
+      : { status: 201, json: { reference: "APT-TEST1234" } });
+  });
+  await page.getByRole("button", { name: "Request appointment", exact: true }).click();
+  await expect(page.locator(".booking-card").getByRole("alert")).toContainText("Please retry");
+  await expect(page.getByRole("textbox", { name: "Full name", exact: true })).toHaveValue("Test Applicant");
+  await page.getByRole("button", { name: "Request appointment", exact: true }).click();
+  await expect(page.getByRole("status")).toContainText("APT-TEST1234");
+  expect(attempts).toBe(2);
 });

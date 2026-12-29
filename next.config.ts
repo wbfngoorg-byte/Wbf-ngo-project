@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
+  devIndicators: false,
   turbopack: { root: process.cwd() },
   serverExternalPackages: ["postgres", "@electric-sql/pglite"],
   async headers() {

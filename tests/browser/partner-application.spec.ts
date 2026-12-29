@@ -9,6 +9,23 @@ test(`${route} application is responsive and submits selected details and docume
   await page.route("**/api/auth/me", (route) =>
     route.fulfill({ json: { user: null } }),
   );
+  let uploaded = false;
+  await page.route("**/api/uploads", async (route) => {
+    const request = route.request().postDataJSON();
+    expect(request.purpose).toBe("partnerships");
+    expect(request.files).toHaveLength(1);
+    expect(request.files[0].name).toBe("proposal.pdf");
+    await route.fulfill({ json: { tickets: [{
+      id: "proposal-ticket", token: "test-upload-token",
+      uploadUrl: "https://browser-test.supabase.co/storage/v1/object/upload/sign/proposal.pdf",
+    }] } });
+  });
+  await page.route("https://browser-test.supabase.co/**", async (route) => {
+    expect(route.request().method()).toBe("PUT");
+    expect(route.request().postDataBuffer()!.toString()).toContain("%PDF-1.4");
+    uploaded = true;
+    await route.fulfill({ status: 200, json: {} });
+  });
   await page.goto(`/${route}/`);
   for (const width of [1536, 1024, 768, 390]) {
     await page.setViewportSize({ width, height: 1120 });
@@ -65,10 +82,12 @@ test(`${route} application is responsive and submits selected details and docume
       "Corporate / CSR Partner",
       "Education & Digital Literacy",
       "Funding / CSR Support",
-      "proposal.pdf",
       "partner@example.test",
     ])
       expect(body).toContain(value);
+    expect(route.request().postDataJSON().uploads).toEqual([
+      { id: "proposal-ticket", token: "test-upload-token" },
+    ]);
     submitted = true;
     await route.fulfill({
       status: 201,
@@ -80,6 +99,7 @@ test(`${route} application is responsive and submits selected details and docume
     .click();
   await expect(page.getByRole("status")).toContainText("PART1234");
   expect(submitted).toBe(true);
+  expect(uploaded).toBe(true);
   expect(errors).toEqual([]);
 });
 
@@ -96,7 +116,7 @@ test("partner form rejects unsupported files, resets and preserves input after s
       mimeType: "text/html",
       buffer: Buffer.from("test"),
     });
-  await expect(page.getByRole("alert")).toContainText("PDF, DOC, JPG or PNG");
+  await expect(page.locator(".pa-error")).toContainText("PDF, DOC, JPG or PNG");
   await page
     .getByRole("radio", { name: "Individual Partner", exact: true })
     .check();
@@ -137,5 +157,5 @@ test("partner form rejects unsupported files, resets and preserves input after s
     page.getByRole("radio", { name: "Individual Partner", exact: true }),
   ).not.toBeChecked();
   await expect(page.getByRole("checkbox")).not.toBeChecked();
-  await expect(page.getByRole("alert")).toHaveCount(0);
+  await expect(page.locator(".pa-error")).toHaveCount(0);
 });

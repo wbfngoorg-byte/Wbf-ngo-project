@@ -76,7 +76,7 @@ beforeEach(async () => {
     `TRUNCATE ${tableNames.map((name) => `public."${name}"`).join(",")} CASCADE`,
   );
   await pg.exec("TRUNCATE wbf_internal.upload_tickets");
-  config.DB = db;
+  config.DB = { ...db };
   objects = new Map();
   config.BUCKET = {
     put: async (key, bytes) => { if (objects.has(key)) throw new Error("Conflict"); objects.set(key, bytes); },

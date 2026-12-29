@@ -1,0 +1,48 @@
+name: Validate production website
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  production-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DATABASE_URL: pglite:///tmp/wbf-ci-database
+      APP_URL: http://127.0.0.1:5173
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test:api
+      - run: npm run test:supabase
+      - run: npm run test:storage
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Start production server with an isolated test database
+        run: |
+          mkdir -p outputs
+          npm run start -- --hostname 127.0.0.1 > outputs/production-server.log 2>&1 &
+          curl --retry 20 --retry-all-errors --retry-delay 1 --fail --output /dev/null http://127.0.0.1:5173/api/public
+      - run: npm run deploy:smoke
+      - name: Verify involvement pages and application flows
+        run: npx playwright test tests/browser/involvement-pages.spec.ts tests/browser/partner-application.spec.ts tests/browser/registration-review.spec.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: production-check-results
+          path: |
+            outputs/deployment-smoke.json
+            outputs/browser-results.json
+            outputs/production-server.log
+            test-results/
