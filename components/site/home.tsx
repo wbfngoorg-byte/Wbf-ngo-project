@@ -2,13 +2,14 @@
 import { SiteLink } from "./site-link";
 
 import { useEffect, useState } from "react";
-import { ArrowRight, ArrowUpRight, CalendarDays, MapPin } from "@/components/icons";
-import { niceDate } from "@/lib/content";
+import { ArrowRight, ArrowUpRight } from "@/components/icons";
 import { useSite } from "./context";
 import { FocusCarousel } from "./focus-carousel";
 import { StoriesMotion } from "./stories-motion";
 import { HappyInterns } from "./happy-interns";
 import { HomeNotice } from "./home-notice";
+import { HomeEvents } from "./home-events";
+import { TeamPartners } from "./team-partners";
 import {
   ButtonLink,
   SectionTitle,
@@ -51,15 +52,6 @@ export function Home() {
   }, []);
   const programs = content.filter((x) => x.kind === "program");
   const posts = content.filter((x) => x.kind === "post").slice(0, 3);
-  const events = content
-    .filter(
-      (x) => x.kind === "event" && new Date(x.data.end).getTime() > Date.now(),
-    )
-    .sort(
-      (a, b) =>
-        new Date(a.data.start).getTime() - new Date(b.data.start).getTime(),
-    )
-    .slice(0, 2);
   const selectedPath = pathways.find((x) => x.value === pathway)!;
   const hero = {
     title: o.heroTitle || "Empowering communities.\nFor a brighter tomorrow.",
@@ -156,86 +148,7 @@ export function Home() {
         </div>
       </section>
 
-      <section
-        className="section container portal-opportunities"
-        aria-label="Ways to participate and upcoming events"
-      >
-        <article className="portal-feature-card portal-opportunity-card">
-          <header className="portal-opportunity-heading">
-            <p className="eyebrow">YOUR SKILLS CAN MAKE A DIFFERENCE</p>
-            <h2>A place for you.</h2>
-          </header>
-          <p className="portal-opportunity-description">
-            A purpose we share. Bring your time, experience and ideas.
-            Find a way to contribute to your community.
-          </p>
-          <figure className="portal-opportunity-media">
-            <img
-              className="portal-opportunity-photo"
-              src="/images/foundation/community-celebration.jpeg"
-              width={1600}
-              height={1200}
-              alt="Children and adults gathered beneath colourful balloons at a Christmas celebration"
-              loading="lazy"
-            />
-          </figure>
-          <footer className="portal-opportunity-footer">
-            <ButtonLink href="/get-involved/">Find your opportunity</ButtonLink>
-          </footer>
-        </article>
-        <aside className="portal-events portal-opportunity-card">
-          <header className="portal-opportunity-heading">
-            <p className="eyebrow">EVENTS &amp; COMMUNITY</p>
-            <h2>Coming together</h2>
-          </header>
-          <p className="portal-opportunity-description">
-            {events.length
-              ? "Discover upcoming activities and opportunities to connect with our community."
-              : "New activities will appear here when dates are confirmed. Explore past events to see how communities come together."}
-          </p>
-          {events.length ? (
-            <div className="portal-event-grid">
-              {events.map((e) => (
-                <SiteLink
-                  key={e.id}
-                  href={`/events/${e.slug}/`}
-                  className="portal-event-card"
-                >
-                  <span className="portal-event-label">COMMUNITY EVENT</span>
-                  <h3>{e.title}</h3>
-                  <p>
-                    <CalendarDays size={15} />
-                    <time dateTime={e.data.start}>
-                      {niceDate(e.data.start)}
-                    </time>
-                  </p>
-                  <p>
-                    <MapPin size={15} />
-                    {e.data.location}
-                  </p>
-                  <span className="text-link">
-                    View event <ArrowRight size={16} />
-                  </span>
-                </SiteLink>
-              ))}
-            </div>
-          ) : (
-            <figure className="portal-opportunity-media">
-              <img
-                className="portal-events-photo"
-                src="/images/foundation/community-gathering.jpeg"
-                alt="Participants seated together at a community gathering"
-                width={1600}
-                height={1068}
-                loading="lazy"
-              />
-            </figure>
-          )}
-          <footer className="portal-opportunity-footer">
-            <ButtonLink href="/events/">Explore all events</ButtonLink>
-          </footer>
-        </aside>
-      </section>
+      <HomeEvents content={content} />
 
       <section className="section portal-principles">
         <div className="container">
@@ -412,6 +325,7 @@ export function Home() {
         />
         <StoryCards items={posts} editorial />
       </section>
+      <TeamPartners />
       <CTABand />
     </>
   );
