@@ -525,35 +525,23 @@ export function Header({ path }: { path: string }) {
     </>
   );
 }
-const footerGroups = [
-  [
-    "Explore",
-    ["About us", "/about/"],
-    ["Our work", "/our-work/"],
-    ["Our approach", "/our-approach/"],
-    ["Our impact", "/our-impact/"],
-    ["Our team", "/our-team/"],
-  ],
-  [
-    "Take part",
-    ["Volunteer with us", "/become-a-volunteer/"],
-    ["Internships & careers", "/careers/"],
-    ["Partner with us", "/csr-partnerships/"],
-    ["Donate", "/donate/"],
-    ["E-Store", "/store/"],
-  ],
-  [
-    "Stay connected",
-    ["News & stories", "/blog/"],
-    ["Upcoming events", "/events/"],
-    ["Photos & videos", "/photos/"],
-    ["Reports & resources", "/resources/"],
-    ["Contact us", "/contact/"],
-  ],
-] as const;
-
 export function Footer() {
-  const { organization: o } = useSite();
+  const { organization: o, user } = useSite();
+  const links: { label: string; href: string; visible: boolean }[] =
+    o.navigation || navigation.map(([label, href]) => ({ label, href, visible: true }));
+  const groups = links.filter((link) => link.visible && link.href !== "/").map((link) => ({
+    ...link,
+    items: subnavigation[link.href] || [[link.href === "/store/" ? "Browse E-Store" : `Explore ${link.label}`, link.href]],
+  }));
+  const quickLinks = [
+    ["Home", "/"],
+    ["Download", "/downloads/"],
+    ["Contribute", "/donate/"],
+    ["Contact Us", "/contact/"],
+    ["Partner Form", "/csr-partnerships/#partner-form"],
+    ["Partner Login", "/partner-login/"],
+    ...(user ? [["My Account", "/user/"]] : [["Log in", "/login/"], ["Register", "/register/"]]),
+  ];
   const socials = [
     { kind: "instagram" as const, label: "Instagram", href: o.socialInstagram },
     { kind: "facebook" as const, label: "Facebook", href: o.socialFacebook },
@@ -565,50 +553,47 @@ export function Footer() {
     },
   ].filter((s) => s.href);
   return (
-    <footer className="site-footer forest-footer">
+    <footer className="site-footer wbf-directory-footer" id="site-footer">
       <div className="container">
-        <div className="footer-main">
-          <div className="footer-brand">
-            <Brand light />
+        <div className="wbf-footer-top">
+          <div className="wbf-footer-identity">
+            <Brand full />
             <p>{o.footerText}</p>
-            <div
-              className="footer-socials"
-              aria-label="Follow Well Being Foundation"
-            >
+          </div>
+          <div className="wbf-footer-connect">
+            <h2>Follow us</h2>
+            <div className="wbf-footer-socials" aria-label="Follow Well Being Foundation">
               {socials.map((s) => (
                 <SiteLink
                   href={s.href}
                   key={s.kind}
-                  className={"footer-social footer-social-" + s.kind}
+                  className="wbf-footer-social"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label + " (opens in a new tab)"}
                 >
-                  <SocialLogo name={s.kind} size={24} />
+                  <SocialLogo name={s.kind} size={22} />
                 </SiteLink>
               ))}
             </div>
+            <SiteLink className="wbf-footer-email" href={`mailto:${o.email}`}>{o.email} <ArrowUpRight size={15} aria-hidden="true" /></SiteLink>
           </div>
-          {footerGroups.map(([title, ...links]) => (
-            <nav
-              className="footer-column"
-              key={title}
-              aria-label={"Footer: " + title}
-            >
-              <h3>{title}</h3>
-              {links.map(([label, href]) => (
-                <SiteLink
-                  href={href}
-                  key={href}
-                  target={href === "/store/" ? "_blank" : undefined}
-                  rel={href === "/store/" ? "noopener noreferrer" : undefined}
-                >
-                  {label}
-                </SiteLink>
-              ))}
+        </div>
+        <div className="wbf-footer-navigation">
+          {groups.map(({ label: title, href, items }) => (
+            <nav className="wbf-footer-group" key={href} aria-label={"Footer: " + title}>
+              <h3><SiteLink href={href}>{title}</SiteLink></h3>
+              <ul>
+                {items.map(([label, childHref]) => (
+                  <li key={childHref}><SiteLink href={childHref}>{label}</SiteLink></li>
+                ))}
+              </ul>
             </nav>
           ))}
         </div>
+        <nav className="wbf-footer-quick" aria-label="Footer quick links">
+          {quickLinks.map(([label, href]) => <SiteLink href={href} key={href}>{label}</SiteLink>)}
+        </nav>
         <div className="footer-bottom">
           <span>
             © {new Date().getFullYear()} Well Being Foundation. All rights
