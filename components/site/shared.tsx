@@ -396,6 +396,9 @@ export function CTABand() {
             <SiteLink href="/csr-partnerships/">
               Partner with us <ArrowUpRight size={16} aria-hidden="true" />
             </SiteLink>
+            <SiteLink href="/faq/">
+              FAQs <ArrowUpRight size={16} aria-hidden="true" />
+            </SiteLink>
           </nav>
         </div>
         <div className="community-callout-action">

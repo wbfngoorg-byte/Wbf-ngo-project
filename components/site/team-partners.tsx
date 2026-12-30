@@ -6,7 +6,7 @@ export function TeamPartners() {
   return (
     <section className="team-partners" aria-labelledby="team-partners-title">
       <div className="people-width team-partners-heading">
-        <h2 id="team-partners-title">Our CSR &amp; Government Partners</h2>
+        <h2 id="team-partners-title">Partners</h2>
         <p>Trusted by leading organizations across India</p>
       </div>
       <div className="team-partners-window" tabIndex={0} aria-label="Partner logos. Focus or hover to pause scrolling.">
@@ -15,7 +15,7 @@ export function TeamPartners() {
             <ul
               className="team-partners-group"
               key={String(duplicate)}
-              aria-label={duplicate ? undefined : "CSR and government partners"}
+              aria-label={duplicate ? undefined : "Partners"}
               aria-hidden={duplicate ? true : undefined}
             >
               {partners.map((partner) => (

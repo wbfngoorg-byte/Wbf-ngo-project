@@ -262,7 +262,7 @@ export const routeTitles: Record<string, string> = {
   "volunteering-internships": "Volunteering & Internships",
   internships: "Internships",
   apprenticeship: "Apprenticeship",
-  "rfps-and-announcements": "RFPs and Announcements",
+  "rfps-and-announcements": "Announcements",
   careers: "Careers",
   "csr-partnerships": "CSR Partnerships",
   membership: "Membership",

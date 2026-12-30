@@ -112,16 +112,16 @@ export const involvementPages = [
   },
   {
     id: "rfps-and-announcements",
-    title: "RFPs and Announcements",
+    title: "Announcements",
     headline: "Open notices. Clear next steps.",
     summary:
-      "Browse requests for proposals, notices and announcements published by the foundation.",
+      "Browse notices and announcements published by the foundation.",
     alt: "Illustration of nonprofit coordinators reviewing blank proposal folders and a notebook in a sunlit office",
     introduction:
       "Open a notice to read its full scope and any published eligibility, submission instructions or deadlines. Check the details of each notice before responding.",
-    emptyTitle: "No RFPs or announcements published yet",
+    emptyTitle: "No announcements published yet",
     emptyText:
-      "Requests for proposals and announcements will appear here once published. Contact the foundation if you are looking for a particular notice.",
+      "Announcements will appear here once published. Contact the foundation if you are looking for a particular notice.",
     guideTitle: "Respond to the right information.",
     points: [
       {

@@ -35,10 +35,10 @@ const referenceMembers = [
     image: "/images/team-reference/shivam-mehrotra.jpg",
   },
   {
-    slug: "zahid-khan",
-    name: "Zahid Khan",
-    role: "Manager",
-    image: "/images/team-reference/zahid-khan.jpeg",
+    slug: "utkarsh-sharma",
+    name: "Utkarsh Sharma",
+    role: "Director of Operations",
+    image: "/images/utkarsh-sharma.png",
   },
 ];
 

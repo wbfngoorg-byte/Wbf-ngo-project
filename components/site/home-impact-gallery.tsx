@@ -1,26 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "@/components/icons";
+import { ArrowUpRight } from "@/components/icons";
 import { communityDreams } from "@/lib/impact-photos";
 import { SiteLink } from "./site-link";
 
 export function HomeImpactGallery() {
   const [viewportRef, carousel] = useEmblaCarousel({ loop: true, align: "start" });
-  const [selected, setSelected] = useState(0);
-
-  useEffect(() => {
-    if (!carousel) return;
-    const update = () => setSelected(carousel.selectedScrollSnap());
-    carousel.on("select", update);
-    carousel.on("reInit", update);
-    return () => {
-      carousel.off("select", update);
-      carousel.off("reInit", update);
-    };
-  }, [carousel]);
 
   return (
     <section className="happy-interns home-impact-gallery" aria-labelledby="home-impact-title">
@@ -65,13 +52,6 @@ export function HomeImpactGallery() {
                   <figcaption>{dream}</figcaption>
                 </figure>
               ))}
-            </div>
-          </div>
-          <div className="happy-interns-footer">
-            <div className="happy-interns-controls">
-              <span className="happy-interns-count" aria-live="polite">{String(selected + 1).padStart(2, "0")} <span>/ {communityDreams.length}</span></span>
-              <button type="button" onClick={() => carousel?.scrollPrev()} aria-label="Previous community photo"><ArrowLeft size={20} aria-hidden="true" /></button>
-              <button type="button" onClick={() => carousel?.scrollNext()} aria-label="Next community photo"><ArrowRight size={20} aria-hidden="true" /></button>
             </div>
           </div>
         </div>

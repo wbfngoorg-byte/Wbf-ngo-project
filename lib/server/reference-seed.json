@@ -435,13 +435,13 @@
   {
     "id": "team-3",
     "kind": "team",
-    "slug": "zahid-khan",
-    "title": "Zahid Khan",
-    "summary": "Manager",
-    "image": "/images/zahid-khan.jpeg",
+    "slug": "utkarsh-sharma",
+    "title": "Utkarsh Sharma",
+    "summary": "Director of Operations",
+    "image": "/images/utkarsh-sharma.png",
     "body": "",
     "sort": 3,
-    "source": "https://wbfngo.org/our-team/",
+    "source": "",
     "data": {
       "group": "Leadership"
     }

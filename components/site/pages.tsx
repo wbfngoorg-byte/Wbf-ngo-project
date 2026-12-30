@@ -656,7 +656,7 @@ export function Listings({
             : kind === "job"
               ? "Meaningful work starts with you."
               : announcements
-                ? "RFPs and Announcements"
+                ? "Announcements"
                 : news
                   ? "News"
                   : "Blogs"
@@ -665,7 +665,7 @@ export function Listings({
           kind === "job"
             ? "Explore roles published by WBF. Confirm current availability with the team."
             : announcements
-              ? "Published requests for proposals, notices and announcements from the foundation."
+              ? "Published notices and announcements from the foundation."
               : "Ideas, activities and updates that bring our shared purpose to life."
         }
         compact={kind !== "event"}

@@ -7,7 +7,7 @@ export function PartnerLogos() {
     <section className="partner-directory supplied-partners section container" id="partner-logos" aria-labelledby="partners-title">
       <header className="partner-directory-heading">
         <p className="eyebrow">OUR PARTNERS</p>
-        <h2 id="partners-title">Our CSR &amp; Government Partners</h2>
+        <h2 id="partners-title">Partners</h2>
       </header>
       <ul className="partner-directory-grid" aria-label="All partner logos">
         {logos.map((logo) => (

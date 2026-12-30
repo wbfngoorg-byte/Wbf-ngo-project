@@ -35,8 +35,9 @@ test("mobile cards and shortcuts fit small screens while the desktop layout stay
   for (const width of [320, 390, 430, 700]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
     const dock = page.locator(".mobile-dock");
+    await expect(dock).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
     const box = (await dock.boundingBox())!;
     expect(box.x).toBeGreaterThanOrEqual(12);
     expect(box.x + box.width).toBeLessThanOrEqual(width - 11);

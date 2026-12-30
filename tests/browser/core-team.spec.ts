@@ -20,7 +20,7 @@ test("reference team layout shows leadership and roster across screen sizes", as
       "Saad Khan",
       "Farha Naaz",
       "Shivam Mehrotra",
-      "Zahid Khan",
+      "Utkarsh Sharma",
     ])
       await expect(
         cards.getByRole("heading", { name, exact: true }),
