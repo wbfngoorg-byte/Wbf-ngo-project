@@ -11,7 +11,6 @@ import {
   FileText,
 } from "@/components/icons";
 import { foundationLinks, foundationPages } from "@/lib/foundation-pages";
-import { profileTeam } from "@/lib/profile-2025";
 import { useSite } from "./context";
 import { TeamPartners } from "./team-partners";
 
@@ -182,11 +181,7 @@ export function CoreTeam() {
             width={1524}
             height={1176}
             loading="lazy"
-            aria-describedby="people-roster-names"
           />
-          <p id="people-roster-names" className="sr-only">
-            {profileTeam.join(", ")}
-          </p>
         </section>
 
         <section

@@ -1,5 +1,4 @@
 import { expect, test } from "@playwright/test";
-import { profileTeam } from "../../lib/profile-2025";
 
 test("reference team layout shows leadership and roster across screen sizes", async ({
   page,
@@ -36,9 +35,7 @@ test("reference team layout shows leadership and roster across screen sizes", as
         )
         .toBe(true);
     }
-    await expect(page.locator("#people-roster-names")).toHaveText(
-      profileTeam.join(", "),
-    );
+    await expect(page.locator("#people-roster-names")).toHaveCount(0);
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth + 1,
