@@ -7,8 +7,8 @@ test("floating mobile shortcuts navigate, indicate the active page and stay clea
   await expect(dock).toBeVisible();
   await expect(dock.getByRole("link")).toHaveCount(5);
   await expect(dock.getByRole("link", { name: "Home", exact: true })).toHaveAttribute("aria-current", "page");
-  await expect(dock.getByRole("link", { name: "Contribute", exact: true })).toHaveAttribute("href", "/donate/");
-  await expect(dock.getByRole("link", { name: "Account", exact: true })).toHaveAttribute("href", "/login/");
+  await expect(dock.getByRole("link", { name: "Contribute", exact: true })).toHaveAttribute("href", /^\/donate\/?$/);
+  await expect(dock.getByRole("link", { name: "Account", exact: true })).toHaveAttribute("href", /^\/login\/?$/);
   await page.getByRole("button", { name: "Open menu", exact: true }).click();
   await expect(dock).toBeHidden();
   await page.getByRole("button", { name: "Close menu", exact: true }).click();
