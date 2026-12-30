@@ -20,7 +20,7 @@ const referenceMembers = [
     slug: "saad-khan",
     name: "Saad Khan",
     role: "Media & Comm. Head",
-    image: "/images/team-reference/saad-khan.jpeg",
+    image: "/images/team-reference/saad-khan-portrait.png",
   },
   {
     slug: "farha-naaz",
@@ -86,7 +86,8 @@ export function CoreTeam() {
             : entry.summary || reference?.role || "Team member",
         image:
           reference &&
-          (!entry.image || entry.image === `/images/${entry.slug}.jpeg`)
+          (!entry.image || entry.image === `/images/${entry.slug}.jpeg` ||
+            (entry.slug === "saad-khan" && entry.image === "/images/team-reference/saad-khan.jpeg"))
             ? reference.image
             : entry.image || "",
         order: reference
