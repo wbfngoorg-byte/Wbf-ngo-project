@@ -9,9 +9,11 @@ import {
   Search,
   ArrowUpRight,
   FolderOpen,
+  Mail,
 } from "@/components/icons";
 import type { Entry } from "@/lib/content";
 import { useSite } from "./context";
+import { legacyDocumentForUrl, resolveDocumentHref } from "@/lib/legacy-documents";
 
 const categories = [
   ["all", "All downloads"],
@@ -83,6 +85,10 @@ export function Downloads() {
     .map((entry) => ({
       entry,
       url: fileUrl(entry),
+      unavailable: (() => {
+        const document = legacyDocumentForUrl(fileUrl(entry));
+        return !!document && !document.href;
+      })(),
       category: categoryOf(entry),
     }))
     .filter((item) => item.url);
@@ -162,29 +168,29 @@ export function Downloads() {
         </div>
         <p className="downloads-count" role="status">
           {filtered.length} {filtered.length === 1 ? "document" : "documents"}
-          {query.trim() ? ` matching “${query.trim()}”` : " available"}
+          {query.trim() ? ` matching “${query.trim()}”` : filtered.some((item) => item.unavailable) ? " listed" : " available"}
         </p>
         {filtered.length ? (
           <div className="downloads-grid">
-            {filtered.map(({ entry, url, category: group }) => (
+            {filtered.map(({ entry, url, unavailable, category: group }) => (
               <article className="download-card" key={entry.id}>
                 <div className="download-card-top">
                   <span className="download-file-icon">
                     <FileText size={27} aria-hidden="true" />
                   </span>
-                  <span className="download-type">{fileType(entry, url)}</span>
+                  <span className="download-type">{unavailable ? "On request" : fileType(entry, url)}</span>
                 </div>
                 <p className="download-category">
                   {categories.find(([id]) => id === group)?.[1]}
                 </p>
                 <h3>{entry.title}</h3>
                 <p className="download-summary">
-                  {entry.summary || "Published by Well Being Foundation."}
+                  {unavailable ? "PDF currently unavailable online. Request a copy from the foundation." : entry.summary || "Published by Well Being Foundation."}
                 </p>
                 <div className="download-card-actions">
-                  {fileType(entry, url) === "PDF" && (
+                  {!unavailable && fileType(entry, url) === "PDF" && (
                     <SiteLink
-                      href={previewUrl(url)}
+                      href={previewUrl(resolveDocumentHref(url))}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Preview ${entry.title} (opens in a new tab)`}
@@ -195,14 +201,14 @@ export function Downloads() {
                     </SiteLink>
                   )}
                   <SiteLink
-                    href={url}
-                    download
-                    target="_blank"
+                    href={resolveDocumentHref(url)}
+                    download={unavailable ? undefined : true}
+                    target={unavailable ? undefined : "_blank"}
                     rel="noopener noreferrer"
-                    aria-label={`Download ${entry.title}`}
+                    aria-label={`${unavailable ? "Request" : "Download"} ${entry.title}`}
                   >
-                    <Download size={17} aria-hidden="true" />
-                    Download {fileType(entry, url)}
+                    {unavailable ? <Mail size={17} aria-hidden="true" /> : <Download size={17} aria-hidden="true" />}
+                    {unavailable ? "Request document" : `Download ${fileType(entry, url)}`}
                     <ArrowUpRight size={16} aria-hidden="true" />
                   </SiteLink>
                 </div>

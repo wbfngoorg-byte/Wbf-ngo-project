@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useState, type ComponentProps } from "react";
+import { resolveDocumentHref } from "@/lib/legacy-documents";
 
 export function SiteLink({ href, onMouseEnter, onFocus, onTouchStart, ...props }: ComponentProps<"a">) {
+  if (href) href = resolveDocumentHref(href);
   const [intent, setIntent] = useState(false);
   const internal = href?.startsWith("/") && !href.startsWith("//") &&
     !/^\/(api|uploads|images|brand|_next)(\/|$)/.test(href) &&

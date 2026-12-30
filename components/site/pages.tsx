@@ -37,6 +37,7 @@ import { MediaPoster, MediaGuide } from "./media-pages";
 import { mediaPages, type MediaTopic } from "@/lib/media-pages";
 import { ResourcePoster, ResourceGuide } from "./resource-pages";
 import { resourcePages } from "@/lib/resource-pages";
+import { legacyDocumentByFilename, legacyDocumentForUrl, resolveDocumentHref } from "@/lib/legacy-documents";
 import { InvolvementPoster, InvolvementGuide } from "./involvement-pages";
 import { involvementPages, involvementOpportunities } from "@/lib/involvement-pages";
 import {
@@ -514,8 +515,9 @@ export function Membership() {
     </>
   );
 }
-export function Contact({ partnership = false }: { partnership?: boolean }) {
+export function Contact({ partnership = false, documentFilename = "" }: { partnership?: boolean; documentFilename?: string }) {
   if (partnership) return <PartnerApplication />;
+  const requestedDocument = legacyDocumentByFilename(documentFilename);
   return (
     <>
       <PageHero
@@ -568,10 +570,19 @@ export function Contact({ partnership = false }: { partnership?: boolean }) {
             <p>E-26, White House Business Tower, Khizrabad, New Friends Colony, New Delhi 110025</p>
           </div>
         </div>
-        <ContactForm
-          partnership={partnership}
-          subject={partnership ? "Partnership inquiry" : ""}
-        />
+        <div>
+          {requestedDocument && (
+            <Notice>
+              <strong>{requestedDocument.title}</strong>: the PDF is currently unavailable online.
+              Please use the form below to request a copy from the foundation.
+            </Notice>
+          )}
+          <ContactForm
+            key={requestedDocument?.filename || "contact"}
+            partnership={partnership}
+            subject={requestedDocument ? `Document request: ${requestedDocument.title}` : ""}
+          />
+        </div>
       </section>
     </>
   );
@@ -954,25 +965,30 @@ function documentTitle(document: Entry) {
 export function DocumentList({ items }: { items: Entry[] }) {
   return (
     <div className="document-grid">
-      {items.map((d) => (
+      {items.map((d) => {
+        const url = String(d.data.url || d.source || "");
+        const legacy = legacyDocumentForUrl(url);
+        const unavailable = !!legacy && !legacy.href;
+        return (
         <SiteLink
-          href={d.data.url || d.source}
-          target="_blank"
-          rel="noreferrer"
+          href={resolveDocumentHref(url)}
+          target={unavailable ? undefined : "_blank"}
+          rel={unavailable ? undefined : "noreferrer"}
           key={d.id}
           className="document-card"
         >
           <FileText size={30} strokeWidth={1.1} />
           <div>
             <h3>{documentTitle(d)}</h3>
-            <p>{d.summary}</p>
+            <p>{unavailable ? "PDF currently unavailable online. Request a copy from the foundation." : d.summary}</p>
             <small>
-              {d.data.fileType || "Document"} · Opens source document
+              {unavailable ? "Request document" : `${d.data.fileType || "Document"} · Open document`}
             </small>
           </div>
-          <Download size={19} />
+          {unavailable ? <ArrowUpRight size={19} /> : <Download size={19} />}
         </SiteLink>
-      ))}
+        );
+      })}
     </div>
   );
 }

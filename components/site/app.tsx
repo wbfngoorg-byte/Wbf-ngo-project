@@ -243,7 +243,7 @@ export function Site({
   else if (page === "user") screen = <Account />;
   else if (page === "donate" || page === "donate-now") screen = <DonateForm />;
   else if (page === "contact" || page === "csr-partnerships")
-    screen = <Contact partnership={page === "csr-partnerships"} />;
+    screen = <Contact partnership={page === "csr-partnerships"} documentFilename={query.document} />;
   else if (["blog", "careers", "events"].includes(page))
     screen = (
       <Listings
