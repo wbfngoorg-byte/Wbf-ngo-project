@@ -12,6 +12,9 @@ Unrecognised files and external viewer destinations return 404.
 
 ## Recovered files
 
+- `public/documents/registrations/12A.pdf` and `80G.pdf`: original PDFs supplied
+  by the user, copied unchanged and checksum-verified. Their legacy URLs and
+  certificate cards now open the PDFs directly.
 - `public/documents/registrations/gst-registration.pdf`: unchanged original
   `AA0711250473579_RC14112025.pdf`, recovered from the local download. Its
   three pages identify Well Being Foundation.
@@ -22,7 +25,7 @@ Unrecognised files and external viewer destinations return 404.
 
 ## Files still required
 
-Original PDFs for 12A, 80G, CSR-1, ISO, MSME, Darpan and TAN were not present
+Original PDFs for CSR-1, ISO, MSME, Darpan and TAN were not present
 in the available backup. Their cards say the PDF is unavailable and link to
 the contact form with a document-specific subject. No certificate is fabricated
 or represented as downloadable while absent.

@@ -573,8 +573,11 @@ export function Contact({ partnership = false, documentFilename = "" }: { partne
         <div>
           {requestedDocument && (
             <Notice>
-              <strong>{requestedDocument.title}</strong>: the PDF is currently unavailable online.
-              Please use the form below to request a copy from the foundation.
+              <strong>{requestedDocument.title}</strong>: {requestedDocument.href ? (
+                <>the PDF is available. <SiteLink href={requestedDocument.href} target="_blank" rel="noreferrer">Open document</SiteLink>, or use the form below for questions.</>
+              ) : (
+                <>the PDF is currently unavailable online. Please use the form below to request a copy from the foundation.</>
+              )}
             </Notice>
           )}
           <ContactForm

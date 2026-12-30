@@ -30,6 +30,12 @@ for (const width of [390, 1440]) {
   test(`certificate and license links explain missing PDFs at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/certificates/");
+    for (const name of ["12A", "80G"]) {
+      const card = page.locator(".document-card").filter({ has: page.getByRole("heading", { name, exact: true }) });
+      await expect(card).toHaveAttribute("href", `/documents/registrations/${name}.pdf`);
+      await expect(card).toContainText("Open document");
+      await expect(card).not.toContainText("unavailable");
+    }
     const csr = page.locator(".document-card").filter({ hasText: "CSR /1" });
     await expect(csr).toContainText("Request document");
     await csr.click();
