@@ -2762,7 +2762,7 @@ test("public API combines content and settings while retaining inventory refresh
 test("homepage notice defaults, admin publishing, visibility and validation stay live", async () => {
   const first = (await request("public")).data.organization;
   assert.equal(first.homeNoticeEnabled, true);
-  assert.equal(first.homeNoticeText, "Well Being Foundation does not accept Sadqa, Zakat, or interest-based funds; however, we can facilitate direct connections with eligible beneficiaries for such contributions.");
+  assert.equal(first.homeNoticeText, "Our website is currently undergoing upgrades. We kindly request you to revisit it and report any glitches or technical issues you may encounter. Thank you for your patience and support.");
   const staff = await admin();
   const cookie = await member();
   const data = { homeNoticeText: "  Community meeting on Sunday.  ", homeNoticeEnabled: true };
@@ -2788,4 +2788,42 @@ test("homepage notice defaults, admin publishing, visibility and validation stay
   assert.equal((await request("admin/settings", { method: "PATCH", cookie: staff, data: { homeNoticeEnabled: true } })).status, 400);
   assert.equal((await request("admin/settings", { method: "PATCH", cookie: staff, data: { homeNoticeEnabled: true, homeNoticeText: "New notice" } })).status, 200);
   assert.equal((await request("public")).data.organization.homeNoticeText, "New notice");
+});
+
+test("page notices stay live when another deployment retains a cached public snapshot", async () => {
+  await build({
+    entryPoints: ["lib/server/public.ts"],
+    outfile: "outputs/test-public-data.mjs",
+    bundle: true,
+    platform: "node",
+    format: "esm",
+    external: ["react"],
+    plugins: [testEnvironment("__WBF_TEST_ENV"), {
+      name: "retained-public-snapshot",
+      setup(b) {
+        b.onResolve({ filter: /^next\/cache$/ }, () => ({ path: "cache", namespace: "retained-cache" }));
+        b.onLoad({ filter: /.*/, namespace: "retained-cache" }, () => ({
+          contents: "export const unstable_cache = (read) => { let snapshot; return () => snapshot ??= read(); };",
+          loader: "js",
+        }));
+      },
+    }],
+  });
+  const { publicData } = await import("../outputs/test-public-data.mjs");
+  const initial = await publicData();
+  const staff = await admin();
+  const message = "Website upgrades are in progress. Please report any issues.";
+  assert.equal((await request("admin/settings", {
+    method: "PATCH", cookie: staff,
+    data: { homeNoticeText: message, homeNoticeEnabled: true },
+  })).status, 200);
+  const updated = await publicData();
+  assert.equal(updated.organization.homeNoticeText, message);
+  assert.equal(updated.organization.homeNoticeEnabled, true);
+  assert.strictEqual(updated.content, initial.content);
+  assert.equal((await request("admin/settings", {
+    method: "PATCH", cookie: staff, data: { homeNoticeEnabled: false },
+  })).status, 200);
+  assert.equal((await publicData()).organization.homeNoticeEnabled, false);
+  assert.equal((await publicData(true)).organization.homeNoticeText, message);
 });
