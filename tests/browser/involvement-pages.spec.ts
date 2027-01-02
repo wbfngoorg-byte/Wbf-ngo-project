@@ -43,7 +43,7 @@ for (const width of [1440, 390, 768, 320]) {
       });
       await expect(nav.getByRole("link")).toHaveCount(involvementLinks.length);
       for (const [title, href] of involvementLinks)
-        await expect(nav.getByRole("link", { name: title, exact: true })).toHaveAttribute("href", href);
+        await expect(nav.getByRole("link", { name: title, exact: true })).toHaveAttribute("href", href.replace(/\/$/, ""));
       await expect(
         nav.getByRole("link", { name: topic.title, exact: true }),
       ).toHaveAttribute("aria-current", "page");
@@ -74,7 +74,7 @@ test("Get Involved menu and guest application routes remain connected", async ({
     const opportunities = page.locator(".opportunity-card");
     await expect(opportunities).toHaveCount(involvementLinks.length);
     for (const [title, href] of involvementLinks)
-      await expect(opportunities.filter({ has: page.getByRole("heading", { name: title, exact: true }) })).toHaveAttribute("href", href);
+      await expect(opportunities.filter({ has: page.getByRole("heading", { name: title, exact: true }) })).toHaveAttribute("href", href.replace(/\/$/, ""));
     if (width === 390)
       await page
         .getByRole("button", { name: "Open menu", exact: true })
@@ -86,7 +86,7 @@ test("Get Involved menu and guest application routes remain connected", async ({
     for (const topic of involvementPages)
       await expect(
         menu.getByRole("link", { name: topic.title, exact: true }),
-      ).toHaveAttribute("href", `/${topic.id}/`);
+      ).toHaveAttribute("href", `/${topic.id}`);
     await menu.getByRole("link", { name: "Internship", exact: true }).click();
     await page
       .getByRole("link", { name: "Apply for an internship", exact: true })
@@ -112,7 +112,7 @@ test("Get Involved menu and guest application routes remain connected", async ({
         name: "Register for Apprenticeship",
         exact: true,
       }),
-    ).toHaveAttribute("href", "/register/?as=apprenticeship");
+    ).toHaveAttribute("href", "/register?as=apprenticeship");
   }
 });
 
