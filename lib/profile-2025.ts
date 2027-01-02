@@ -224,6 +224,8 @@ export const profileSections: ProfileSection[] = [
   {
     id: "vocational-learning",
     title: "Practical skills for everyday livelihoods.",
+    image: "vocational-learning",
+    alt: "Community participants and volunteers gathered at a Well Being Foundation event",
     pages: [7],
     routes: [
       "skill-development",
