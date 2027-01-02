@@ -248,6 +248,8 @@ export const profileSections: ProfileSection[] = [
   {
     id: "professional-training",
     title: "Professional and career-oriented learning.",
+    image: "professional-training-certificates",
+    alt: "Programme participants holding certificates at a Well Being Foundation event",
     pages: [8],
     routes: [
       "skill-development",
