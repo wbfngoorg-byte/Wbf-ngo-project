@@ -6,7 +6,7 @@ export const programPhotos: Record<
 > = {
   "education-skill": {
     src: "/images/foundation/education-art-activity.jpeg",
-    alt: "Children and volunteers showing their drawings at a community learning activity",
+    alt: "Students attending a classroom training session",
   },
   "skills-upskilling": {
     src: "/images/focus/youth-education.jpeg",
