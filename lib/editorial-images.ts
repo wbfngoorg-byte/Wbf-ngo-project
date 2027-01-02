@@ -63,6 +63,7 @@ const entryImages: Record<string, EditorialImageKey> = {
 };
 const programmeBanners: Record<string, EditorialImageKey> = {
   "skills-upskilling": "programme-skills",
+  "women-empowerment": "programme-women",
   entrepreneurship: "programme-enterprise",
   "art-culture-heritage": "programme-art",
   "legal-aid-human-rights": "programme-legal",
@@ -74,6 +75,10 @@ export function contentPhoto(entry: Pick<Entry, "kind" | "slug" | "image">) {
   if (entry.kind === "program" && entry.slug === "skills-upskilling" &&
     ["/images/focus/youth-education.jpeg", "/images/editorial/programme-skills.webp"].includes(entry.image)) {
     return images["programme-skills"].src;
+  }
+  if (entry.kind === "program" && entry.slug === "women-empowerment" &&
+    entry.image === "/images/women-skill-training.jpeg") {
+    return images["programme-women"].src;
   }
   if (!genericPhotos.has(entry.image)) return entry.image;
   if (entry.kind === "program") {

@@ -13,8 +13,8 @@ export const programPhotos: Record<
     alt: "Participants practising computer skills in a training classroom",
   },
   "women-empowerment": {
-    src: "/images/women-skill-training.jpeg",
-    alt: "Women practising sewing during a WBF skills session",
+    src: "/images/foundation/women-empowerment-group.jpg",
+    alt: "Women gathered together holding colourful cards at a community activity",
   },
   "disaster-response-humanitarian-relief": {
     src: "/images/profile-2025/covid-response.webp",

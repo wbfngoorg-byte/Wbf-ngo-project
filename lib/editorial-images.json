@@ -374,6 +374,11 @@
     "license": "https://www.pexels.com/license/",
     "pexelsId": 7345482
   },
+  "programme-women": {
+    "src": "/images/foundation/women-empowerment-group.jpg",
+    "alt": "Women gathered together holding colourful cards at a community activity",
+    "source": "User-provided photograph"
+  },
   "programme-skills": {
     "src": "/images/foundation/computer-training.png",
     "alt": "Participants practising computer skills in a training classroom",
