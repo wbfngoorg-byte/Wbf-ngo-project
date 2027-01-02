@@ -497,7 +497,6 @@ export function Header({ path }: { path: string }) {
                       aria-label={label + " links"}
                     >
                       <div className="masthead-mega-heading">
-                        <span>{label}</span>
                         <button
                           type="button"
                           aria-label="Close navigation dropdown"
