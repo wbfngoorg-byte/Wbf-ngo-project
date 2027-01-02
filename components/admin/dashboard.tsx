@@ -253,6 +253,7 @@ export function Admin({ section = "overview" }: { section?: string }) {
             .map(([key, label, Icon]) => (
               <a
                 className={section === key ? "active" : ""}
+                aria-current={section === key ? "page" : undefined}
                 key={key}
                 href={"/admin/" + (key === "overview" ? "" : key + "/")}
               >
@@ -304,9 +305,7 @@ export function Admin({ section = "overview" }: { section?: string }) {
           >
             {mobile ? <X /> : <Menu />}
           </button>
-          <span>
-            Workspace <span className="muted">/ {label}</span>
-          </span>
+          <span className="admin-breadcrumb">Workspace <span aria-hidden="true">/</span> <strong>{label}</strong></span>
           <label className="admin-tool-search">
             <Search size={17} />
             <input
@@ -316,7 +315,7 @@ export function Admin({ section = "overview" }: { section?: string }) {
               onChange={(event) => setToolSearch(event.target.value)}
             />
           </label>
-          <div>
+          <div className="admin-user">
             <span className="admin-avatar">{user.name[0]}</span>
             <span>
               {user.name}
@@ -329,12 +328,12 @@ export function Admin({ section = "overview" }: { section?: string }) {
             <div>
               <p className="eyebrow">
                 {section === "overview"
-                  ? "A CLEARER PICTURE"
+                  ? "FOUNDATION WORKSPACE"
                   : "WBF ADMINISTRATION"}
               </p>
               <h1>
                 {section === "overview"
-                  ? "Welcome back, " + user.name.split(" ")[0] + "."
+                  ? "Dashboard overview"
                   : label}
               </h1>
               <p>
@@ -412,6 +411,7 @@ export function Admin({ section = "overview" }: { section?: string }) {
           ) : section === "overview" ? (
             <>
               <div className="overview-controls">
+                <span className="admin-overview-caption">Activity summary</span>
                 <Field
                   label="Show activity since"
                   type="date"
@@ -462,6 +462,42 @@ export function Admin({ section = "overview" }: { section?: string }) {
                             <small>{note}</small>
                           </div>
                         ))}
+                    </div>
+
+                  </div>
+                  <div className="overview-grid">
+                    <div className="admin-card">
+                      <h2>Contributions over time</h2>
+                      <p className="muted">
+                        Verified test payment totals by month.
+                      </p>
+                      {data.chart?.length ? (
+                        <div className="bar-chart">
+                          {data.chart.map((c: any) => (
+                            <div key={c.month}>
+                              <span>{money(c.amount)}</span>
+                              <div
+                                style={{
+                                  height: Math.max(
+                                    10,
+                                    (c.amount /
+                                      Math.max(
+                                        ...data.chart.map((v: any) => v.amount),
+                                      )) *
+                                      160,
+                                  ),
+                                }}
+                              />
+                              <small>{c.month}</small>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <Empty
+                          title="Every contribution starts somewhere"
+                          text="The chart will populate when a test payment has been verified."
+                        />
+                      )}
                     </div>
                     <div className="admin-card admin-product-statistic">
                       <div className="admin-panel-heading">
@@ -516,42 +552,7 @@ export function Admin({ section = "overview" }: { section?: string }) {
                         </div>
                       )}
                     </div>
-                  </div>
-                  <div className="overview-grid">
-                    <div className="admin-card">
-                      <h2>Contributions over time</h2>
-                      <p className="muted">
-                        Verified test payment totals by month.
-                      </p>
-                      {data.chart?.length ? (
-                        <div className="bar-chart">
-                          {data.chart.map((c: any) => (
-                            <div key={c.month}>
-                              <span>{money(c.amount)}</span>
-                              <div
-                                style={{
-                                  height: Math.max(
-                                    10,
-                                    (c.amount /
-                                      Math.max(
-                                        ...data.chart.map((v: any) => v.amount),
-                                      )) *
-                                      160,
-                                  ),
-                                }}
-                              />
-                              <small>{c.month}</small>
-                            </div>
-                          ))}
-                        </div>
-                      ) : (
-                        <Empty
-                          title="Every contribution starts somewhere"
-                          text="The chart will populate when a test payment has been verified."
-                        />
-                      )}
-                    </div>
-                    <div className="admin-card">
+                    <div className="admin-card admin-attention-card">
                       <h2>Needs your attention</h2>
                       <div className="attention-item">
                         <span>Pending applications</span>
