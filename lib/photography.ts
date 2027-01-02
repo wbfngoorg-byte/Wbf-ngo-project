@@ -9,8 +9,8 @@ export const programPhotos: Record<
     alt: "Students attending a classroom training session",
   },
   "skills-upskilling": {
-    src: "/images/focus/youth-education.jpeg",
-    alt: "Participants developing practical skills at a WBF training centre",
+    src: "/images/foundation/computer-training.png",
+    alt: "Participants practising computer skills in a training classroom",
   },
   "women-empowerment": {
     src: "/images/women-skill-training.jpeg",

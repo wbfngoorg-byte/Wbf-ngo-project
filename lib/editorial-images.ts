@@ -71,6 +71,10 @@ const programmeBanners: Record<string, EditorialImageKey> = {
   "sustainable-development-goals": "programme-sustainability",
 };
 export function contentPhoto(entry: Pick<Entry, "kind" | "slug" | "image">) {
+  if (entry.kind === "program" && entry.slug === "skills-upskilling" &&
+    ["/images/focus/youth-education.jpeg", "/images/editorial/programme-skills.webp"].includes(entry.image)) {
+    return images["programme-skills"].src;
+  }
   if (!genericPhotos.has(entry.image)) return entry.image;
   if (entry.kind === "program") {
     const key = programmeBanners[entry.slug];

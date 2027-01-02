@@ -375,12 +375,9 @@
     "pexelsId": 7345482
   },
   "programme-skills": {
-    "src": "/images/editorial/programme-skills.webp",
-    "alt": "Hands practising needlework — illustrative photograph",
-    "source": "https://www.pexels.com/photo/11482132/",
-    "photographer": "Gabriel Frank",
-    "license": "https://www.pexels.com/license/",
-    "pexelsId": 11482132
+    "src": "/images/foundation/computer-training.png",
+    "alt": "Participants practising computer skills in a training classroom",
+    "source": "User-provided photograph"
   },
   "programme-enterprise": {
     "src": "/images/editorial/programme-enterprise.webp",
