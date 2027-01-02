@@ -7,7 +7,7 @@ export type EditorialImageKey = keyof typeof images;
 const bySource = new Map(Object.values(images).map((image) => [image.src, image]));
 
 const originalStockAlts: Record<string, string> = {
-  "/images/education.jpg": "Students learning together — illustrative photograph",
+  "/images/education.jpg": "Students attending a classroom training session",
   "/images/women.jpg": "A woman outdoors — illustrative photograph",
   "/images/health.jpg": "A healthcare professional holding a stethoscope — illustrative photograph",
   "/images/environment.jpg": "Forested hills in mist — illustrative photograph",
