@@ -10,43 +10,56 @@
 .people-hero {
   position: relative;
   isolation: isolate;
-  z-index: 1;
-  margin-bottom: -1px;
-  height: clamp(380px, 42.25vw, 760px);
+  min-height: 720px;
+  height: min(61vw, 900px);
+  margin: 16px;
   overflow: hidden;
-  background: #102a24;
+  border-radius: 32px;
+  background: #799482;
 }
-/* Bleed both layers past the edge to avoid a light seam at fractional sizes. */
 .people-hero-image {
   display: block;
   position: absolute;
-  inset: -1px;
-  z-index: -2;
+  inset: auto -1px -1px;
+  z-index: -3;
   width: calc(100% + 2px);
   max-width: none;
-  height: calc(100% + 2px);
+  height: 70%;
   object-fit: cover;
   object-position: center top;
+  mask-image: linear-gradient(to bottom, transparent, #000 48%);
 }
+.people-hero::before,
 .people-hero::after {
   content: "";
   position: absolute;
   inset: -1px;
+  pointer-events: none;
+}
+.people-hero::before {
+  z-index: -2;
+  background:
+    radial-gradient(ellipse at 0% 20%, #fff8d1aa, transparent 50%),
+    radial-gradient(ellipse at 100% 65%, #d9efb144, transparent 45%),
+    linear-gradient(180deg, #a6bca726 25%, transparent 55%, #152e2666);
+}
+.people-hero::after {
   z-index: -1;
-  background: linear-gradient(180deg, #041d19e6 0%, #071f2494 40%, #08191d26 70%, #031b1c80 100%);
+  background: linear-gradient(120deg, transparent 68%, #edf5df33 79%, transparent 88%);
 }
 .people-hero-copy {
-  padding: clamp(24px, 2vw, 40px) 24px 0;
+  position: relative;
+  padding: 30px 24px 0;
   text-align: center;
   color: #fff;
 }
 .glass-site #main-content .people-hero-kicker {
-  margin: 0 0 clamp(14px, 1.5vw, 24px);
-  color: #e0ece7;
-  font-size: clamp(9px, .7vw, 12px);
-  font-weight: 500;
+  margin: 0 0 30px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
   line-height: 1.6;
-  letter-spacing: .3em;
+  letter-spacing: .24em;
   text-transform: uppercase;
 }
 .glass-site #main-content .people-hero h1 {
@@ -58,19 +71,71 @@
 }
 .people-hero-prefix {
   display: block;
-  margin-bottom: clamp(12px, 1.7vw, 28px);
-  font-size: clamp(22px, 3vw, 52px);
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: .3em;
-  padding-left: .3em;
+  margin-bottom: 12px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(24px, 3vw, 44px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.02em;
 }
 .people-hero-word {
   display: block;
-  font-size: clamp(48px, 14.2vw, 250px);
-  font-weight: 850;
-  line-height: .94;
-  letter-spacing: -.055em;
+  font-size: clamp(150px, 27vw, 390px);
+  font-weight: 900;
+  line-height: .9;
+  letter-spacing: -.065em;
+  transform: scaleY(1.08);
+  transform-origin: center;
+}
+.glass-site #main-content .people-hero-description {
+  max-width: 440px;
+  margin: 28px auto 0;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: #345641c9;
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.5;
+  text-wrap: balance;
+  text-shadow: 0 1px 8px #173e2e55;
+}
+.people-hero-footer {
+  position: absolute;
+  bottom: 28px;
+  left: 32px;
+  right: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.people-hero-link,
+.people-hero-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 20px;
+  border: 1px solid #ffffff80;
+  border-radius: 100px;
+  background: #ffffffd9;
+  color: #173e2e;
+  font-size: 14px;
+  line-height: 1.3;
+  backdrop-filter: blur(12px);
+}
+.people-hero-link {
+  min-height: 48px;
+  font-weight: 700;
+}
+.people-hero-link:hover {
+  background: #fff;
+}
+.people-hero-note {
+  font-style: italic;
+}
+#people-directory {
+  scroll-margin-top: calc(var(--site-header-height, 160px) + 20px);
 }
 .people-intro {
   display: grid;
@@ -282,16 +347,43 @@
     grid-template-columns: 1fr;
   }
   .people-hero {
-    height: clamp(300px, 82vw, 460px);
+    min-height: 560px;
+    height: 145vw;
+    max-height: 680px;
+    margin: 10px;
+    border-radius: 24px;
   }
   .people-hero-copy {
-    padding: 28px 12px 0;
-  }
-  .people-hero-word {
-    font-size: 13.8vw;
+    padding: 26px 14px 0;
   }
   .glass-site #main-content .people-hero-kicker {
-    letter-spacing: .18em;
+    margin-bottom: 34px;
+    font-size: 8px;
+    letter-spacing: .16em;
+  }
+  .people-hero-word {
+    font-size: 33vw;
+  }
+  .glass-site #main-content .people-hero-description {
+    margin-top: 22px;
+    max-width: 280px;
+    font-size: 13px;
+  }
+  .people-hero-image {
+    height: 66%;
+    object-position: center bottom;
+  }
+  .people-hero-footer {
+    left: 16px;
+    right: 16px;
+    bottom: 18px;
+  }
+  .people-hero-link {
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+  .people-hero-note {
+    display: none;
   }
   .people-intro {
     grid-template-columns: 1fr;
