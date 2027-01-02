@@ -158,32 +158,36 @@
     max-width: none;
     max-height: calc(100dvh - var(--site-header-height, 220px) - 16px);
     overflow-y: auto;
-    padding: 24px max(40px, calc((100% - 1440px) / 2)) 48px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px max(40px, calc((100% - 1440px) / 2));
     border-inline: 0;
     border-radius: 0 0 24px 24px;
     animation: header-menu-reveal 160ms ease-out;
   }
   .glass-site .wbf-masthead .masthead-mega-heading {
-    margin-bottom: 12px;
-  }
-  .glass-site .wbf-masthead .masthead-mega-heading > span {
-    font-size: 13px;
-    letter-spacing: .08em;
-    text-transform: uppercase;
+    order: 2;
+    flex: 0 0 auto;
+    min-height: 0;
+    margin: 0;
   }
   .glass-site .wbf-masthead .masthead-mega-heading > button {
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
   }
   .glass-site .wbf-masthead .masthead-mega-links {
+    order: 1;
+    flex: 1 1 0;
+    min-width: 0;
     grid-template-columns: none;
     grid-template-rows: 1fr;
     grid-auto-flow: column;
-    grid-auto-columns: minmax(180px, 1fr);
-    gap: 16px;
+    grid-auto-columns: minmax(160px, 1fr);
+    gap: 12px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
-    padding-bottom: 10px;
+    padding-block: 4px;
     scroll-snap-type: x proximity;
     scrollbar-width: thin;
     scrollbar-color: #97b5a1 #edf4ef;
@@ -194,13 +198,14 @@
   }
   .glass-site .wbf-masthead.emerald-glass-header[data-scrolled] .masthead-mega-links > a {
     justify-content: space-between;
-    min-height: 56px;
-    padding: 16px 20px;
+    min-height: 48px;
+    padding: 8px 14px;
+    gap: 10px;
     border: 1px solid #ffffffd9;
-    border-radius: 16px;
-    font-size: 14px;
+    border-radius: 12px;
+    font-size: 13px;
     font-weight: 500;
-    line-height: 1.5;
+    line-height: 1.4;
     scroll-snap-align: start;
   }
   .glass-site .wbf-masthead .masthead-nav-label > button[aria-expanded="true"] > svg {
@@ -250,28 +255,5 @@
   }
   .glass-site .wbf-masthead.emerald-glass-header[data-scrolled] .masthead-mega {
     animation: none;
-  }
-}
-
-/* Keep the seven Get Involved shortcuts compact and easy to scan. */
-@media (min-width: 1101px) {
-  .glass-site .wbf-masthead.emerald-glass-header[data-scrolled] .masthead-mega[data-navigation="/get-involved/"] {
-    padding-top: 18px;
-    padding-bottom: 24px;
-  }
-  .glass-site .wbf-masthead .masthead-mega[data-navigation="/get-involved/"] .masthead-mega-links {
-    gap: 12px;
-  }
-  .glass-site .wbf-masthead.emerald-glass-header[data-scrolled] .masthead-mega[data-navigation="/get-involved/"] .masthead-mega-links > a {
-    min-height: 48px;
-    padding: 8px 14px;
-    gap: 10px;
-    border-radius: 12px;
-    font-size: 13px;
-    line-height: 1.4;
-  }
-  .glass-site .wbf-masthead .masthead-mega[data-navigation="/get-involved/"] .masthead-mega-links > a > svg {
-    width: 16px;
-    height: 16px;
   }
 }
