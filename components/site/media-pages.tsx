@@ -3,7 +3,7 @@ import { SiteLink } from "./site-link";
 
 import Link from "next/link";
 import { ArrowUpRight, MessageCircle } from "@/components/icons";
-import { mediaPages, type MediaTopic } from "@/lib/media-pages";
+import { mediaNavigationPages, mediaPages, type MediaTopic } from "@/lib/media-pages";
 import { PageHero, SectionTitle } from "./shared";
 import { ResourceNavigation } from "./resource-pages";
 
@@ -12,12 +12,12 @@ export function MediaOverview() {
     <>
       <PageHero
         title="Media"
-        description="Explore the foundation’s news, articles, photographs, videos and films. Choose a section to discover more."
+        description="Explore the foundation’s articles, photographs, videos and films. Choose a section to discover more."
         compact
       />
       <ResourceNavigation active="media" />
       <section className="section container governance-grid media-overview-grid" aria-label="Media sections">
-        {mediaPages.map(({ id, title, summary }, index) => (
+        {mediaNavigationPages.map(({ id, title, summary }, index) => (
           <article className="governance-card" key={id} aria-labelledby={`media-section-${id}`}>
             <span className="governance-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
             <h2 id={`media-section-${id}`}>{title}</h2>
@@ -68,7 +68,7 @@ export function MediaPoster({ topic }: { topic: MediaTopic }) {
       </section>
       <nav className="foundation-topic-nav" aria-label="Explore media">
         <div className="container">
-          {mediaPages.map((item) => (
+          {mediaNavigationPages.map((item) => (
             <SiteLink
               key={item.id}
               href={`/${item.id}/`}

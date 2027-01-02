@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { mediaPages } from "../../lib/media-pages";
+import { mediaNavigationPages, mediaPages } from "../../lib/media-pages";
 import type { Entry } from "../../lib/content";
 import { build } from "esbuild";
 
@@ -37,8 +37,8 @@ for (const width of [1440, 390, 768, 320]) {
         width - 1,
       );
       const nav = page.getByRole("navigation", { name: "Explore media" });
-      await expect(nav.getByRole("link")).toHaveCount(5);
-      await expect(
+      await expect(nav.getByRole("link")).toHaveCount(4);
+      if (topic.id !== "news") await expect(
         nav.getByRole("link", { name: topic.title, exact: true }),
       ).toHaveAttribute("aria-current", "page");
       await expect(page.locator(".media-topic-guide article")).toHaveCount(3);
@@ -82,7 +82,7 @@ test("Resources opens the Media overview and its collections, search and detail 
     await expect(page).toHaveURL(/\/media\/?$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Media");
     const overview = page.getByRole("region", { name: "Media sections" });
-    for (const topic of mediaPages)
+    for (const topic of mediaNavigationPages)
       await expect(
         overview.getByRole("link", { name: `Explore ${topic.title}`, exact: true }),
       ).toHaveAttribute("href", new RegExp(`^/${topic.id}/?$`));
@@ -237,6 +237,16 @@ test("gallery previews keep films separate and retain video source links", async
       await page.keyboard.press("Escape");
       await expect(archivePreview).not.toBeVisible();
       await page.getByRole("button", { name: "Published photos 1", exact: true }).click();
+    }
+    if (topic === "videos") {
+      await expect(page.locator(".video-collection-card")).toHaveCount(21);
+      await page.getByRole("button", { name: `Preview ${title}`, exact: true }).click();
+      const videoDialog = page.getByRole("dialog", { name: title });
+      await expect(videoDialog).toBeVisible();
+      await expect(videoDialog.getByRole("link", { name: "Watch at source" })).toHaveAttribute("href", source);
+      await videoDialog.getByRole("button", { name: "Close video preview" }).click();
+      await expect(videoDialog).toHaveCount(0);
+      continue;
     }
     await expect(page.locator(".gallery-grid > button")).toHaveCount(1);
     await page

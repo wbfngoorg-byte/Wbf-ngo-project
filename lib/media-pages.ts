@@ -90,7 +90,7 @@ export const mediaPages = [
       "Browse videos published by the foundation and follow their source links to watch the full content.",
     alt: "Illustration of a community video storyteller recording an artisan demonstrating a craft with a camera on a tripod",
     introduction:
-      "Select a video to read its description, then use “Watch at source” where a viewing link is available.",
+      "Explore moments from our community, education programmes and outreach drives. Choose a video to preview, then watch the full story on YouTube.",
     emptyTitle: "Videos will appear here",
     emptyText:
       "Videos will be available here once published by the foundation.",
@@ -139,6 +139,7 @@ export const mediaPages = [
   },
 ] as const;
 export type MediaTopic = (typeof mediaPages)[number]["id"];
-export const mediaLinks: [string, string][] = mediaPages.map(
+export const mediaNavigationPages = mediaPages.filter((page) => page.id !== "news");
+export const mediaLinks: [string, string][] = mediaNavigationPages.map(
   ({ title, id }) => [title, `/${id}/`],
 );

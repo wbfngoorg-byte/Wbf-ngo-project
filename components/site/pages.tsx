@@ -64,6 +64,7 @@ import { FoundationPoster } from "./foundation-pages";
 import { governancePages } from "@/lib/governance-pages";
 const ContactForm = dynamic(() => import("../forms/contact").then((module) => module.ContactForm));
 const PhotoGallery = dynamic(() => import("./photo-gallery").then((module) => module.PhotoGallery));
+const VideoGallery = dynamic(() => import("./video-gallery").then((module) => module.VideoGallery));
 const PartnerApplication = dynamic(() => import("../forms/partner-application").then((module) => module.PartnerApplication));
 const ApplicationForm = dynamic(() => import("../forms/application").then((module) => module.ApplicationForm));
 import {
@@ -1238,6 +1239,7 @@ export function Gallery({
       (!video || /^films?$/i.test(x.category.trim()) === films),
   );
   if (!video) return <PhotoGallery published={published} />;
+  if (!films) return <VideoGallery published={published} />;
   const items = published;
   return (
     <>
