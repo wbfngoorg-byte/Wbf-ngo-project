@@ -1,6 +1,6 @@
-export type City = { name: string; state: string; aliases?: string[] };
+export type City = { name: string; state: string; aliases?: string[]; region?: boolean };
 
-// Cities available in the location picker; this is not a list of WBF offices.
+// Cities and regions available in the picker; this is not a list of WBF offices.
 export const cities: City[] = [
   { name: "Agra", state: "Uttar Pradesh" },
   { name: "Ahmedabad", state: "Gujarat" },
@@ -12,7 +12,7 @@ export const cities: City[] = [
   { name: "Chennai", state: "Tamil Nadu", aliases: ["Madras"] },
   { name: "Coimbatore", state: "Tamil Nadu" },
   { name: "Dehradun", state: "Uttarakhand" },
-  { name: "Delhi", state: "Delhi", aliases: ["New Delhi"] },
+  { name: "New Delhi", state: "Delhi", aliases: ["Delhi"] },
   { name: "Faridabad", state: "Haryana" },
   { name: "Ghaziabad", state: "Uttar Pradesh" },
   { name: "Gurugram", state: "Haryana", aliases: ["Gurgaon"] },
@@ -21,6 +21,7 @@ export const cities: City[] = [
   { name: "Indore", state: "Madhya Pradesh" },
   { name: "Jaipur", state: "Rajasthan" },
   { name: "Jammu", state: "Jammu & Kashmir" },
+  { name: "Jammu & Kashmir", state: "Jammu & Kashmir", aliases: ["Jammu and Kashmir"], region: true },
   { name: "Jodhpur", state: "Rajasthan" },
   { name: "Kanpur", state: "Uttar Pradesh" },
   { name: "Kochi", state: "Kerala", aliases: ["Cochin"] },
@@ -42,16 +43,18 @@ export const cities: City[] = [
   { name: "Surat", state: "Gujarat" },
   { name: "Thiruvananthapuram", state: "Kerala", aliases: ["Trivandrum"] },
   { name: "Udaipur", state: "Rajasthan" },
+  { name: "Uttar Pradesh", state: "Uttar Pradesh", region: true },
   { name: "Vadodara", state: "Gujarat", aliases: ["Baroda"] },
   { name: "Varanasi", state: "Uttar Pradesh", aliases: ["Banaras"] },
   { name: "Visakhapatnam", state: "Andhra Pradesh", aliases: ["Vizag"] },
+  { name: "West Bengal", state: "West Bengal", region: true },
 ];
 export const popularCities = [
-  "Pune",
+  "New Delhi",
+  "Uttar Pradesh",
+  "Jammu & Kashmir",
+  "West Bengal",
   "Mumbai",
-  "Jaipur",
-  "Hyderabad",
-  "Delhi",
 ].map((name) => cities.find((city) => city.name === name)!);
 export function searchCities(query: string) {
   const value = query.trim().toLocaleLowerCase();
@@ -63,7 +66,10 @@ export function searchCities(query: string) {
 }
 export function matchesCity(location: string, city: City) {
   const terms = [city.name, ...(city.aliases || [])];
-  if (city.name === "Delhi")
+  if (city.region)
+    terms.push(...cities.filter((entry) => !entry.region && entry.state === city.state)
+      .flatMap((entry) => [entry.name, ...(entry.aliases || [])]));
+  if (city.name === "New Delhi")
     terms.push(
       "Khizrabad",
       "New Friends Colony",

@@ -34,8 +34,9 @@ export function LocationPicker() {
   const [showAll, setShowAll] = useState(false);
   useEffect(() => {
     try {
+      const saved = localStorage.getItem(storageKey);
       setSelected(
-        cities.find((city) => city.name === localStorage.getItem(storageKey)) ||
+        cities.find((city) => city.name === saved || city.aliases?.includes(saved || "")) ||
           null,
       );
     } catch {
@@ -92,7 +93,7 @@ export function LocationPicker() {
         <MapPin size={21} aria-hidden="true" />
         <span>
           <small>Location</small>
-          <strong>{selected?.name || "Select city"}</strong>
+          <strong>{selected?.name || "Select location"}</strong>
         </span>
         <ChevronDown size={15} aria-hidden="true" />
       </button>
@@ -150,7 +151,7 @@ export function LocationPicker() {
         </div>
         <h2 id="city-picker-title">Every connection starts somewhere.</h2>
         <p id="city-picker-description">
-          Choose your city to explore WBF activities and ways to get involved.
+          Choose your city or region to explore WBF activities and ways to get involved.
         </p>
         <form
           className="location-search"
@@ -160,13 +161,13 @@ export function LocationPicker() {
             else input.current?.focus();
           }}
           role="search"
-          aria-label="City search"
+          aria-label="Location search"
         >
           <Search size={22} aria-hidden="true" />
           <input
             ref={input}
-            aria-label="Search for your city"
-            placeholder="Search for your city"
+            aria-label="Search for your city or region"
+            placeholder="Search for your city or region"
             value={query}
             maxLength={80}
             onChange={(event) => {
@@ -178,7 +179,7 @@ export function LocationPicker() {
             <button
               className="location-clear"
               type="button"
-              aria-label="Clear city search"
+              aria-label="Clear location search"
               onClick={() => {
                 setQuery("");
                 input.current?.focus();
@@ -196,12 +197,12 @@ export function LocationPicker() {
             {query.trim()
               ? "Search results"
               : showAll
-                ? "All cities"
-                : "Popular cities"}
+                ? "All locations"
+                : "Popular locations"}
           </h3>
           <span aria-live="polite" role="status">
             {query.trim()
-              ? `${results.length} ${results.length === 1 ? "city" : "cities"} found`
+              ? `${results.length} ${results.length === 1 ? "location" : "locations"} found`
               : "Find your community"}
           </span>
         </div>
@@ -225,7 +226,6 @@ export function LocationPicker() {
                   </span>
                 )}
                 <span className="location-city-name">{city.name}</span>
-                <small>{city.state}</small>
                 {draft?.name === city.name && (
                   <Check
                     className="location-selected-check"
@@ -239,7 +239,7 @@ export function LocationPicker() {
         ) : (
           <div className="location-empty">
             <MapPin size={24} aria-hidden="true" />
-            <h3>No city found</h3>
+            <h3>No location found</h3>
             <p>
               Try another spelling, or <SiteLink href="/contact/">contact WBF</SiteLink> about
               getting involved in your area.
@@ -253,7 +253,7 @@ export function LocationPicker() {
             aria-expanded={showAll}
             onClick={() => setShowAll(!showAll)}
           >
-            {showAll ? "Show popular cities" : "View all cities"}
+            {showAll ? "Show popular locations" : "View all locations"}
             <ChevronDown size={18} className={showAll ? "is-expanded" : ""} />
           </button>
         )}
@@ -265,7 +265,7 @@ export function LocationPicker() {
           >
             <div className="location-detail-heading">
               <div>
-                <span>YOUR SELECTED CITY</span>
+                <span>YOUR SELECTED LOCATION</span>
                 <h3>{draft.name}</h3>
               </div>
               <button className="location-save" type="button" onClick={save}>
@@ -273,7 +273,7 @@ export function LocationPicker() {
                 <Check size={17} aria-hidden="true" />
               </button>
             </div>
-            {draft.name === "Delhi" && (
+            {draft.name === "New Delhi" && (
               <p className="location-office">
                 <MapPin size={18} aria-hidden="true" />
                 <span>
@@ -316,7 +316,7 @@ export function LocationPicker() {
           </section>
         )}
         <p className="location-note">
-          Your preferred city is saved on this device.
+          Your preferred location is saved on this device.
         </p>
       </dialog>
     </>

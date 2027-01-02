@@ -10,6 +10,7 @@ import { HappyInterns } from "./happy-interns";
 import { HomeImpactGallery } from "./home-impact-gallery";
 import { HomeNotice } from "./home-notice";
 import { HomeEvents } from "./home-events";
+import { CommunityTestimonials } from "./community-testimonials";
 import { TeamPartners } from "./team-partners";
 import {
   ButtonLink,
@@ -314,6 +315,9 @@ export function Home() {
 
       <HomeImpactGallery />
       <HappyInterns />
+      <section className="section container" aria-label="Community testimonials">
+        <CommunityTestimonials preview />
+      </section>
       <StoriesMotion />
       <section className="section container portal-stories">
         <SectionTitle

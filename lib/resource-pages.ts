@@ -106,21 +106,21 @@ export const resourcePages = [
   {
     id: "testimonials",
     title: "Testimonials",
-    headline: "Listen to experiences. Understand the context.",
+    headline: "Every voice has a story.",
     summary:
-      "Explore testimonials published by the foundation, with the descriptions and context provided alongside each account.",
+      "Hear from people who have connected, collaborated and shared moments with Well Being Foundation.",
     image: "/images/resources/testimonials.webp",
     alt: "Illustration of a community listening respectfully to a woman sharing an experience, with a volunteer taking notes",
     introduction:
-      "Read published accounts by opening the full story. Each experience reflects its own circumstances and perspective.",
+      "Reflections on the people, work and everyday moments at Well Being Foundation.",
     emptyTitle: "Community experiences, coming soon",
     emptyText:
       "Testimonials will appear here once they are published by the foundation. Contact the team if you would like to share an experience.",
     guideTitle: "Make space for individual voices.",
     points: [
       {
-        title: "Read the complete account",
-        text: "Open a testimonial to understand the experience as presented, including any background and context supplied with it.",
+        title: "Take time to listen",
+        text: "Explore the reviews and expand longer accounts to read more. Some reviews are presented as excerpts.",
       },
       {
         title: "Respect each perspective",

@@ -152,6 +152,8 @@ test("Resources opens the Media overview and its collections, search and detail 
 test("gallery previews keep films separate and retain video source links", async ({
   page,
 }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
   const entries = [
     {
       id: "photo",
@@ -198,7 +200,7 @@ test("gallery previews keep films separate and retain video source links", async
     write: false,
     format: "iife",
     platform: "browser",
-    define: { "process.env.NODE_ENV": '"production"' },
+    define: { "process.env": "{}", "process.env.NODE_ENV": '"production"' },
   });
   await page.route("**/__media-test/", (route) =>
     route.fulfill({
@@ -211,6 +213,7 @@ test("gallery previews keep films separate and retain video source links", async
   );
   await page.goto("/__media-test/");
   await page.addScriptTag({ content: bundle.outputFiles[0].text });
+  expect(errors).toEqual([]);
   for (const [topic, title, source] of [
     ["photos", "Community photograph", ""],
     ["videos", "Skills video", "https://example.org/watch/video"],
@@ -220,6 +223,21 @@ test("gallery previews keep films separate and retain video source links", async
       (topic) => (window as any).showCollection(topic),
       topic,
     );
+    if (topic === "photos") {
+      await expect(page.locator(".photo-archive-grid > button")).toHaveCount(24);
+      await page.getByRole("button", { name: "Facebook archive 1,288", exact: true }).click();
+      await page.getByRole("combobox", { name: "Gallery page" }).selectOption("54");
+      await expect(page.locator(".photo-archive-grid > button")).toHaveCount(16);
+      await page.getByRole("button", { name: "Open Archive image 1288", exact: true }).click();
+      const archivePreview = page.getByRole("dialog");
+      await expect(archivePreview).toBeVisible();
+      await expect(archivePreview.getByRole("button", { name: "Next image", exact: true })).toBeDisabled();
+      await archivePreview.getByRole("button", { name: "Previous image", exact: true }).click();
+      await expect(archivePreview.getByRole("heading")).toHaveText("Archive image 1287");
+      await page.keyboard.press("Escape");
+      await expect(archivePreview).not.toBeVisible();
+      await page.getByRole("button", { name: "Published photos 1", exact: true }).click();
+    }
     await expect(page.locator(".gallery-grid > button")).toHaveCount(1);
     await page
       .locator(".gallery-grid")
@@ -234,7 +252,7 @@ test("gallery previews keep films separate and retain video source links", async
       await expect(
         dialog.getByRole("link", { name: "Watch at source" }),
       ).toHaveAttribute("target", "_blank");
-    } else await expect(dialog.getByRole("link")).toHaveCount(0);
+    } else await expect(dialog.getByRole("link", { name: "Open original" })).toHaveAttribute("href", "/images/community.jpg");
     await dialog.getByRole("button", { name: "Close image" }).click();
     await expect(dialog).toHaveCount(0);
   }

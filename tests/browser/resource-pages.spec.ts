@@ -110,15 +110,16 @@ test("resource menu, published collections and existing policy links remain conn
     const collection = page.getByRole("region", {
       name: `${topic.title} collection`,
     });
-    if (!entries.length)
+    if (topic.id === "testimonials") {
+      await expect(collection.locator(".community-review")).toHaveCount(39);
+      await expect(collection.locator(".story-card")).toHaveCount(entries.length);
+    } else if (!entries.length)
       await expect(
         collection.getByRole("heading", { name: topic.emptyTitle }),
       ).toBeVisible();
     else
       await expect(
-        collection.locator(
-          topic.id === "testimonials" ? ".story-card" : ".document-card",
-        ),
+        collection.locator(".document-card"),
       ).toHaveCount(entries.length);
   }
   const sitemap = await (await request.get("/sitemap.xml")).text();

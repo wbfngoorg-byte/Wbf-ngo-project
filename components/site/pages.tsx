@@ -5,7 +5,7 @@ import { SiteLink } from "./site-link";
 import { editorialImages, editorialImageProps } from "@/lib/editorial-images";
 import { useState } from "react";
 import { CoreTeam } from "./core-team";
-import { ProfileContent, ProfileArchive, ProfilePublicationLink, ProfilePhotoCollection } from "./profile-content";
+import { ProfileContent, ProfileArchive, ProfilePublicationLink } from "./profile-content";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -36,6 +36,7 @@ import { eventPages, eventMatchesView, type EventTopic } from "@/lib/event-pages
 import { MediaPoster, MediaGuide } from "./media-pages";
 import { mediaPages, type MediaTopic } from "@/lib/media-pages";
 import { ResourcePoster, ResourceGuide } from "./resource-pages";
+import { CommunityTestimonials } from "./community-testimonials";
 import { resourcePages } from "@/lib/resource-pages";
 import { legacyDocumentByFilename, legacyDocumentForUrl, resolveDocumentHref } from "@/lib/legacy-documents";
 import { InvolvementPoster, InvolvementGuide } from "./involvement-pages";
@@ -62,6 +63,7 @@ import {
 import { FoundationPoster } from "./foundation-pages";
 import { governancePages } from "@/lib/governance-pages";
 const ContactForm = dynamic(() => import("../forms/contact").then((module) => module.ContactForm));
+const PhotoGallery = dynamic(() => import("./photo-gallery").then((module) => module.PhotoGallery));
 const PartnerApplication = dynamic(() => import("../forms/partner-application").then((module) => module.PartnerApplication));
 const ApplicationForm = dynamic(() => import("../forms/application").then((module) => module.ApplicationForm));
 import {
@@ -1133,7 +1135,7 @@ export function Resources({ page, sourcePage }: { page: string; sourcePage?: str
         compact
       />}
       <section className="section container" aria-label={resourcePage ? `${resourcePage.title} collection` : undefined}>
-        {resourcePage && <SectionTitle label={page === "testimonials" ? "PUBLISHED EXPERIENCES" : "PUBLISHED RECORDS"} title={resourcePage.title} description={resourcePage.introduction} />}
+        {resourcePage && page !== "testimonials" && <SectionTitle label="PUBLISHED RECORDS" title={resourcePage.title} description={resourcePage.introduction} />}
         {page === "resources" || page === "content" ? (
           <div className="resource-links">
             {resourceLinks.map(([title, text, href]) => (
@@ -1164,23 +1166,22 @@ export function Resources({ page, sourcePage }: { page: string; sourcePage?: str
               </Notice>
             )}
             {page === "testimonials" ? (
-              content.some(
-                (x) => x.kind === "post" && /^testimonials?$/i.test(x.category),
-              ) ? (
-                <StoryCards
-                  items={content.filter(
-                    (x) =>
-                      x.kind === "post" && /^testimonials?$/i.test(x.category),
-                  )}
-                />
-              ) : (
-                <Empty
-                  title={resourcePage?.emptyTitle || "Community experiences, coming soon"}
-                  text={resourcePage?.emptyText || "Testimonials will appear here once they are published by the foundation."}
-                  href="/contact/"
-                  label="Share your experience"
-                />
-              )
+              <>
+                <CommunityTestimonials />
+                {content.some(
+                  (x) => x.kind === "post" && /^testimonials?$/i.test(x.category),
+                ) && (
+                  <div className="community-review-stories">
+                    <SectionTitle label="COMMUNITY STORIES" title="More experiences from our community." />
+                    <StoryCards
+                      items={content.filter(
+                        (x) =>
+                          x.kind === "post" && /^testimonials?$/i.test(x.category),
+                      )}
+                    />
+                  </div>
+                )}
+              </>
             ) : page === "policies" ? (
               <>
                 <Notice>
@@ -1236,34 +1237,13 @@ export function Gallery({
       x.kind === (video ? "video" : "gallery") &&
       (!video || /^films?$/i.test(x.category.trim()) === films),
   );
-  const items = published.length
-    ? published
-    : video
-      ? []
-      : [
-          ["education", "Learning together"],
-          ["women", "Possibility and dignity"],
-          ["community", "Community connection"],
-          ["environment", "Our shared environment"],
-          ["hero", "A brighter tomorrow"],
-          ["volunteering", "Stronger together"],
-        ].map(
-          ([slug, title]) =>
-            ({
-              id: slug,
-              title,
-              image: "/images/" + slug + ".jpg",
-              summary:
-                "Illustrative stock photography. Not a documented WBF activity.",
-              data: {},
-            }) as Entry,
-        );
+  if (!video) return <PhotoGallery published={published} />;
+  const items = published;
   return (
     <>
       <MediaPoster topic={mediaTopic} />
       <section className="section container" aria-label={`${mediaPage.title} collection`}>
         <SectionTitle label="EXPLORE THE COLLECTION" title={mediaPage.title} description={mediaPage.introduction} />
-        {!video && !published.length && <p className="media-illustration-note">These introductory photographs are illustrative stock images, not documented WBF activities. Published gallery photographs will appear here when available.</p>}
         {items.length ? (
           <div className="gallery-grid">
             {items.map((p) => (
@@ -1286,7 +1266,6 @@ export function Gallery({
           />
         )}
       </section>
-      {!video && <ProfilePhotoCollection />}
       <MediaGuide topic={mediaTopic} />
       {active && (
         <div

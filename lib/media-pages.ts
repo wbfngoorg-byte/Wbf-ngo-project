@@ -63,7 +63,7 @@ export const mediaPages = [
       "A visual space for photographs, captions and the context behind the foundation’s published images.",
     alt: "Illustration of a woman photographer respectfully documenting a community arts and learning gathering",
     introduction:
-      "Select an image to open a larger preview and read its accompanying description.",
+      "Browse photographs and posters from the foundation’s collection. Select an image to take a closer look.",
     emptyTitle: "No images published yet",
     emptyText: "Photographs will appear here once published by the foundation.",
     guideTitle: "Look at the story around the image.",

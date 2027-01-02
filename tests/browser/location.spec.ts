@@ -12,23 +12,25 @@ test("location popup supports aliases, published local links and a remembered ci
     .getByRole("button", { name: "Choose location", exact: true })
     .click();
   const dialog = page.getByRole("dialog");
-  const search = dialog.getByRole("textbox", { name: "Search for your city" });
+  const search = dialog.getByRole("textbox", { name: "Search for your city or region" });
   await expect(search).toBeFocused();
-  await expect(dialog.locator(".location-city")).toHaveCount(5);
+  await expect(dialog.locator(".location-city-name")).toHaveText([
+    "New Delhi", "Uttar Pradesh", "Jammu & Kashmir", "West Bengal", "Mumbai",
+  ]);
   await search.fill("New Delhi");
   await dialog.getByRole("button", { name: "Search", exact: true }).click();
   await expect(
-    dialog.getByRole("region", { name: "WBF in Delhi" }),
+    dialog.getByRole("region", { name: "WBF in New Delhi" }),
   ).toBeVisible();
   await expect(dialog.locator(".location-office")).toContainText("Khizrabad");
   const activity = dialog.locator(".location-activities a").first();
   await expect(activity).toBeVisible();
   const href = await activity.getAttribute("href");
-  expect(href).toMatch(/^\/(events|careers)\/[^/]+\/$/);
-  await dialog.getByRole("button", { name: "Use Delhi", exact: true }).click();
+  expect(href).toMatch(/^\/(events|careers)\/[^/]+\/?$/);
+  await dialog.getByRole("button", { name: "Use New Delhi", exact: true }).click();
   await expect(dialog).not.toBeVisible();
   const trigger = page.getByRole("button", {
-    name: "Change location: Delhi",
+    name: "Change location: New Delhi",
     exact: true,
   });
   await expect(trigger).toBeFocused();
@@ -51,16 +53,16 @@ test("city search handles all cities, aliases, empty results and locations witho
 }) => {
   await page.getByRole("button", { name: "Choose location" }).click();
   const dialog = page.getByRole("dialog");
-  await dialog.getByRole("button", { name: "View all cities" }).click();
+  await dialog.getByRole("button", { name: "View all locations" }).click();
   expect(await dialog.locator(".location-city").count()).toBeGreaterThan(40);
-  const search = dialog.getByRole("textbox", { name: "Search for your city" });
+  const search = dialog.getByRole("textbox", { name: "Search for your city or region" });
   await search.fill("Bangalore");
   await expect(dialog.locator(".location-city")).toHaveCount(1);
   await expect(dialog.locator(".location-city")).toContainText("Bengaluru");
   await search.fill("Not a real city xyz");
-  await expect(dialog.getByRole("status")).toHaveText("0 cities found");
+  await expect(dialog.getByRole("status")).toHaveText("0 locations found");
   await expect(
-    dialog.getByRole("heading", { name: "No city found" }),
+    dialog.getByRole("heading", { name: "No location found" }),
   ).toBeVisible();
   await search.fill("Mumbai");
   await dialog.getByRole("button", { name: "Search", exact: true }).click();
@@ -68,7 +70,7 @@ test("city search handles all cities, aliases, empty results and locations witho
     dialog.getByRole("region", { name: "WBF in Mumbai" }),
   ).toContainText("No local activities are listed here yet");
   await expect(dialog.locator(".location-office")).toHaveCount(0);
-  await dialog.getByRole("button", { name: "Clear city search" }).click();
+  await dialog.getByRole("button", { name: "Clear location search" }).click();
   await expect(search).toHaveValue("");
   await expect(search).toBeFocused();
 });
@@ -112,14 +114,16 @@ test("header and city selection fit narrow screens, and a long city name stays c
   for (const width of [320, 390, 768, 901, 1024, 1440]) {
     await page.setViewportSize({ width, height: 850 });
     await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
     const trigger = page.locator(".masthead-location");
+    await expect(trigger).toBeVisible();
     const box = await trigger.boundingBox();
     expect(box!.x).toBeGreaterThanOrEqual(0);
     expect(box!.x + box!.width).toBeLessThanOrEqual(width + 1);
     await trigger.click();
     const dialog = page.getByRole("dialog");
     const search = dialog.getByRole("textbox", {
-      name: "Search for your city",
+      name: "Search for your city or region",
     });
     expect(
       await search.evaluate((e) => parseFloat(getComputedStyle(e).fontSize)),
@@ -177,18 +181,18 @@ test("location selection still works when browser storage is unavailable", async
     .click();
   const dialog = page.getByRole("dialog");
   await dialog
-    .getByRole("button", { name: "Pune Maharashtra", exact: true })
+    .getByRole("button", { name: "New Delhi", exact: true })
     .click();
-  await dialog.getByRole("button", { name: "Use Pune", exact: true }).click();
+  await dialog.getByRole("button", { name: "Use New Delhi", exact: true }).click();
   await expect(dialog).not.toBeVisible();
   await page
-    .getByRole("button", { name: "Change location: Pune", exact: true })
+    .getByRole("button", { name: "Change location: New Delhi", exact: true })
     .click();
   await dialog
-    .getByRole("button", { name: "Mumbai Maharashtra", exact: true })
+    .getByRole("button", { name: "Mumbai", exact: true })
     .click();
   await page.keyboard.press("Escape");
   await expect(
-    page.getByRole("button", { name: "Change location: Pune", exact: true }),
+    page.getByRole("button", { name: "Change location: New Delhi", exact: true }),
   ).toBeVisible();
 });
