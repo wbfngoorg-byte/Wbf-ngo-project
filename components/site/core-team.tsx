@@ -107,19 +107,9 @@ export function CoreTeam() {
         <div className="people-hero-copy">
           <p className="people-hero-kicker">Well Being Foundation · Our People</p>
           <h1 id="core-team-title">
-            <span className="people-hero-prefix">We are the</span>
-            <span className="people-hero-word">Team</span>
+            <span className="people-hero-prefix">Built on</span>
+            <span className="people-hero-word">Teamwork</span>
           </h1>
-          <p className="people-hero-description">
-            Different strengths. One shared purpose. Meet the people turning
-            care into action for our communities.
-          </p>
-        </div>
-        <div className="people-hero-footer">
-          <a href="#people-directory" className="people-hero-link">
-            Meet our people <ArrowRight size={20} aria-hidden="true" />
-          </a>
-          <span className="people-hero-note">Together, we make a difference.</span>
         </div>
       </section>
       <div className="people-width">
@@ -132,7 +122,6 @@ export function CoreTeam() {
         </section>
 
         <section
-          id="people-directory"
           className="core-team-directory people-leadership"
           aria-label="Leadership team"
         >
