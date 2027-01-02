@@ -21,13 +21,13 @@ test("old PDF URLs serve recovered files or offer a document request", async ({ 
   expect(unknown.status()).toBe(404);
   const oldViewer = await request.get("/document?file=/uploads/documents/CSR-1.pdf", { maxRedirects: 0 });
   expect(oldViewer.status()).toBe(307);
-  expect(oldViewer.headers().location).toContain("/contact/?document=CSR-1.pdf");
+  expect(oldViewer.headers().location).toBe("/documents/registrations/csr-approval.pdf");
   const foreignViewer = await request.get("/document?file=https://example.com/uploads/documents/CSR-1.pdf", { maxRedirects: 0 });
   expect(foreignViewer.status()).toBe(404);
 });
 
 for (const width of [390, 1440]) {
-  test(`certificate and license links explain missing PDFs at ${width}px`, async ({ page }) => {
+  test(`certificate and license links open published PDFs at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/certificates/");
     for (const name of ["12A", "80G"]) {
@@ -36,11 +36,11 @@ for (const width of [390, 1440]) {
       await expect(card).toContainText("Open document");
       await expect(card).not.toContainText("unavailable");
     }
-    const csr = page.locator(".document-card").filter({ hasText: "CSR /1" });
-    await expect(csr).toContainText("Request document");
-    await csr.click();
-    await expect(page.getByText("the PDF is currently unavailable online.", { exact: false })).toBeVisible();
-    await expect(page.getByRole("textbox", { name: "Subject", exact: true })).toHaveValue("Document request: CSR-1 registration");
+    const csr = page.locator(".document-card").filter({ hasText: "CSR-1" });
+    await expect(csr).toHaveAttribute("href", "/documents/registrations/csr-approval.pdf");
+    await expect(csr).toHaveAttribute("target", "_blank");
+    await expect(csr).toContainText("Open document");
+    await expect(csr).not.toContainText("unavailable");
     await page.goto("/license/");
     const gst = page.locator(".document-card").filter({ hasText: "GST registration" });
     await expect(gst).toHaveAttribute("href", "/documents/registrations/gst-registration.pdf");

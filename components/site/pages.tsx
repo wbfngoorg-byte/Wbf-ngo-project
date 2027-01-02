@@ -1030,7 +1030,7 @@ export function Resources({ page, sourcePage }: { page: string; sourcePage?: str
     const certificates = [
       { title: "12A", pattern: /\b12A\b/i },
       { title: "80G", pattern: /\b80G\b/i },
-      { title: "CSR /1", pattern: /\bCSR\b/i },
+      { title: "CSR-1", pattern: /\bCSR\b/i },
       { title: "ISO certificate", pattern: /\bISO\b/i },
     ];
     docs = certificates.flatMap(({ title, pattern }) => {
