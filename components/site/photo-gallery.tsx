@@ -5,7 +5,6 @@ import { ArrowLeft, ArrowRight, Download, Search, X } from "@/components/icons";
 import type { Entry } from "@/lib/content";
 import { lockPageScroll } from "@/lib/scroll-lock";
 import { MediaGuide, MediaPoster } from "./media-pages";
-import { ProfilePhotoCollection } from "./profile-content";
 import { SiteLink } from "./site-link";
 import { SectionTitle } from "./shared";
 
@@ -42,9 +41,7 @@ export function PhotoGallery({ published }: { published: Entry[] }) {
     }));
   const archiveCount = photos.filter((photo) => photo.archive).length;
   const filtered = photos.filter(
-    (photo) =>
-      collection === "all" ||
-      !photo.archive,
+    (photo) => collection === "all" || !photo.archive,
   );
   const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
   const currentPage = Math.min(page, pageCount);
@@ -100,32 +97,34 @@ export function PhotoGallery({ published }: { published: Entry[] }) {
           title="Image Gallery"
           description="Browse photographs and posters from the foundation’s collection. Select an image to take a closer look."
         />
-        <div className="photo-archive-toolbar">
-          <div
-            className="photo-archive-filters"
-            role="group"
-            aria-label="Image collections"
-          >
-            {collections.map(({ value, label, count }) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={collection === value}
-                onClick={() => {
-                  setCollection(value);
-                  setPage(1);
-                }}
-              >
-                {label} <span>{count.toLocaleString("en-IN")}</span>
-              </button>
-            ))}
+        {photos.length > 0 && (
+          <div className="photo-archive-toolbar">
+            <div
+              className="photo-archive-filters"
+              role="group"
+              aria-label="Image collections"
+            >
+              {collections.map(({ value, label, count }) => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={collection === value}
+                  onClick={() => {
+                    setCollection(value);
+                    setPage(1);
+                  }}
+                >
+                  {label} <span>{count.toLocaleString("en-IN")}</span>
+                </button>
+              ))}
+            </div>
+            <p role="status">
+              Showing {filtered.length ? start + 1 : 0}–
+              {Math.min(start + pageSize, filtered.length)} of{" "}
+              {filtered.length.toLocaleString("en-IN")} images
+            </p>
           </div>
-          <p role="status">
-            Showing {filtered.length ? start + 1 : 0}–
-            {Math.min(start + pageSize, filtered.length)} of{" "}
-            {filtered.length.toLocaleString("en-IN")} images
-          </p>
-        </div>
+        )}
         <div
           ref={grid}
           className="gallery-grid photo-archive-grid"
@@ -155,39 +154,40 @@ export function PhotoGallery({ published }: { published: Entry[] }) {
           ))}
         </div>
         {!filtered.length && <p>No images in this collection yet.</p>}
-        <nav className="photo-archive-pagination" aria-label="Gallery pages">
-          <button
-            type="button"
-            onClick={() => changePage(currentPage - 1)}
-            disabled={currentPage === 1}
-          >
-            <ArrowLeft size={18} aria-hidden="true" /> Previous
-          </button>
-          <label>
-            Page{" "}
-            <select
-              aria-label="Gallery page"
-              value={currentPage}
-              onChange={(event) => changePage(Number(event.target.value))}
+        {filtered.length > pageSize && (
+          <nav className="photo-archive-pagination" aria-label="Gallery pages">
+            <button
+              type="button"
+              onClick={() => changePage(currentPage - 1)}
+              disabled={currentPage === 1}
             >
-              {Array.from({ length: pageCount }, (_, index) => (
-                <option key={index + 1} value={index + 1}>
-                  {index + 1}
-                </option>
-              ))}
-            </select>{" "}
-            of {pageCount}
-          </label>
-          <button
-            type="button"
-            onClick={() => changePage(currentPage + 1)}
-            disabled={currentPage === pageCount}
-          >
-            Next <ArrowRight size={18} aria-hidden="true" />
-          </button>
-        </nav>
+              <ArrowLeft size={18} aria-hidden="true" /> Previous
+            </button>
+            <label>
+              Page{" "}
+              <select
+                aria-label="Gallery page"
+                value={currentPage}
+                onChange={(event) => changePage(Number(event.target.value))}
+              >
+                {Array.from({ length: pageCount }, (_, index) => (
+                  <option key={index + 1} value={index + 1}>
+                    {index + 1}
+                  </option>
+                ))}
+              </select>{" "}
+              of {pageCount}
+            </label>
+            <button
+              type="button"
+              onClick={() => changePage(currentPage + 1)}
+              disabled={currentPage === pageCount}
+            >
+              Next <ArrowRight size={18} aria-hidden="true" />
+            </button>
+          </nav>
+        )}
       </section>
-      <ProfilePhotoCollection />
       <MediaGuide topic="photos" />
       <dialog
         ref={dialog}

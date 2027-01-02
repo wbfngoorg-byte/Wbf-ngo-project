@@ -17,3 +17,7 @@ node scripts/import-gallery.mjs         # should report pending: 0
 ```
 
 Do not add this command to the build or seed step. Imported media files already ship in `public/`; admin uploads use the existing signed storage upload flow. The manifests remain import provenance, not runtime gallery content.
+
+## User-requested gallery clearing (2 January 2027)
+
+All Image Gallery records were removed using the existing archive/delete behavior: 1,285 active photos were archived, alongside five already archived records. There are no active photo entries. Keep these records archived; their stable keys prevent seed/import reruns from restoring deleted photos. The static “Activities in pictures” block was also removed from the Image Gallery. New photos can still be added through admin when requested.

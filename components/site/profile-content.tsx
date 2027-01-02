@@ -385,35 +385,3 @@ export function ProfileArchive({ initialPage }: { initialPage?: string }) {
     </>
   );
 }
-
-export function ProfilePhotoCollection() {
-  const photos = profileSections.filter((section) => section.image);
-  return (
-    <section
-      className="section container profile-photo-collection"
-      aria-labelledby="profile-photos-title"
-    >
-      <h2 id="profile-photos-title">Activities in pictures.</h2>
-      <div className="profile-programme-grid">
-        {photos.map((item) => (
-          <SiteLink
-            className="profile-programme-card"
-            key={item.id}
-            href={`/${item.routes[0]}/#profile-${item.id}`}
-          >
-            <img
-              src={`/images/profile-2025/${item.image}.webp`}
-              alt={item.alt}
-              loading="lazy"
-              width={600}
-              height={400}
-            />
-            <div>
-              <h3>{item.title}</h3>
-            </div>
-          </SiteLink>
-        ))}
-      </div>
-    </section>
-  );
-}
