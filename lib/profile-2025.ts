@@ -217,8 +217,8 @@ export const profileSections: ProfileSection[] = [
       "Spoken English",
       "Personality development classes",
     ],
-    image: "education",
-    alt: "Before-and-after classroom montage for Open Pathshala",
+    image: "open-pathshala-children",
+    alt: "Children holding yellow Well Being Foundation learning booklets in a community classroom",
     note: "100 learning spaces and 5,000 children are planned targets, not confirmed completed reach.",
   },
   {
