@@ -44,7 +44,7 @@ export function PhotoGallery({ published }: { published: Entry[] }) {
   const filtered = photos.filter(
     (photo) =>
       collection === "all" ||
-      (collection === "archive" ? photo.archive : !photo.archive),
+      !photo.archive,
   );
   const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
   const currentPage = Math.min(page, pageCount);
@@ -54,7 +54,6 @@ export function PhotoGallery({ published }: { published: Entry[] }) {
   const isOpen = !!active;
   const collections = [
     { value: "all", label: "All images", count: photos.length },
-    { value: "archive", label: "Facebook archive", count: archiveCount },
     ...(photos.length > archiveCount
       ? [
           {

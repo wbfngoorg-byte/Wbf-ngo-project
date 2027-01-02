@@ -232,13 +232,13 @@ test("gallery previews keep films separate and retain video source links", async
     );
     if (topic === "photos") {
       await expect(page.locator(".photo-archive-grid > button")).toHaveCount(24);
-      await page.getByRole("button", { name: "Facebook archive 1,288", exact: true }).click();
+      await expect(page.getByRole("button", { name: /Facebook archive/ })).toHaveCount(0);
       await page.getByRole("combobox", { name: "Gallery page" }).selectOption("54");
-      await expect(page.locator(".photo-archive-grid > button")).toHaveCount(16);
+      await expect(page.locator(".photo-archive-grid > button")).toHaveCount(17);
       await page.getByRole("button", { name: "Open Archive image 1288", exact: true }).click();
       const archivePreview = page.getByRole("dialog");
       await expect(archivePreview).toBeVisible();
-      await expect(archivePreview.getByRole("button", { name: "Next image", exact: true })).toBeDisabled();
+      await expect(archivePreview.getByRole("button", { name: "Next image", exact: true })).toBeEnabled();
       await archivePreview.getByRole("button", { name: "Previous image", exact: true }).click();
       await expect(archivePreview.getByRole("heading")).toHaveText("Archive image 1287");
       await page.keyboard.press("Escape");
