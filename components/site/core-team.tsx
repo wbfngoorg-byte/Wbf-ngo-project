@@ -108,9 +108,9 @@ export function CoreTeam() {
           <figure className="people-hero-photo">
             <img
               src="/images/team-reference/team-banner.jpeg"
-              alt="Well Being Foundation team holding the organization banner"
-              width={1152}
-              height={864}
+              alt="Well Being Foundation team at the Celebrating Womanhood event"
+              width={1136}
+              height={638}
               fetchPriority="high"
             />
           </figure>
