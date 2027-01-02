@@ -95,25 +95,30 @@ export function CoreTeam() {
 
   return (
     <div className="core-team-page people-reference-page">
+      <section className="people-hero" aria-labelledby="core-team-title">
+        <img
+          className="people-hero-image"
+          src="/images/team-reference/team-banner.jpeg"
+          alt="Well Being Foundation team at the Celebrating Womanhood event"
+          width={1136}
+          height={638}
+          fetchPriority="high"
+        />
+        <div className="people-hero-copy">
+          <p className="people-hero-kicker">Well Being Foundation · Our People</p>
+          <h1 id="core-team-title">
+            <span className="people-hero-prefix">Built on</span>
+            <span className="people-hero-word">Teamwork</span>
+          </h1>
+        </div>
+      </section>
       <div className="people-width">
-        <section className="people-hero" aria-labelledby="core-team-title">
-          <div className="people-hero-copy">
-            <p className="people-eyebrow">Leadership</p>
-            <h1 id="core-team-title">{foundationPages.people.title}</h1>
-            <p className="people-lede">
-              {foundationPages.people.description} Together, our team connects
-              community programmes, partnerships and everyday support.
-            </p>
-          </div>
-          <figure className="people-hero-photo">
-            <img
-              src="/images/team-reference/team-banner.jpeg"
-              alt="Well Being Foundation team at the Celebrating Womanhood event"
-              width={1136}
-              height={638}
-              fetchPriority="high"
-            />
-          </figure>
+        <section className="people-intro" aria-labelledby="people-intro-title">
+          <h2 id="people-intro-title">{foundationPages.people.title}</h2>
+          <p>
+            {foundationPages.people.description} Together, our team connects
+            community programmes, partnerships and everyday support.
+          </p>
         </section>
 
         <section
