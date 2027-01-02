@@ -112,7 +112,7 @@ export const involvementPages = [
   },
   {
     id: "rfps-and-announcements",
-    title: "Announcements",
+    title: "Tenders & Procurement",
     headline: "Open notices. Clear next steps.",
     summary:
       "Browse notices and announcements published by the foundation.",

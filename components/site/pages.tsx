@@ -673,7 +673,7 @@ export function Listings({
             : kind === "job"
               ? "Meaningful work starts with you."
               : announcements
-                ? "Announcements"
+                ? "Tenders & Procurement"
                 : news
                   ? "News"
                   : "Blogs"
