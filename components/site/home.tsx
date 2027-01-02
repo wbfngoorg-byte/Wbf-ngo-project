@@ -2,7 +2,7 @@
 import { SiteLink } from "./site-link";
 
 import { useEffect, useState } from "react";
-import { ArrowRight, ArrowUpRight } from "@/components/icons";
+import { ArrowRight, ArrowUpRight, CalendarDays } from "@/components/icons";
 import { useSite } from "./context";
 import { FocusCarousel } from "./focus-carousel";
 import { StoriesMotion } from "./stories-motion";
@@ -272,6 +272,17 @@ export function Home() {
           description="Practical work that connects learning, well-being, rights and the environment."
         />
         <FocusCarousel><ProgramGrid items={programs} photographic /></FocusCarousel>
+      </section>
+
+      <section className="section container home-appointment" aria-labelledby="home-appointment-title">
+        <div className="home-appointment-card">
+          <span className="home-appointment-icon" aria-hidden="true"><CalendarDays size={25} /></span>
+          <div className="home-appointment-copy">
+            <h2 id="home-appointment-title">Meet the WBF team.</h2>
+            <p>Book a conversation about volunteering, partnerships or our programmes.</p>
+          </div>
+          <ButtonLink href="/appointment/#appointment-form">Book an appointment</ButtonLink>
+        </div>
       </section>
 
       <section className="portal-account-band">

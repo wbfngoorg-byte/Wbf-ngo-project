@@ -531,3 +531,5 @@
     height: 42px;
   }
 }
+
+.booking-card { scroll-margin-top: calc(var(--site-header-height, 160px) + 20px); }

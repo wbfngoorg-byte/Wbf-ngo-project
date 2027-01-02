@@ -29,6 +29,15 @@ export function AppointmentPage() {
   const [time, setTime] = useState("");
   const [bounds, setBounds] = useState({ min: "", max: "" });
   const result = useRef<HTMLDivElement>(null);
+  const formSection = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (window.location.hash !== "#appointment-form") return;
+    // The form can mount after Next's initial hash-scroll attempt.
+    const frame = window.requestAnimationFrame(() => {
+      formSection.current?.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
   useEffect(() => {
     setBounds({
       min: appointmentLocalTime(new Date().toISOString()).slice(0, 10),
@@ -148,6 +157,8 @@ export function AppointmentPage() {
             </a>
           </section>
           <section
+            id="appointment-form"
+            ref={formSection}
             className="booking-card"
             aria-labelledby="booking-form-heading"
           >

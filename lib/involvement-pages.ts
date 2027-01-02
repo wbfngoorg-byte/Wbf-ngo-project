@@ -157,12 +157,6 @@ export const involvementOpportunities = [
     icon: involvementIcons[id],
   })),
   {
-    title: "Appointment",
-    href: "/appointment/",
-    summary: "Request a meeting with the foundation to discuss your interests and next steps.",
-    icon: "calendar" as const,
-  },
-  {
     title: "Partner with us",
     href: "/csr-partnerships/",
     summary: "Explore a thoughtful collaboration with your organization.",
