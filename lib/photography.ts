@@ -21,28 +21,28 @@ export const programPhotos: Record<
     alt: "Documentary photographs of WBF humanitarian support during COVID-19",
   },
   entrepreneurship: {
-    src: "/images/profile-2025/women-enterprise.webp",
-    alt: "Women taking part in a WBF enterprise activity",
+    src: "/images/foundation/entrepreneurship-community.jpg",
+    alt: "Community members gathered beside a display of handcrafted products",
   },
   "health-hygiene": {
-    src: "/images/focus/community-healthcare.jpeg",
-    alt: "Healthcare professionals assisting a visitor at a community health camp",
+    src: "/images/foundation/health-camp-2023.jpg",
+    alt: "Healthcare professionals and community members at the Health Mela 2023 camp",
   },
   "legal-aid-human-rights": {
-    src: "/images/profile-2025/legal-awareness.webp",
-    alt: "Participants at a community legal-awareness meeting",
+    src: "/images/profile-2025/self-defence.webp",
+    alt: "Community representatives and police officers at a Police Public Coordination Meeting",
   },
   environment: {
-    src: "/images/profile-2025/tree-plantation.webp",
-    alt: "Community members planting a sapling",
+    src: "/images/foundation/environment-community.jpg",
+    alt: "Community members gathered outdoors among trees in a park",
   },
   sports: {
     src: "/images/focus/IMG_5870-3-1024x768.jpeg",
     alt: "A coach speaking with participants at a sports session",
   },
   "art-culture-heritage": {
-    src: "/images/focus/ways4.jpg",
-    alt: "Children sharing drawings at a community art activity",
+    src: "/images/foundation/art-culture-community.jpg",
+    alt: "Community members and volunteers gathered for a session in a classroom",
   },
   "sustainable-development-goals": {
     src: "/images/focus/from-local-to.jpeg",

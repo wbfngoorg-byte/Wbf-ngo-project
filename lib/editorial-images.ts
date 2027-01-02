@@ -18,7 +18,7 @@ export function editorialAlt(src: string) {
 
 // Responsive variants share one composition; they are not separate gallery photos.
 export function editorialImageProps(src: string, sizes = "(max-width: 700px) 100vw, 50vw") {
-  if (!bySource.has(src) || !src.endsWith(".webp")) return {};
+  if (!bySource.has(src) || !src.startsWith("/images/editorial/") || !src.endsWith(".webp")) return {};
   return {
     srcSet: `${src.replace(/\.webp$/, "-640.webp")} 640w, ${src} 1440w`,
     sizes,
@@ -64,6 +64,8 @@ const entryImages: Record<string, EditorialImageKey> = {
 const programmeBanners: Record<string, EditorialImageKey> = {
   "skills-upskilling": "programme-skills",
   "women-empowerment": "programme-women",
+  "health-hygiene": "programme-health",
+  environment: "programme-environment",
   entrepreneurship: "programme-enterprise",
   "art-culture-heritage": "programme-art",
   "legal-aid-human-rights": "programme-legal",
@@ -79,6 +81,30 @@ export function contentPhoto(entry: Pick<Entry, "kind" | "slug" | "image">) {
   if (entry.kind === "program" && entry.slug === "women-empowerment" &&
     entry.image === "/images/women-skill-training.jpeg") {
     return images["programme-women"].src;
+  }
+  if (entry.kind === "program" && entry.slug === "entrepreneurship" &&
+    ["/images/women-skill-training.jpeg", "/images/profile-2025/women-enterprise.webp", "/images/editorial/programme-enterprise.webp"].includes(entry.image)) {
+    return images["programme-enterprise"].src;
+  }
+  if (entry.kind === "program" && entry.slug === "health-hygiene" &&
+    entry.image === "/images/focus/community-healthcare.jpeg") {
+    return images["programme-health"].src;
+  }
+  if (entry.kind === "program" && entry.slug === "art-culture-heritage" &&
+    ["/images/focus/ways4.jpg", "/images/focus/youth-education.jpeg", "/images/editorial/programme-art.webp"].includes(entry.image)) {
+    return images["programme-art"].src;
+  }
+  if (entry.kind === "program" && entry.slug === "environment" &&
+    entry.image === "/images/profile-2025/tree-plantation.webp") {
+    return images["programme-environment"].src;
+  }
+  if (entry.kind === "program" && entry.slug === "sports" &&
+    ["/images/focus/youth-education.jpeg", "/images/editorial/programme-sports.webp"].includes(entry.image)) {
+    return images["programme-sports"].src;
+  }
+  if (entry.kind === "program" && entry.slug === "legal-aid-human-rights" &&
+    ["/images/profile-2025/legal-awareness.webp", "/images/editorial/programme-legal.webp"].includes(entry.image)) {
+    return images["programme-legal"].src;
   }
   if (!genericPhotos.has(entry.image)) return entry.image;
   if (entry.kind === "program") {

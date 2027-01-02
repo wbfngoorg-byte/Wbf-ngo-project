@@ -232,7 +232,10 @@ export function ProgramGrid({
         "program-grid " + (split ? "work-focus-grid" : "focus-photo-grid")
       }
     >
-      {items.slice(0, limit).map((p, i) => (
+      {items
+        .filter((item) => item.slug !== "disaster-response-humanitarian-relief")
+        .slice(0, limit)
+        .map((p, i) => (
         <SiteLink
           data-program-card
           className={
