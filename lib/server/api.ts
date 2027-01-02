@@ -1073,7 +1073,7 @@ async function admin(db: Database, req: Request, path: string, url: URL) {
           );
       }
       const values = [
-        clean(b.title, 200),
+        clean(b.title || (kind === "gallery" ? "Gallery photo" : kind === "video" ? "Community video" : ""), 200),
         String(b.summary || "").slice(0, 1200),
         String(b.body || "").slice(0, 40000),
         safeUrl(b.image),

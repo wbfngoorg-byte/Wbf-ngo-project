@@ -45,6 +45,8 @@ export function Home() {
   const [pathway, setPathway] = useState(pathways[0].value);
   const [bannerIndex, setBannerIndex] = useState(0);
   useEffect(() => {
+    // Open the phone layout on the portrait shown in the mobile reference.
+    if (window.matchMedia("(max-width: 600px)").matches) setBannerIndex(1);
     // Start independently of image load events, which can precede hydration
     // when a banner photo is already cached.
     const timer = window.setInterval(() => {
@@ -139,7 +141,6 @@ export function Home() {
               loading="lazy"
             />
             <div>
-              <p className="eyebrow">OUR SHARED PURPOSE</p>
               <h2>Working together. Moving forward.</h2>
               <p>{o.mission}</p>
               <SiteLink className="text-link" href="/our-approach/">
@@ -153,7 +154,6 @@ export function Home() {
       <section className="section portal-principles">
         <div className="container">
           <div className="portal-section-heading">
-            <p className="eyebrow">BUILDING STRONGER COMMUNITIES</p>
             <h2>People at the heart of progress.</h2>
           </div>
           <div className="portal-principle-grid">
@@ -191,7 +191,6 @@ export function Home() {
       >
         <div className="container">
           <SectionTitle
-            label="FIND YOUR WAY"
             title="Your next step starts here."
             description="Explore a focus area, contribute your time, or find the right opportunity for you."
             link="View careers"
@@ -199,7 +198,6 @@ export function Home() {
           />
           <div className="portal-discovery-grid">
             <article className="portal-discovery-card">
-              <p className="eyebrow">I WANT TO EXPLORE</p>
               <h3>Upskilling</h3>
               <img
                 src="/images/solar-training.jpeg"
@@ -216,7 +214,6 @@ export function Home() {
               <ButtonLink href="/our-work/">Find a focus area</ButtonLink>
             </article>
             <article className="portal-discovery-card">
-              <p className="eyebrow">I WANT TO CONTRIBUTE</p>
               <h3>My time &amp; skills</h3>
               <img
                 src="/images/foundation/volunteer-team.jpeg"
@@ -234,7 +231,6 @@ export function Home() {
               </ButtonLink>
             </article>
             <article className="portal-pathfinder">
-              <p className="eyebrow">A LITTLE GUIDANCE</p>
               <h3>
                 Not sure
                 <br />
@@ -274,8 +270,6 @@ export function Home() {
           label="EIGHT CONNECTED FOCUS AREAS"
           title="Many paths. One shared purpose."
           description="Practical work that connects learning, well-being, rights and the environment."
-          link="View all focus areas"
-          href="/our-work/"
         />
         <FocusCarousel><ProgramGrid items={programs} photographic /></FocusCarousel>
       </section>

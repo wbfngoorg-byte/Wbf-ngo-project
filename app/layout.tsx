@@ -49,6 +49,8 @@ import "./testimonials.css";
 import "./photo-gallery.css";
 import "./video-gallery.css";
 import "./admin-workspace.css";
+import "./document-cards.css";
+import "./home-mobile.css";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:5173")),
   title: {

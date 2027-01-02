@@ -161,47 +161,6 @@
 .focus-carousel {
   min-width: 0;
 }
-.focus-carousel-toolbar {
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  margin-block: 10px 4px;
-  display: flex;
-}
-.focus-carousel-toolbar > span {
-  color: #44684e;
-  align-items: center;
-  gap: 9px;
-  font-size: 12px;
-  display: flex;
-}
-.focus-carousel-controls {
-  gap: 10px;
-  display: flex;
-}
-.focus-carousel-controls button {
-  color: #145638;
-  cursor: pointer;
-  background: #ffffff;
-  border: 1px solid #bad1b6;
-  border-radius: 50%;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  transition:
-    background 0.2s,
-    color 0.2s;
-  display: grid;
-}
-.focus-carousel-controls button:hover:not(:disabled) {
-  color: #fff;
-  background: #145638;
-}
-.focus-carousel-controls button:disabled {
-  opacity: 0.38;
-  cursor: default;
-}
 .focus-carousel-track {
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;

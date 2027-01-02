@@ -49,7 +49,8 @@ test("reduced motion and mobile preserve content and carousel controls", async (
     const track = page.locator(".focus-carousel-track");
     await track.scrollIntoViewIfNeeded();
     await track.evaluate((el) => { el.scrollLeft = 0; });
-    await page.getByRole("button", { name: "Next focus area" }).click();
+    await track.focus();
+    await page.keyboard.press("ArrowRight");
     await expect.poll(() => track.evaluate((el) => el.scrollLeft)).toBeGreaterThan(100);
   }
   await page.emulateMedia({ reducedMotion: "no-preference" });

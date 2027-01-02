@@ -12,7 +12,6 @@ test("reel slider fills the row and supports navigation and playback", async ({ 
   const cards = section.locator(".stories-reel");
   await expect(cards).toHaveCount(53);
   await expect(section.locator("iframe")).toHaveCount(0);
-  await expect(section.locator(".stories-status")).toHaveText("1–4 / 53 reels");
   const rects = await cards.evaluateAll(elements => elements.slice(0, 4).map(el => {
     const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height, right: r.right };
   }));
@@ -23,11 +22,6 @@ test("reel slider fills the row and supports navigation and playback", async ({ 
     expect(rect.y).toBe(rects[0].y);
     expect(rect.height).toBe(rects[0].height);
   }
-  await expect(section.getByRole("button", { name: "Previous reels" })).toBeDisabled();
-  await section.getByRole("button", { name: "Next reels" }).click();
-  await expect(section.locator(".stories-status")).toHaveText("2–5 / 53 reels");
-  await section.getByRole("button", { name: "Previous reels" }).click();
-  await expect(section.locator(".stories-status")).toHaveText("1–4 / 53 reels");
   await cards.first().focus();
   await page.keyboard.press("ArrowRight");
   await expect(cards.nth(1)).toBeFocused();
@@ -42,8 +36,7 @@ test("reel slider fills the row and supports navigation and playback", async ({ 
   await expect(cards.nth(1)).toBeFocused();
   expect(await page.evaluate(() => document.body.style.overflow)).not.toBe("hidden");
   await rail.evaluate(el => { el.scrollLeft = el.scrollWidth; });
-  await expect(section.getByRole("button", { name: "Next reels" })).toBeDisabled();
-  await expect(section.locator(".stories-status")).toHaveText("50–53 / 53 reels");
+  await expect.poll(() => rail.evaluate(el => el.scrollWidth - el.clientWidth - el.scrollLeft)).toBeLessThan(3);
 });
 
 test("reels scroll on narrow screens without overflowing the page", async ({ page }) => {
@@ -57,7 +50,7 @@ test("reels scroll on narrow screens without overflowing the page", async ({ pag
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     await rail.evaluate(el => { el.scrollLeft = el.clientWidth; });
     await expect.poll(() => rail.evaluate(el => el.scrollLeft)).toBeGreaterThan(0);
-    await expect(page.getByRole("button", { name: "Previous reels" })).toBeEnabled();
+    await expect(page.locator(".stories-slider-controls")).toHaveCount(0);
     expect(await page.locator(".stories-reel").first().evaluate(el => getComputedStyle(el).transform)).toBe("none");
   }
 });

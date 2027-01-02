@@ -25,11 +25,16 @@ test("admin uploads gallery images, retries saving without reuploading, and mana
   await page.route("**/api/auth/me", (route) =>
     route.fulfill({ json: { user: admin } }),
   );
-  await page.route("**/api/media", (route) => {
+  await page.route("**/api/uploads", (route) => {
+    expect(route.request().postDataJSON().files[0].name).toBe("community.png");
+    return route.fulfill({ json: { tickets: [{ id: "test-ticket", token: "test-token", uploadUrl: "http://127.0.0.1:5173/__gallery-upload" }] } });
+  });
+  await page.route("**/__gallery-upload", route => {
     uploads++;
-    expect(route.request().postDataBuffer()!.toString()).toContain(
-      "community.png",
-    );
+    return route.fulfill({ status: 200, body: "" });
+  });
+  await page.route("**/api/media", (route) => {
+    expect(route.request().postDataJSON().uploads[0].id).toBe("test-ticket");
     return route.fulfill({
       status: 201,
       json: { url: "/images/community.jpg" },
@@ -67,9 +72,7 @@ test("admin uploads gallery images, retries saving without reuploading, and mana
       .getByRole("navigation", { name: "Administration" })
       .getByRole("link", { name: "Gallery", exact: true }),
   ).toBeVisible();
-  await page
-    .getByRole("textbox", { name: "Title", exact: true })
-    .fill("Community learning day");
+  await expect(page.getByRole("textbox", { name: "Title", exact: true })).toHaveCount(0);
   await page
     .getByLabel("Description (optional)")
     .fill("A local learning activity.");
@@ -95,23 +98,19 @@ test("admin uploads gallery images, retries saving without reuploading, and mana
     .getByRole("button", { name: "Add gallery item", exact: true })
     .click();
   await expect(page.getByText("Temporary save error")).toBeVisible();
-  await expect(
-    page.getByRole("textbox", { name: "Title", exact: true }),
-  ).toHaveValue("Community learning day");
+  await expect(page.getByLabel("Description (optional)")).toHaveValue("A local learning activity.");
   await page
     .getByRole("button", { name: "Add gallery item", exact: true })
     .click();
   const card = page.locator(".admin-gallery-item");
-  await expect(card).toContainText("Community learning day");
+  await expect(card).toContainText("Gallery photo");
   expect(uploads).toBe(1);
   await expect(card).toContainText("draft");
   expect(items[0].data.alt).toBe("Students learning together");
   await card.getByRole("button", { name: "Publish", exact: true }).click();
   await expect(card).toContainText("published");
   await card.getByRole("button", { name: "Edit", exact: true }).click();
-  await page
-    .getByRole("textbox", { name: "Title", exact: true })
-    .fill("Updated community day");
+  await page.getByLabel("Description (optional)").fill("Updated community day");
   await page.getByRole("button", { name: "Save changes", exact: true }).click();
   await expect(card).toContainText("Updated community day");
   expect(uploads).toBe(1);
@@ -160,9 +159,7 @@ test("video and film links map to the correct public galleries", async ({
   });
   await page.goto("/admin/gallery/");
   await page.getByLabel("Gallery type").selectOption("video");
-  await page
-    .getByRole("textbox", { name: "Title", exact: true })
-    .fill("Workshop recording");
+  await expect(page.getByRole("textbox", { name: "Title", exact: true })).toHaveCount(0);
   await page
     .getByRole("textbox", { name: "Video link", exact: true })
     .fill("http://example.org/video");
@@ -170,27 +167,26 @@ test("video and film links map to the correct public galleries", async ({
   await expect(page.getByText(/Enter a valid HTTPS video link/)).toBeVisible();
   await page
     .getByRole("textbox", { name: "Video link", exact: true })
-    .fill("https://www.youtube.com/watch?v=example");
+    .fill("https://www.youtube.com/watch?v=GoKWtIDFa2w");
   await page
     .getByLabel("Visibility", { exact: true })
     .selectOption("published");
   await page.getByRole("button", { name: "Add gallery item" }).click();
   await expect(page.locator(".admin-gallery-item")).toContainText(
-    "Workshop recording",
+    "Community video",
   );
   expect(saved[0]).toMatchObject({
+    image: "https://i.ytimg.com/vi/GoKWtIDFa2w/hqdefault.jpg",
     kind: "video",
     category: "Videos",
     status: "published",
-    data: { url: "https://www.youtube.com/watch?v=example" },
+    data: { url: "https://www.youtube.com/watch?v=GoKWtIDFa2w" },
   });
   await page.getByLabel("Gallery type").selectOption("film");
   await expect(
     page.getByRole("link", { name: "View public gallery" }),
   ).toHaveAttribute("href", "/films/");
-  await page
-    .getByRole("textbox", { name: "Title", exact: true })
-    .fill("Foundation film");
+
   await page
     .getByRole("textbox", { name: "Video link", exact: true })
     .fill("https://vimeo.com/123456");
@@ -219,4 +215,36 @@ test("gallery admin requires staff content access", async ({ page }) => {
       name: "This section is not available for your account",
     }),
   ).toBeVisible();
+});
+
+test("imported gallery supports search, pagination and removal without restoring items", async ({ page }) => {
+  let items = Array.from({ length: 30 }, (_, index) => ({
+    id: `imported-${index}`, kind: "gallery", slug: `facebook-image-${index}`,
+    title: `Archive image ${String(index + 1).padStart(4, "0")}`, summary: "",
+    image: "/images/facebook-gallery/image-0001.jpg", category: "Photos", status: "published", sort: index,
+    data: { collection: "facebook-archive" },
+  }));
+  await page.route("**/api/auth/me", route => route.fulfill({ json: { user: admin } }));
+  await page.route("**/api/admin/content**", route => {
+    if (route.request().method() === "DELETE") {
+      items = items.filter(item => !route.request().url().endsWith(item.id));
+      return route.fulfill({ json: { ok: true } });
+    }
+    return route.fulfill({ json: { items } });
+  });
+  await page.goto("/admin/gallery/");
+  await expect(page.locator(".admin-gallery-item")).toHaveCount(24);
+  await page.getByLabel("Admin gallery page", { exact: true }).selectOption("2");
+  await expect(page.locator(".admin-gallery-item")).toHaveCount(6);
+  await page.getByLabel("Search gallery").fill("0030");
+  await expect(page.locator(".admin-gallery-item")).toHaveCount(1);
+  page.on("dialog", dialog => dialog.accept());
+  await page.getByRole("button", { name: "Remove", exact: true }).click();
+  await expect(page.getByText("No matching gallery items")).toBeVisible();
+  await page.reload();
+  await page.getByLabel("Search gallery").fill("0030");
+  await expect(page.getByText("No matching gallery items")).toBeVisible();
+  await page.getByLabel("Search gallery").clear();
+  await page.getByLabel("Filter gallery").selectOption("video");
+  await expect(page.locator(".admin-gallery-item")).toHaveCount(0);
 });

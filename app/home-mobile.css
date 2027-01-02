@@ -1,0 +1,61 @@
+/* Phone hero proportions matched to the supplied mobile reference. */
+@media (max-width: 600px) {
+  .glass-site.is-home .portal-hero-stage {
+    width: calc(100% - 24px);
+    margin: 0 auto;
+    border-radius: 0 0 30px 30px;
+  }
+  .glass-site.is-home .portal-hero .portal-hero-inner {
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    max-width: none;
+    min-height: 580px;
+    margin: 0;
+    padding: clamp(140px, 41vw, 180px) clamp(28px, 10.8vw, 46px) 32px;
+  }
+  .glass-site.is-home .portal-hero-copy {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+  .glass-site.is-home #main-content .portal-hero-copy h1 {
+    font-size: clamp(30px, 9.8vw, 42px);
+    line-height: 1.06;
+    letter-spacing: -.04em;
+    text-wrap: initial;
+    margin: 0 0 24px;
+  }
+  .glass-site.is-home #main-content .portal-hero-description {
+    max-width: none;
+    font-size: clamp(15px, 4.1vw, 16px);
+    line-height: 1.55;
+    margin: 0 0 26px;
+  }
+  .glass-site.is-home .portal-hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0;
+  }
+  .glass-site.is-home .portal-hero-actions .button.light {
+    min-height: 48px;
+    max-width: 100%;
+    padding: 13px 20px;
+    gap: 20px;
+    border-radius: 999px;
+    background: white;
+    color: #244a35;
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 700;
+    white-space: normal;
+  }
+  .glass-site.is-home .portal-hero-actions .button.light svg { flex-shrink: 0; }
+  .glass-site.is-home .portal-hero-secondary { min-height: 44px; font-size: 13px; }
+  .glass-site.is-home .portal-hero-actions a { scroll-margin-block: 180px 100px; }
+  .glass-site.is-home .portal-hero-photo { height: 100%; object-fit: cover; }
+  .glass-site.is-home .portal-carousel-photo:nth-of-type(2) { object-position: 70% 45%; }
+}

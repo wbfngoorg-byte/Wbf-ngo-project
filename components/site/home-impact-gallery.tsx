@@ -14,7 +14,6 @@ export function HomeImpactGallery() {
       <div className="container">
         <div className="happy-interns-heading">
           <div>
-            <p className="eyebrow">COMMUNITY VOICES</p>
             <h2 id="home-impact-title">My Dream for India</h2>
             <p>Children share their hopes for education, health, equality and opportunity.</p>
           </div>

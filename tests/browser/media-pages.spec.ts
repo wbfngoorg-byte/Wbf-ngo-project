@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import { mediaNavigationPages, mediaPages } from "../../lib/media-pages";
 import type { Entry } from "../../lib/content";
 import { build } from "esbuild";
+import { readFileSync } from "node:fs";
 
 for (const width of [1440, 390, 768, 320]) {
   test(`media pages show distinct banners and content at ${width}px`, async ({
@@ -154,7 +155,11 @@ test("gallery previews keep films separate and retain video source links", async
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
+  const archive = JSON.parse(readFileSync("lib/facebook-gallery.json", "utf8"));
+  const videos = JSON.parse(readFileSync("lib/youtube-videos.json", "utf8"));
   const entries = [
+    ...archive.map((photo: any, index: number) => ({ id: `archive-${index}`, kind: "gallery", title: `Archive image ${String(index + 1).padStart(4, "0")}`, category: "Photos", image: `/images/facebook-gallery/${photo.file}`, data: { collection: "facebook-archive", width: photo.width, height: photo.height } })),
+    ...videos.map((video: any) => ({ id: video.id, kind: "video", title: video.title, image: video.thumbnail, category: "Videos", data: { url: video.url, duration: video.duration } })),
     {
       id: "photo",
       kind: "gallery",
@@ -183,6 +188,7 @@ test("gallery previews keep films separate and retain video source links", async
       data: { url: "https://example.org/watch/film" },
     },
   ];
+  entries.forEach((entry: any) => { entry.status = "published"; });
   const bundle = await build({
     stdin: {
       resolveDir: process.cwd(),
@@ -194,6 +200,7 @@ test("gallery previews keep films separate and retain video source links", async
       import { Gallery } from "./components/site/pages";
       const root = createRoot(document.getElementById("test-root"));
       window.showCollection = (topic) => root.render(<SiteProvider data={{ organization: {}, content: ${JSON.stringify(entries)}, paymentsEnabled: false, emailEnabled: false }}><Gallery key={topic} video={topic !== "photos"} films={topic === "films"} /></SiteProvider>);
+      window.clearCollection = (topic) => root.render(<SiteProvider data={{ organization: {}, content: [], paymentsEnabled: false, emailEnabled: false }}><Gallery key={topic} video={topic !== "photos"} /></SiteProvider>);
       window.showCollection("photos");`,
     },
     bundle: true,
@@ -265,5 +272,10 @@ test("gallery previews keep films separate and retain video source links", async
     } else await expect(dialog.getByRole("link", { name: "Open original" })).toHaveAttribute("href", "/images/community.jpg");
     await dialog.getByRole("button", { name: "Close image" }).click();
     await expect(dialog).toHaveCount(0);
+  }
+  for (const topic of ["photos", "videos"]) {
+    await page.evaluate(topic => (window as any).clearCollection(topic), topic);
+    await expect(page.locator(".photo-archive-grid > button, .video-collection-card")).toHaveCount(0);
+    await expect(page.getByText(topic === "photos" ? "No images in this collection yet." : "No videos published yet.")).toBeVisible();
   }
 });

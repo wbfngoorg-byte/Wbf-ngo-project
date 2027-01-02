@@ -3,13 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import { Eye, ImagePlus, Pencil, Save, Trash2 } from "@/components/icons";
 import { api } from "@/lib/client";
+import { videoThumbnail } from "@/lib/gallery";
 import type { Entry } from "@/lib/content";
 import { useSite } from "../site/context";
 import { Empty, Field, Loading, Notice, Status } from "../site/shared";
 
 type GalleryType = "photo" | "video" | "film";
 const blank = {
-  title: "",
   summary: "",
   alt: "",
   image: "",
@@ -26,6 +26,14 @@ const entryType = (entry: Entry): GalleryType =>
 const destination = (type: GalleryType) =>
   type === "photo" ? "/photos/" : type === "film" ? "/films/" : "/videos/";
 
+async function galleryItems(): Promise<Entry[]> {
+  const result = await api("admin/content");
+  return result.items.filter(
+    (entry: Entry) =>
+      ["gallery", "video"].includes(entry.kind) && entry.status !== "archived",
+  );
+}
+
 export function GalleryManager() {
   const { user } = useSite();
   const [items, setItems] = useState<Entry[]>([]);
@@ -34,6 +42,8 @@ export function GalleryManager() {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [query, setQuery] = useState("");
+  const [page, setPage] = useState(1);
+  const [filter, setFilter] = useState("all");
   const [type, setType] = useState<GalleryType>("photo");
   const [editing, setEditing] = useState<Entry | null>(null);
   const [form, setForm] = useState(blank);
@@ -46,14 +56,7 @@ export function GalleryManager() {
 
   async function load() {
     try {
-      const result = await api("admin/content");
-      setItems(
-        result.items.filter(
-          (entry: Entry) =>
-            ["gallery", "video"].includes(entry.kind) &&
-            entry.status !== "archived",
-        ),
-      );
+      setItems(await galleryItems());
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Could not load gallery items.",
@@ -63,22 +66,38 @@ export function GalleryManager() {
     }
   }
   useEffect(() => {
-    void load();
+    let active = true;
+    galleryItems()
+      .then((entries) => {
+        if (active) setItems(entries);
+      })
+      .catch((err) => {
+        if (active)
+          setError(
+            err instanceof Error
+              ? err.message
+              : "Could not load gallery items.",
+          );
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
-  useEffect(() => {
-    if (!file) {
-      setPreview("");
-      return;
-    }
-    const url = URL.createObjectURL(file);
-    setPreview(url);
-    return () => URL.revokeObjectURL(url);
-  }, [file]);
+  useEffect(
+    () => () => {
+      if (preview) URL.revokeObjectURL(preview);
+    },
+    [preview],
+  );
 
   function clear() {
     setEditing(null);
     setForm(blank);
     setFile(null);
+    setPreview("");
     uploaded.current = null;
     if (fileInput.current) fileInput.current.value = "";
   }
@@ -87,7 +106,6 @@ export function GalleryManager() {
     setEditing(entry);
     setType(entryType(entry));
     setForm({
-      title: entry.title,
       summary: entry.summary,
       alt: String(entry.data.alt || ""),
       image: entry.image || "",
@@ -103,6 +121,7 @@ export function GalleryManager() {
     setError("");
     uploaded.current = null;
     setFile(null);
+    setPreview("");
     if (!next) return;
     if (
       !next.size ||
@@ -114,16 +133,13 @@ export function GalleryManager() {
       return;
     }
     setFile(next);
+    setPreview(URL.createObjectURL(next));
   }
   async function save(event: React.FormEvent) {
     event.preventDefault();
     if (busy) return;
     setError("");
     setMessage("");
-    if (!form.title.trim()) {
-      setError("Enter a title.");
-      return;
-    }
     if (type === "photo" && !file && !form.image) {
       setError("Choose a photo to upload.");
       return;
@@ -138,6 +154,13 @@ export function GalleryManager() {
         return;
       }
     }
+    const title =
+      editing?.title ||
+      (type === "photo"
+        ? "Gallery photo"
+        : type === "film"
+          ? "Foundation film"
+          : "Community video");
     setBusy(true);
     try {
       let image = form.image;
@@ -145,7 +168,7 @@ export function GalleryManager() {
         if (uploaded.current?.file !== file) {
           const data = new FormData();
           data.set("file", file);
-          data.set("alt", form.alt.trim() || form.title.trim());
+          data.set("alt", form.alt.trim() || title);
           data.set("caption", form.summary);
           data.set("visibility", "public");
           const result = await api("media", "POST", data);
@@ -160,9 +183,9 @@ export function GalleryManager() {
           ...editing,
           kind: type === "photo" ? "gallery" : "video",
           slug: editing?.slug || "gallery-" + crypto.randomUUID(),
-          title: form.title.trim(),
+          title,
           summary: form.summary,
-          image,
+          image: image || (type !== "photo" ? videoThumbnail(form.url) : ""),
           category:
             type === "film" ? "Films" : type === "video" ? "Videos" : "Photos",
           status: form.status,
@@ -173,7 +196,7 @@ export function GalleryManager() {
               : editing?.published_at,
           data: {
             ...editing?.data,
-            alt: form.alt.trim() || form.title.trim(),
+            alt: form.alt.trim() || title,
             url: type === "photo" ? "" : form.url.trim(),
           },
         },
@@ -230,11 +253,16 @@ export function GalleryManager() {
       setBusy(false);
     }
   }
-  const filtered = items.filter((entry) =>
-    `${entry.title} ${entry.summary}`
-      .toLowerCase()
-      .includes(query.trim().toLowerCase()),
+  const filtered = items.filter(
+    (entry) =>
+      (filter === "all" || entryType(entry) === filter) &&
+      `${entry.title} ${entry.summary} ${entry.data.alt || ""} ${entry.slug}`
+        .toLowerCase()
+        .includes(query.trim().toLowerCase()),
   );
+  const pageCount = Math.max(1, Math.ceil(filtered.length / 24));
+  const currentPage = Math.min(page, pageCount);
+  const visible = filtered.slice((currentPage - 1) * 24, currentPage * 24);
   return (
     <div className="admin-gallery">
       {error && <Notice error>{error}</Notice>}
@@ -270,15 +298,6 @@ export function GalleryManager() {
               </select>
             </Field>
           </div>
-          <Field
-            label="Title"
-            required
-            maxLength={200}
-            value={form.title}
-            onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
-              setForm({ ...form, title: event.target.value })
-            }
-          />
           <Field label="Description (optional)">
             <textarea
               rows={3}
@@ -385,10 +404,29 @@ export function GalleryManager() {
           label="Search gallery"
           type="search"
           value={query}
-          onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
-            setQuery(event.target.value)
-          }
+          onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
+            setQuery(event.target.value);
+            setPage(1);
+          }}
         />
+        <Field label="Filter gallery">
+          <select
+            value={filter}
+            onChange={(event) => {
+              setFilter(event.target.value);
+              setPage(1);
+            }}
+          >
+            <option value="all">All items</option>
+            <option value="photo">Image Gallery</option>
+            <option value="video">Video Gallery</option>
+            <option value="film">Films</option>
+          </select>
+        </Field>
+        <p role="status">
+          {filtered.length.toLocaleString("en-IN")} items · Page {currentPage}{" "}
+          of {pageCount}
+        </p>
         {loading ? (
           <Loading />
         ) : !filtered.length ? (
@@ -398,7 +436,7 @@ export function GalleryManager() {
           />
         ) : (
           <div className="admin-gallery-grid">
-            {filtered.map((entry) => (
+            {visible.map((entry) => (
               <article className="admin-gallery-item" key={entry.id}>
                 {entry.image ? (
                   <img
@@ -451,6 +489,40 @@ export function GalleryManager() {
               </article>
             ))}
           </div>
+        )}
+        {pageCount > 1 && (
+          <nav className="form-actions" aria-label="Admin gallery pages">
+            <button
+              type="button"
+              className="button secondary small"
+              disabled={currentPage === 1}
+              onClick={() => setPage(currentPage - 1)}
+            >
+              Previous
+            </button>
+            <label>
+              Page{" "}
+              <select
+                aria-label="Admin gallery page"
+                value={currentPage}
+                onChange={(event) => setPage(Number(event.target.value))}
+              >
+                {Array.from({ length: pageCount }, (_, index) => (
+                  <option key={index + 1} value={index + 1}>
+                    {index + 1}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <button
+              type="button"
+              className="button secondary small"
+              disabled={currentPage === pageCount}
+              onClick={() => setPage(currentPage + 1)}
+            >
+              Next
+            </button>
+          </nav>
         )}
       </section>
     </div>

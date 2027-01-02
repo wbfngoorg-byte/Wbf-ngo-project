@@ -1,24 +1,11 @@
 "use client";
-import { ArrowLeft, ArrowRight, MoveHorizontal } from "@/components/icons";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useId, useRef, type ReactNode } from "react";
 
 export function FocusCarousel({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const id = useId();
-  const [position, setPosition] = useState({ start: true, end: false });
   const drag = useRef<{ x: number; scroll: number; pointer: number; moved: boolean } | null>(null);
   const suppressClick = useRef(false);
-  useEffect(() => {
-    const track = ref.current;
-    if (!track) return;
-    const update = () => setPosition({ start: track.scrollLeft < 3, end: track.scrollLeft + track.clientWidth >= track.scrollWidth - 3 });
-    update();
-    track.addEventListener("scroll", update, { passive: true });
-    const resize = new ResizeObserver(update);
-    resize.observe(track);
-    if (track.firstElementChild) resize.observe(track.firstElementChild);
-    return () => { resize.disconnect(); track.removeEventListener("scroll", update); };
-  }, []);
   function step(direction: number) {
     const track = ref.current;
     if (!track) return;
@@ -34,13 +21,6 @@ export function FocusCarousel({ children }: { children: ReactNode }) {
   }
   return (
     <div className="focus-carousel">
-      <div className="focus-carousel-toolbar">
-        <span><MoveHorizontal size={18} aria-hidden="true" /><span>Drag or swipe to explore</span></span>
-        <div className="focus-carousel-controls">
-          <button type="button" aria-label="Previous focus area" aria-controls={id} disabled={position.start} onClick={() => step(-1)}><ArrowLeft size={20} /></button>
-          <button type="button" aria-label="Next focus area" aria-controls={id} disabled={position.end} onClick={() => step(1)}><ArrowRight size={20} /></button>
-        </div>
-      </div>
       <div id={id} ref={ref} className="focus-carousel-track" role="region" aria-label="Explore all focus areas" tabIndex={0}
         onDragStart={(event) => event.preventDefault()}
         onPointerDown={(event) => {

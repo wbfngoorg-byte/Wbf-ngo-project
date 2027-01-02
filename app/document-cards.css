@@ -1,0 +1,28 @@
+.glass-site #main-content .document-grid { gap: 14px; }
+.glass-site #main-content .document-card {
+  gap: 13px;
+  padding: 18px;
+  border: 1px solid #e1e9e2;
+  border-radius: 16px;
+  box-shadow: 0 3px 14px #163e2a05;
+}
+.glass-site #main-content .document-card > div { flex: 1; min-width: 0; }
+.glass-site #main-content .document-card > svg { width: 25px; height: 25px; flex-shrink: 0; margin-top: 2px; }
+.glass-site #main-content .document-card > svg:last-child { width: 17px; height: 17px; margin-left: 0; }
+.glass-site #main-content .document-card h3 {
+  font-size: 17px;
+  line-height: 1.35;
+  margin: 0 0 6px;
+  letter-spacing: -.015em;
+  text-wrap: initial;
+}
+.glass-site #main-content .document-card p { font-size: 12px; line-height: 1.55; margin: 0 0 9px; }
+.glass-site #main-content .document-card small { display: block; font-size: 10px; line-height: 1.5; }
+.glass-site #main-content .document-card:focus-visible { outline: 2px solid #3a8050; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .glass-site #main-content .document-grid { gap: 10px; }
+  .glass-site #main-content .document-card { padding: 14px; gap: 10px; border-radius: 13px; }
+  .glass-site #main-content .document-card h3 { font-size: 16px; }
+  .glass-site #main-content .document-card p { font-size: 11px; margin-bottom: 7px; }
+  .glass-site #main-content .document-card > svg:first-child { width: 22px; height: 22px; }
+}

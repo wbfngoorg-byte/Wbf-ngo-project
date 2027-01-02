@@ -2564,7 +2564,7 @@ test("gallery uploads and publication persist through the admin API and public f
   assert.equal((await request("media", { method: "POST", data: upload })).status, 401);
   const media = await request("media", { method: "POST", cookie, data: upload });
   assert.equal(media.status, 201);
-  const entry = { kind: "gallery", slug: "gallery-test-photo", title: "Community workshop", summary: "Learning together", image: media.data.url, category: "Photos", status: "draft", data: { alt: "Workshop participants" } };
+  const entry = { kind: "gallery", slug: "gallery-test-photo", summary: "Learning together", image: media.data.url, category: "Photos", status: "draft", data: { alt: "Workshop participants" } };
   assert.equal((await request("admin/content", { method: "POST", data: entry })).status, 401);
   const created = await request("admin/content", { method: "POST", cookie, data: entry });
   assert.equal(created.status, 201);
@@ -2572,6 +2572,7 @@ test("gallery uploads and publication persist through the admin API and public f
   assert.equal((await request("public")).data.content.some(x => x.id === created.data.id), false);
   assert.equal((await request(path, { method: "PATCH", cookie, data: { ...entry, status: "published" } })).status, 200);
   const published = (await request("public")).data.content.find(x => x.id === created.data.id);
+  assert.equal(published.title, "Gallery photo");
   assert.equal(published.image, media.data.url);
   assert.equal(published.data.alt, "Workshop participants");
   assert.equal((await request(media.data.url.replace("/api/", ""))).status, 302);
